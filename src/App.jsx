@@ -58,7 +58,7 @@ function generateMonthlyNotes(count) {
 export default function App() {
   const [fillerCount, setFillerCount] = useState(10);
   const [activeNote, setActiveNote] = useState(null);
-  const [selectedSign, setSelectedSign] = useState('Aries');
+  const [selectedSign, setSelectedSign] = useState('ARIES');
 
   const listRef = useRef(null);
   const pendingSignRef = useRef(null);   // Set on touchstart, NOT yet locked
