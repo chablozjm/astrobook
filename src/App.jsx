@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 const ZODIAC_SIGNS = [
-  'Aries',       // Row 1, Left
-  'Taurus',      // Row 1, Middle
-  'Gemini',      // Row 1, Right
-  'Cancer',      // Row 2, Left
-  'Leo',         // Row 2, Middle
-  'Virgo',       // Row 2, Right
-  'Libra',       // Row 3, Left
-  'Scorpio',     // Row 3, Middle
-  'Sagittarius', // Row 3, Right
-  'Capricorn',   // Row 4, Left
-  'Aquarius',    // Row 4, Middle
-  'Pisces',      // Row 4, Right
+  'ARIES',       // Row 1, Left
+  'TAURUS',      // Row 1, Middle
+  'GEMINI',      // Row 1, Right
+  'CANCER',      // Row 2, Left
+  'LEO',         // Row 2, Middle
+  'VIRGO',       // Row 2, Right
+  'LIBRA',       // Row 3, Left
+  'SCORPIO',     // Row 3, Middle
+  'SAGITTARIUS', // Row 3, Right
+  'CAPRICORN',   // Row 4, Left
+  'AQUARIUS',    // Row 4, Middle
+  'PISCES',      // Row 4, Right
 ];
 
 const HEADER_HEIGHT = 64;
@@ -369,7 +369,7 @@ export default function App() {
         }
 
 .detail-body {
-          font-size: 44px;
+          font-size: 38px;
           font-weight: 600;
           line-height: 1.2;
           color: #111111;
