@@ -3,15 +3,17 @@
   <rect width="512" height="512" fill="#fbbc04" />
 
   
-  <rect x="86" y="76" width="340" height="360" rx="32" fill="#ffffff" />
+  <g transform="translate(0, 0)">
+    
+    <rect x="131" y="116" width="250" height="280" rx="28" fill="#ffffff" />
 
-  
-  <rect x="86" y="76" width="340" height="54" rx="32" fill="#ffe082" />
-  <rect x="86" y="106" width="340" height="24" fill="#ffe082" />
+    
+    <path d="M131,144 C131,128.5 143.5,116 159,116 L353,116 C368.5,116 381,128.5 381,144 L381,166 L131,166 Z" fill="#ffe082" />
 
-  
-  <rect x="136" y="190" width="240" height="20" rx="10" fill="#d1d1d6" />
-  <rect x="136" y="250" width="240" height="20" rx="10" fill="#d1d1d6" />
-  <rect x="136" y="310" width="180" height="20" rx="10" fill="#d1d1d6" />
-  <rect x="136" y="370" width="120" height="20" rx="10" fill="#e5e5ea" />
+    
+    <rect x="171" y="206" width="170" height="14" rx="7" fill="#d1d1d6" />
+    <rect x="171" y="252" width="170" height="14" rx="7" fill="#d1d1d6" />
+    <rect x="171" y="298" width="130" height="14" rx="7" fill="#d1d1d6" />
+    <rect x="171" y="344" width="90" height="14" rx="7" fill="#e5e5ea" />
+  </g>
 </svg>
