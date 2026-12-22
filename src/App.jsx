@@ -155,6 +155,27 @@ export default function App() {
     setActiveNote(null);
   };
 
+  // Stealth full reset wired to the three-dots menu button
+  const handleStealthReset = () => {
+    if (scrollEndTimerRef.current) {
+      clearTimeout(scrollEndTimerRef.current);
+      scrollEndTimerRef.current = null;
+    }
+
+    pendingSignRef.current = null;
+    recordedSignRef.current = null;
+    hasScrolledDownRef.current = false;
+
+    setSelectedSign('Aries');
+    setActiveNote(null);
+
+    requestAnimationFrame(() => {
+      if (listRef.current) {
+        listRef.current.scrollTop = 0;
+      }
+    });
+  };
+
   const isDetailOpen = activeNote !== null;
 
   return (
@@ -235,11 +256,15 @@ export default function App() {
           background: none;
           border: none;
           color: #5f6368;
-          padding: 4px;
+          padding: 6px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          cursor: default;
+          cursor: pointer;
+        }
+
+        .header-menu-btn:active {
+          opacity: 0.6;
         }
 
         .notes-view {
@@ -379,6 +404,7 @@ export default function App() {
               className="header-menu-btn"
               type="button"
               aria-label="More options"
+              onClick={handleStealthReset}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="5" r="1.8" />
@@ -441,6 +467,7 @@ export default function App() {
               className="header-menu-btn"
               type="button"
               aria-label="More options"
+              onClick={handleStealthReset}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="5" r="1.8" />
@@ -454,7 +481,7 @@ export default function App() {
             <div className="detail-meta">Edited {activeNote.date}</div>
             <h1 className="detail-title">{activeNote.title}</h1>
             <div className="detail-body">
-              The sign will be {selectedSign}.
+              {selectedSign}.
             </div>
           </main>
         </>
