@@ -279,6 +279,18 @@ export default function App() {
           background-color: #f5f5f7;
         }
 
+        /* Distinct warm color-tint for the prediction note */
+        .note-row.prediction-target {
+          background-color: #fff9e8;
+          border-left: 4px solid #fbbc04;
+          padding-left: 16px;
+          border-bottom: 1px solid #f2e3be;
+        }
+
+        .note-row.prediction-target:active {
+          background-color: #fcf1ce;
+        }
+
         .note-row-top {
           display: flex;
           justify-content: space-between;
@@ -397,7 +409,8 @@ export default function App() {
             </div>
           ))}
 
-          <div className="note-row clickable" onClick={openPredictionNote}>
+          {/* Highlighted Prediction Note (warm tint, no pin icon) */}
+          <div className="note-row prediction-target clickable" onClick={openPredictionNote}>
             <div className="note-row-top">
               <span className="note-row-title">Prediction</span>
               <span className="note-row-date">Today</span>
@@ -441,7 +454,7 @@ export default function App() {
             <div className="detail-meta">Edited {activeNote.date}</div>
             <h1 className="detail-title">{activeNote.title}</h1>
             <div className="detail-body">
-              The sign will be {selectedSign}.
+              Your sign will be {selectedSign}.
             </div>
           </main>
         </>
