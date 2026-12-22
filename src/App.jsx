@@ -454,7 +454,7 @@ export default function App() {
             <div className="detail-meta">Edited {activeNote.date}</div>
             <h1 className="detail-title">{activeNote.title}</h1>
             <div className="detail-body">
-              Your sign will be {selectedSign}.
+              The sign will be {selectedSign}.
             </div>
           </main>
         </>
