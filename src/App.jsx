@@ -368,11 +368,13 @@ export default function App() {
           letter-spacing: -0.015em;
         }
 
-        .detail-body {
-          font-size: 17px;
-          line-height: 1.6;
-          color: #2c2c2e;
-          white-space: pre-line;
+.detail-body {
+          font-size: 44px;
+          font-weight: 600;
+          line-height: 1.2;
+          color: #111111;
+          margin-top: 24px;
+          letter-spacing: -0.02em;
         }
 
         .edit-fab {
@@ -481,7 +483,7 @@ export default function App() {
             <div className="detail-meta">Edited {activeNote.date}</div>
             <h1 className="detail-title">{activeNote.title}</h1>
             <div className="detail-body">
-              {selectedSign}.
+              {selectedSign}
             </div>
           </main>
         </>
