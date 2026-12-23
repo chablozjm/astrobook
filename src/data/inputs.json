@@ -2,22 +2,102 @@
   "zodiac-4x3": {
     "useDecoyCodes": false,
     "rows": [
-      { "var": 0, "zones": ["ARIES", "TAURUS", "GEMINI"], "label": "Monthly log" },
-      { "var": 0, "zones": ["CANCER", "LEO", "VIRGO"], "label": "Monthly log" },
-      { "var": 0, "zones": ["LIBRA", "SCORPIO", "SAGITTARIUS"], "label": "Monthly log" },
-      { "var": 0, "zones": ["CAPRICORN", "AQUARIUS", "PISCES"], "label": "Monthly log" }
+      {
+        "var": 0,
+        "zones": [
+          "ARIES",
+          "TAURUS",
+          "GEMINI"
+        ]
+      },
+      {
+        "var": 0,
+        "zones": [
+          "CANCER",
+          "LEO",
+          "VIRGO"
+        ]
+      },
+      {
+        "var": 0,
+        "zones": [
+          "LIBRA",
+          "SCORPIO",
+          "SAGITTARIUS"
+        ]
+      },
+      {
+        "var": 0,
+        "zones": [
+          "CAPRICORN",
+          "AQUARIUS",
+          "PISCES"
+        ]
+      }
     ]
   },
   "cards-2plus5": {
     "useDecoyCodes": true,
     "rows": [
-      { "var": 0, "zones": ["S", "H"], "label": "#453SH" },
-      { "var": 0, "zones": ["C", "D"], "label": "#B53CD" },
-      { "var": 1, "zones": ["A", "2", "3"], "label": "#0E77FA" },
-      { "var": 1, "zones": ["4", "5", "6"], "label": "#GG57T4" },
-      { "var": 1, "zones": ["7", "8", "9"], "label": "#HA34N7" },
-      { "var": 1, "zones": ["10", "J", "Q"], "label": "#602Q10" },
-      { "var": 1, "zones": ["K"], "label": "#6TY36K" }
+      {
+        "var": 0,
+        "zones": [
+          "S",
+          "H"
+        ],
+        "label": "#453SH"
+      },
+      {
+        "var": 0,
+        "zones": [
+          "C",
+          "D"
+        ],
+        "label": "#B53CD"
+      },
+      {
+        "var": 1,
+        "zones": [
+          "A",
+          "2",
+          "3"
+        ],
+        "label": "#0E77FA"
+      },
+      {
+        "var": 1,
+        "zones": [
+          "4",
+          "5",
+          "6"
+        ],
+        "label": "#GG57T4"
+      },
+      {
+        "var": 1,
+        "zones": [
+          "7",
+          "8",
+          "9"
+        ],
+        "label": "#HA34N7"
+      },
+      {
+        "var": 1,
+        "zones": [
+          "10",
+          "J",
+          "Q"
+        ],
+        "label": "#602Q10"
+      },
+      {
+        "var": 1,
+        "zones": [
+          "K"
+        ],
+        "label": "#6TY36K"
+      }
     ]
   }
 }

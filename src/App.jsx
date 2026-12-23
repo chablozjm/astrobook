@@ -1,22 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import inputsConfig from './data/inputs.json';
 import revealsConfig from './data/reveals.json';
-import './App.css';
+import languagesConfig from './data/languages.json';
+import './app.css';
 
-const ACTIVE_VARIANT = 'zodiac-en';//import.meta.env.VITE_APP_VARIANT || 'zodiac-en';
+const ACTIVE_VARIANT = 'cards-sv';//import.meta.env.VITE_APP_VARIANT || 'zodiac-en';
 const HEADER_HEIGHT = 64;
 const ROW_HEIGHT = 76; // Matches CSS --row-height
 const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
-
-const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
-
-const SHORT_MONTHS = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-];
 
 // Deterministic decoy code so labels stay identical across re-renders
 function getDecoyCode(year, monthIdx) {
@@ -30,7 +21,7 @@ function getDecoyCode(year, monthIdx) {
   return code;
 }
 
-function generateMonthlyNotes(count, inputConfig) {
+function generateMonthlyNotes(count, inputConfig, lang) {
   const now = new Date();
   const notes = [];
   const inputRows = inputConfig.rows || [];
@@ -44,23 +35,23 @@ function generateMonthlyNotes(count, inputConfig) {
 
     const lastDay = new Date(year, monthIdx + 1, 0).getDate();
     const dateLabel = isCurrentMonth
-      ? 'This month'
-      : `${SHORT_MONTHS[monthIdx]} ${lastDay}`;
+      ? lang.thisMonth
+      : `${lang.shortMonths[monthIdx]} ${lastDay}`;
 
     let preview;
     if (i < inputRows.length && inputRows[i].label) {
       preview = inputRows[i].label;
     } else if (isCurrentMonth && !inputConfig.useDecoyCodes) {
-      preview = 'Schedule';
+      preview = lang.schedule;
     } else if (inputConfig.useDecoyCodes) {
       preview = getDecoyCode(year, monthIdx);
     } else {
-      preview = isCurrentMonth ? 'Schedule' : 'Monthly log';
+      preview = isCurrentMonth ? lang.schedule : lang.defaultLog;
     }
 
     notes.push({
       id: `${year}-${monthIdx + 1}`,
-      title: `${MONTH_NAMES[monthIdx]} ${year}`,
+      title: `${lang.months[monthIdx]} ${year}`,
       date: dateLabel,
       preview,
     });
@@ -91,6 +82,7 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars) {
 export default function App() {
   const revealConfig = revealsConfig[ACTIVE_VARIANT] || revealsConfig['zodiac-en'];
   const inputConfig = inputsConfig[revealConfig.inputId] || inputsConfig['zodiac-4x3'];
+  const lang = languagesConfig[revealConfig.lang] || languagesConfig.en;
 
   const requiredVars = useMemo(() => {
     const unique = new Set(inputConfig.rows.map((row) => row.var));
@@ -128,8 +120,8 @@ export default function App() {
   }, [inputConfig.rows.length]);
 
   const visibleNotes = useMemo(
-    () => generateMonthlyNotes(fillerCount, inputConfig),
-    [fillerCount, inputConfig]
+    () => generateMonthlyNotes(fillerCount, inputConfig, lang),
+    [fillerCount, inputConfig, lang]
   );
 
   // Record a *pending* value when a finger lands on an active input row
@@ -212,7 +204,7 @@ export default function App() {
     setRevealText(text);
     setActiveNote({
       title: revealConfig.noteTitle || 'Prediction',
-      date: 'today',
+      date: lang.todayLower,
     });
   };
 
@@ -243,6 +235,7 @@ export default function App() {
 
   const isDetailOpen = activeNote !== null;
   const revealSizeClass = revealConfig.revealSize || 'large';
+  const notesCountLabel = lang.notesCount.replace('{count}', String(visibleNotes.length + 1));
 
   return (
     <div
@@ -255,13 +248,13 @@ export default function App() {
       {/* List view stays mounted to preserve exact scroll position */}
       <div className={`notes-view${isDetailOpen ? ' hidden' : ''}`}>
         <header className="app-header">
-          <span className="header-title">Notes</span>
+          <span className="header-title">{lang.appTitle}</span>
           <div className="header-right">
-            <span className="header-count">{visibleNotes.length + 1} notes</span>
+            <span className="header-count">{notesCountLabel}</span>
             <button
               className="header-menu-btn"
               type="button"
-              aria-label="More options"
+              aria-label={lang.moreOptions}
               onClick={handleStealthReset}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -302,13 +295,13 @@ export default function App() {
               <span className="note-row-title">
                 {revealConfig.noteTitle || 'Prediction'}
               </span>
-              <span className="note-row-date">Today</span>
+              <span className="note-row-date">{lang.today}</span>
             </div>
-            <div className="note-row-preview">Saved note</div>
+            <div className="note-row-preview">{lang.savedNote}</div>
           </div>
         </div>
 
-        <button className="edit-fab" type="button" aria-label="New note">
+        <button className="edit-fab" type="button" aria-label={lang.newNote}>
           <svg
             width="20"
             height="20"
@@ -342,12 +335,12 @@ export default function App() {
               >
                 <path d="M15 18l-6-6 6-6" />
               </svg>
-              <span>Notes</span>
+              <span>{lang.appTitle}</span>
             </button>
             <button
               className="header-menu-btn"
               type="button"
-              aria-label="More options"
+              aria-label={lang.moreOptions}
               onClick={handleStealthReset}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -359,7 +352,7 @@ export default function App() {
           </header>
 
           <main className="note-detail">
-            <div className="detail-meta">Edited {activeNote.date}</div>
+            <div className="detail-meta">{lang.editedPrefix} {activeNote.date}</div>
             <h1 className="detail-title">{activeNote.title}</h1>
             <div className={`detail-body ${revealSizeClass}`}>
               {revealText}
