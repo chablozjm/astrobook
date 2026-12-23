@@ -1,24 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import inputsConfig from './data/inputs.json';
+import revealsConfig from './data/reveals.json';
 import './App.css';
 
-const ZODIAC_SIGNS = [
-  'ARIES',       // Row 1, Left
-  'TAURUS',      // Row 1, Middle
-  'GEMINI',      // Row 1, Right
-  'CANCER',      // Row 2, Left
-  'LEO',         // Row 2, Middle
-  'VIRGO',       // Row 2, Right
-  'LIBRA',       // Row 3, Left
-  'SCORPIO',     // Row 3, Middle
-  'SAGITTARIUS', // Row 3, Right
-  'CAPRICORN',   // Row 4, Left
-  'AQUARIUS',    // Row 4, Middle
-  'PISCES',      // Row 4, Right
-];
-
+const ACTIVE_VARIANT = 'zodiac-en';//import.meta.env.VITE_APP_VARIANT || 'zodiac-en';
 const HEADER_HEIGHT = 64;
 const ROW_HEIGHT = 76; // Matches CSS --row-height
-const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in the sign
+const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -30,40 +18,94 @@ const SHORT_MONTHS = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
-function generateMonthlyNotes(count) {
+// Deterministic decoy code so labels stay identical across re-renders
+function getDecoyCode(year, monthIdx) {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+  let seed = year * 37 + monthIdx * 101 + 17;
+  let code = '#';
+  for (let i = 0; i < 6; i++) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    code += chars[seed % chars.length];
+  }
+  return code;
+}
+
+function generateMonthlyNotes(count, inputConfig) {
   const now = new Date();
   const notes = [];
+  const inputRows = inputConfig.rows || [];
 
-  for (let i = count - 1; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+  for (let i = 0; i < count; i++) {
+    const monthsAgo = count - 1 - i;
+    const d = new Date(now.getFullYear(), now.getMonth() - monthsAgo, 1);
     const year = d.getFullYear();
     const monthIdx = d.getMonth();
-    const isCurrentMonth = i === 0;
+    const isCurrentMonth = monthsAgo === 0;
 
     const lastDay = new Date(year, monthIdx + 1, 0).getDate();
     const dateLabel = isCurrentMonth
       ? 'This month'
       : `${SHORT_MONTHS[monthIdx]} ${lastDay}`;
 
+    let preview;
+    if (i < inputRows.length && inputRows[i].label) {
+      preview = inputRows[i].label;
+    } else if (isCurrentMonth && !inputConfig.useDecoyCodes) {
+      preview = 'Schedule';
+    } else if (inputConfig.useDecoyCodes) {
+      preview = getDecoyCode(year, monthIdx);
+    } else {
+      preview = isCurrentMonth ? 'Schedule' : 'Monthly log';
+    }
+
     notes.push({
       id: `${year}-${monthIdx + 1}`,
       title: `${MONTH_NAMES[monthIdx]} ${year}`,
       date: dateLabel,
-      preview: isCurrentMonth ? 'Schedule' : 'Monthly log',
+      preview,
     });
   }
 
   return notes;
 }
 
+function resolveRevealText(revealConfig, recordedVars, requiredVars) {
+  const orderedValues = requiredVars.map((v) => recordedVars[v]);
+  const mapKey = orderedValues.join('|');
+
+  if (revealConfig.map && Object.prototype.hasOwnProperty.call(revealConfig.map, mapKey)) {
+    return revealConfig.map[mapKey];
+  }
+
+  if (revealConfig.template) {
+    const labels = revealConfig.valueLabels || {};
+    return revealConfig.template.replace(/\{(\d+)\}/g, (_, idxStr) => {
+      const raw = recordedVars[Number(idxStr)];
+      return labels[raw] ?? raw ?? '';
+    });
+  }
+
+  return orderedValues.join(' ');
+}
+
 export default function App() {
-  const [fillerCount, setFillerCount] = useState(10);
+  const revealConfig = revealsConfig[ACTIVE_VARIANT] || revealsConfig['zodiac-en'];
+  const inputConfig = inputsConfig[revealConfig.inputId] || inputsConfig['zodiac-4x3'];
+
+  const requiredVars = useMemo(() => {
+    const unique = new Set(inputConfig.rows.map((row) => row.var));
+    return Array.from(unique).sort((a, b) => a - b);
+  }, [inputConfig]);
+
+  const [fillerCount, setFillerCount] = useState(
+    Math.max(10, inputConfig.rows.length)
+  );
   const [activeNote, setActiveNote] = useState(null);
-  const [selectedSign, setSelectedSign] = useState(null);
+  const [revealText, setRevealText] = useState('');
 
   const listRef = useRef(null);
-  const pendingSignRef = useRef(null);   // Set on touchstart, NOT yet locked
-  const recordedSignRef = useRef(null);  // Locked in once scroll initiates
+  const pendingInputRef = useRef(null);  // { varIndex, value } set on touchstart
+  const recordedVarsRef = useRef({});    // { [varIndex]: value } locked per variable
   const hasScrolledDownRef = useRef(false);
   const scrollEndTimerRef = useRef(null);
 
@@ -71,7 +113,9 @@ export default function App() {
     const updateNoteCount = () => {
       const availableHeight = window.innerHeight - HEADER_HEIGHT;
       const rowsThatFit = Math.floor(availableHeight / ROW_HEIGHT);
-      const count = Math.max(6, Math.min(20, rowsThatFit + 2));
+      const minForInputs = inputConfig.rows.length;
+      const minForOffscreen = Math.max(6, rowsThatFit + 2);
+      const count = Math.min(24, Math.max(minForInputs, minForOffscreen));
       setFillerCount(count);
     };
 
@@ -81,36 +125,44 @@ export default function App() {
       window.removeEventListener('resize', updateNoteCount);
       if (scrollEndTimerRef.current) clearTimeout(scrollEndTimerRef.current);
     };
-  }, []);
+  }, [inputConfig.rows.length]);
 
   const visibleNotes = useMemo(
-    () => generateMonthlyNotes(fillerCount),
-    [fillerCount]
+    () => generateMonthlyNotes(fillerCount, inputConfig),
+    [fillerCount, inputConfig]
   );
 
-  // Record a *pending* sign when a finger lands on one of the first 4 rows
+  // Record a *pending* value when a finger lands on an active input row
   const handleRowTouchStart = (rowIndex, e) => {
-    if (recordedSignRef.current !== null) return;
-    if (rowIndex < 0 || rowIndex > 3) return;
+    const rowDef = inputConfig.rows[rowIndex];
+    if (!rowDef) return;
+
+    // Ignore if this variable is already locked
+    if (recordedVarsRef.current[rowDef.var] !== undefined) return;
 
     const touch = e.touches ? e.touches[0] : e;
     const x = touch.clientX;
     const width = window.innerWidth;
+    const zones = rowDef.zones;
+    if (!zones || zones.length === 0) return;
 
-    let col = 0; // Left third
-    if (x >= (width * 2) / 3) col = 2; // Right third
-    else if (x >= width / 3) col = 1; // Middle third
+    const col = Math.min(
+      zones.length - 1,
+      Math.max(0, Math.floor((x / width) * zones.length))
+    );
 
-    const signIndex = rowIndex * 3 + col; // 0..11
-    pendingSignRef.current = ZODIAC_SIGNS[signIndex];
+    pendingInputRef.current = {
+      varIndex: rowDef.var,
+      value: zones[col],
+    };
   };
 
-  // Clear pending sign if the user lifts without actually scrolling
+  // Clear pending input if the user lifts without actually scrolling
   const handleRowTouchEnd = () => {
     if (!hasScrolledDownRef.current) {
       setTimeout(() => {
         if (!hasScrolledDownRef.current) {
-          pendingSignRef.current = null;
+          pendingInputRef.current = null;
         }
       }, 150);
     }
@@ -120,12 +172,15 @@ export default function App() {
     if (!listRef.current) return;
     const scrollTop = listRef.current.scrollTop;
 
-    // 1. Commit the pending sign only once actual scrolling has started
+    // 1. Commit the pending variable once scrolling has initiated
     if (scrollTop >= SCROLL_COMMIT_THRESHOLD) {
       hasScrolledDownRef.current = true;
-      if (recordedSignRef.current === null && pendingSignRef.current !== null) {
-        recordedSignRef.current = pendingSignRef.current;
-        pendingSignRef.current = null;
+      if (pendingInputRef.current !== null) {
+        const { varIndex, value } = pendingInputRef.current;
+        if (recordedVarsRef.current[varIndex] === undefined) {
+          recordedVarsRef.current[varIndex] = value;
+        }
+        pendingInputRef.current = null;
       }
     }
 
@@ -135,21 +190,28 @@ export default function App() {
       if (!listRef.current) return;
       const settledTop = listRef.current.scrollTop;
       if (hasScrolledDownRef.current && settledTop <= 2) {
-        recordedSignRef.current = null;
-        pendingSignRef.current = null;
+        recordedVarsRef.current = {};
+        pendingInputRef.current = null;
         hasScrolledDownRef.current = false;
       }
     }, 100);
   };
 
   const openPredictionNote = () => {
-    // Do nothing if no input has been recorded yet
-    if (recordedSignRef.current === null) return;
+    // Only open if every required variable has been locked
+    const allLocked = requiredVars.every(
+      (v) => recordedVarsRef.current[v] !== undefined
+    );
+    if (!allLocked) return;
 
-    const signToShow = recordedSignRef.current;
-    setSelectedSign(signToShow);
+    const text = resolveRevealText(
+      revealConfig,
+      recordedVarsRef.current,
+      requiredVars
+    );
+    setRevealText(text);
     setActiveNote({
-      title: 'Prediction',
+      title: revealConfig.noteTitle || 'Prediction',
       date: 'today',
     });
   };
@@ -165,11 +227,11 @@ export default function App() {
       scrollEndTimerRef.current = null;
     }
 
-    pendingSignRef.current = null;
-    recordedSignRef.current = null;
+    pendingInputRef.current = null;
+    recordedVarsRef.current = {};
     hasScrolledDownRef.current = false;
 
-    setSelectedSign(null);
+    setRevealText('');
     setActiveNote(null);
 
     requestAnimationFrame(() => {
@@ -180,6 +242,7 @@ export default function App() {
   };
 
   const isDetailOpen = activeNote !== null;
+  const revealSizeClass = revealConfig.revealSize || 'large';
 
   return (
     <div
@@ -236,7 +299,9 @@ export default function App() {
             onClick={openPredictionNote}
           >
             <div className="note-row-top">
-              <span className="note-row-title">Prediction</span>
+              <span className="note-row-title">
+                {revealConfig.noteTitle || 'Prediction'}
+              </span>
               <span className="note-row-date">Today</span>
             </div>
             <div className="note-row-preview">Saved note</div>
@@ -296,8 +361,8 @@ export default function App() {
           <main className="note-detail">
             <div className="detail-meta">Edited {activeNote.date}</div>
             <h1 className="detail-title">{activeNote.title}</h1>
-            <div className="detail-body">
-              {selectedSign}
+            <div className={`detail-body ${revealSizeClass}`}>
+              {revealText}
             </div>
           </main>
         </>

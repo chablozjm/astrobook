@@ -1,0 +1,47 @@
+{
+  "zodiac-en": {
+    "inputId": "zodiac-4x3",
+    "noteTitle": "Prediction",
+    "revealSize": "large",
+    "map": {
+      "ARIES": "ARIES",
+      "TAURUS": "TAURUS",
+      "GEMINI": "GEMINI",
+      "CANCER": "CANCER",
+      "LEO": "LEO",
+      "VIRGO": "VIRGO",
+      "LIBRA": "LIBRA",
+      "SCORPIO": "SCORPIO",
+      "SAGITTARIUS": "SAGITTARIUS",
+      "CAPRICORN": "CAPRICORN",
+      "AQUARIUS": "AQUARIUS",
+      "PISCES": "PISCES"
+    }
+  },
+  "cards-en": {
+    "inputId": "cards-2plus5",
+    "noteTitle": "Prediction",
+    "revealSize": "large",
+    "template": "{1} of {0}",
+    "valueLabels": {
+      "S": "Spades",
+      "H": "Hearts",
+      "C": "Clubs",
+      "D": "Diamonds",
+      "A": "Ace",
+      "J": "Jack",
+      "Q": "Queen",
+      "K": "King"
+    },
+    "map": {}
+  },
+  "cards-sv": {
+    "inputId": "cards-2plus5",
+    "noteTitle": "Förutsägelse",
+    "revealSize": "large",
+    "map": {
+      "S|A": "Spader ess",
+      "H|Q": "Hjärter dam"
+    }
+  }
+}

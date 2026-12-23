@@ -186,10 +186,28 @@ body,
 }
 
 .detail-body {
+  color: #111111;
+  white-space: pre-line;
+}
+
+.detail-body.small {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #2c2c2e;
+}
+
+.detail-body.medium {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-top: 12px;
+}
+
+.detail-body.large {
   font-size: 38px;
   font-weight: 600;
   line-height: 1.2;
-  color: #111111;
   margin-top: 24px;
   letter-spacing: -0.02em;
 }
