@@ -1,5 +1,6 @@
 {
   "en": {
+    "name": "English",
     "appTitle": "Notes",
     "notesCount": "{count} notes",
     "thisMonth": "This month",
@@ -12,6 +13,17 @@
     "todayLower": "today",
     "moreOptions": "More options",
     "newNote": "New note",
+    "confirmSettingsTitle": "Open settings?",
+    "cancel": "Cancel",
+    "open": "Open",
+    "settingsTitle": "Settings",
+    "languageLabel": "Language",
+    "templateLabel": "Template",
+    "close": "Done",
+    "templates": {
+      "cards": "Cards",
+      "zodiac": "Zodiac"
+    },
     "months": [
       "January",
       "February",
@@ -42,6 +54,7 @@
     ]
   },
   "sv": {
+    "name": "Svenska",
     "appTitle": "Anteckningar",
     "notesCount": "{count} anteckningar",
     "thisMonth": "Denna månad",
@@ -54,6 +67,17 @@
     "todayLower": "idag",
     "moreOptions": "Fler alternativ",
     "newNote": "Ny anteckning",
+    "confirmSettingsTitle": "Öppna inställningar?",
+    "cancel": "Avbryt",
+    "open": "Öppna",
+    "settingsTitle": "Inställningar",
+    "languageLabel": "Språk",
+    "templateLabel": "Mall",
+    "close": "Klar",
+    "templates": {
+      "cards": "Kort",
+      "zodiac": "Stjärntecken"
+    },
     "months": [
       "Januari",
       "Februari",
@@ -84,6 +108,7 @@
     ]
   },
   "no": {
+    "name": "Norsk",
     "appTitle": "Notater",
     "notesCount": "{count} notater",
     "thisMonth": "Denne måneden",
@@ -96,6 +121,17 @@
     "todayLower": "i dag",
     "moreOptions": "Flere alternativer",
     "newNote": "Nytt notat",
+    "confirmSettingsTitle": "Åpne innstillinger?",
+    "cancel": "Avbryt",
+    "open": "Åpne",
+    "settingsTitle": "Innstillinger",
+    "languageLabel": "Språk",
+    "templateLabel": "Mal",
+    "close": "Ferdig",
+    "templates": {
+      "cards": "Kort",
+      "zodiac": "Stjernetegn"
+    },
     "months": [
       "Januar",
       "Februar",
@@ -126,6 +162,7 @@
     ]
   },
   "da": {
+    "name": "Dansk",
     "appTitle": "Noter",
     "notesCount": "{count} noter",
     "thisMonth": "Denne måned",
@@ -138,6 +175,17 @@
     "todayLower": "i dag",
     "moreOptions": "Flere valgmuligheder",
     "newNote": "Ny note",
+    "confirmSettingsTitle": "Åbn indstillinger?",
+    "cancel": "Annuller",
+    "open": "Åbn",
+    "settingsTitle": "Indstillinger",
+    "languageLabel": "Sprog",
+    "templateLabel": "Skabelon",
+    "close": "Færdig",
+    "templates": {
+      "cards": "Kort",
+      "zodiac": "Stjernetegn"
+    },
     "months": [
       "Januar",
       "Februar",
@@ -168,6 +216,7 @@
     ]
   },
   "fi": {
+    "name": "Suomi",
     "appTitle": "Muistiinpanot",
     "notesCount": "{count} muistiinpanoa",
     "thisMonth": "Tässä kuussa",
@@ -180,6 +229,17 @@
     "todayLower": "tänään",
     "moreOptions": "Lisää vaihtoehtoja",
     "newNote": "Uusi muistiinpano",
+    "confirmSettingsTitle": "Avaa asetukset?",
+    "cancel": "Peruuta",
+    "open": "Avaa",
+    "settingsTitle": "Asetukset",
+    "languageLabel": "Kieli",
+    "templateLabel": "Pohja",
+    "close": "Valmis",
+    "templates": {
+      "cards": "Kortit",
+      "zodiac": "Horoskooppi"
+    },
     "months": [
       "Tammikuu",
       "Helmikuu",
@@ -210,6 +270,7 @@
     ]
   },
   "es": {
+    "name": "Español",
     "appTitle": "Notas",
     "notesCount": "{count} notas",
     "thisMonth": "Este mes",
@@ -222,6 +283,17 @@
     "todayLower": "hoy",
     "moreOptions": "Más opciones",
     "newNote": "Nueva nota",
+    "confirmSettingsTitle": "¿Abrir ajustes?",
+    "cancel": "Cancelar",
+    "open": "Abrir",
+    "settingsTitle": "Ajustes",
+    "languageLabel": "Idioma",
+    "templateLabel": "Plantilla",
+    "close": "Listo",
+    "templates": {
+      "cards": "Cartas",
+      "zodiac": "Zodiaco"
+    },
     "months": [
       "Enero",
       "Febrero",
@@ -252,6 +324,7 @@
     ]
   },
   "fr": {
+    "name": "Français",
     "appTitle": "Notes",
     "notesCount": "{count} notes",
     "thisMonth": "Ce mois-ci",
@@ -264,6 +337,17 @@
     "todayLower": "aujourd'hui",
     "moreOptions": "Plus d'options",
     "newNote": "Nouvelle note",
+    "confirmSettingsTitle": "Ouvrir les réglages ?",
+    "cancel": "Annuler",
+    "open": "Ouvrir",
+    "settingsTitle": "Réglages",
+    "languageLabel": "Langue",
+    "templateLabel": "Modèle",
+    "close": "Terminé",
+    "templates": {
+      "cards": "Cartes",
+      "zodiac": "Zodiaque"
+    },
     "months": [
       "Janvier",
       "Février",
@@ -294,6 +378,7 @@
     ]
   },
   "de": {
+    "name": "Deutsch",
     "appTitle": "Notizen",
     "notesCount": "{count} Notizen",
     "thisMonth": "Diesen Monat",
@@ -306,6 +391,17 @@
     "todayLower": "heute",
     "moreOptions": "Weitere Optionen",
     "newNote": "Neue Notiz",
+    "confirmSettingsTitle": "Einstellungen öffnen?",
+    "cancel": "Abbrechen",
+    "open": "Öffnen",
+    "settingsTitle": "Einstellungen",
+    "languageLabel": "Sprache",
+    "templateLabel": "Vorlage",
+    "close": "Fertig",
+    "templates": {
+      "cards": "Karten",
+      "zodiac": "Sternzeichen"
+    },
     "months": [
       "Januar",
       "Februar",
@@ -336,6 +432,7 @@
     ]
   },
   "it": {
+    "name": "Italiano",
     "appTitle": "Note",
     "notesCount": "{count} note",
     "thisMonth": "Questo mese",
@@ -348,6 +445,17 @@
     "todayLower": "oggi",
     "moreOptions": "Altre opzioni",
     "newNote": "Nuova nota",
+    "confirmSettingsTitle": "Aprire impostazioni?",
+    "cancel": "Annulla",
+    "open": "Apri",
+    "settingsTitle": "Impostazioni",
+    "languageLabel": "Lingua",
+    "templateLabel": "Modello",
+    "close": "Fatto",
+    "templates": {
+      "cards": "Carte",
+      "zodiac": "Segni"
+    },
     "months": [
       "Gennaio",
       "Febbraio",
@@ -378,6 +486,7 @@
     ]
   },
   "pt": {
+    "name": "Português",
     "appTitle": "Notas",
     "notesCount": "{count} notas",
     "thisMonth": "Este mês",
@@ -390,6 +499,17 @@
     "todayLower": "hoje",
     "moreOptions": "Mais opções",
     "newNote": "Nova nota",
+    "confirmSettingsTitle": "Abrir definições?",
+    "cancel": "Cancelar",
+    "open": "Abrir",
+    "settingsTitle": "Definições",
+    "languageLabel": "Idioma",
+    "templateLabel": "Modelo",
+    "close": "Concluído",
+    "templates": {
+      "cards": "Cartas",
+      "zodiac": "Zodíaco"
+    },
     "months": [
       "Janeiro",
       "Fevereiro",

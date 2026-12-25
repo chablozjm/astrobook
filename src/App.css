@@ -242,3 +242,89 @@ body,
   cursor: default;
   z-index: 10;
 }
+
+.edit-fab:active {
+  transform: scale(0.96);
+  filter: brightness(0.95);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 320px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.modal-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.settings-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5f6368;
+}
+
+.settings-select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  color: #1f1f1f;
+  background-color: #f4f4f6;
+  border: 1px solid #d2d2d7;
+  border-radius: 10px;
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-btn {
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-btn.secondary {
+  background-color: #ececef;
+  color: #3c4043;
+}
+
+.modal-btn.primary {
+  background-color: #fbbc04;
+  color: #202124;
+}
+
+.modal-btn:active {
+  opacity: 0.8;
+}

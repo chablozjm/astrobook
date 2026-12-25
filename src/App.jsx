@@ -4,10 +4,45 @@ import revealsConfig from './data/reveals.json';
 import languagesConfig from './data/languages.json';
 import './App.css';
 
-const ACTIVE_VARIANT = 'cards-it';//import.meta.env.VITE_APP_VARIANT || 'zodiac-en';
+const DEFAULT_VARIANT = import.meta.env.VITE_APP_VARIANT || 'cards-en';
+const STORAGE_KEY = 'notes_pwa_settings_v1';
 const HEADER_HEIGHT = 64;
 const ROW_HEIGHT = 76; // Matches CSS --row-height
 const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
+
+const AVAILABLE_LANGUAGES = Object.keys(languagesConfig);
+const AVAILABLE_TEMPLATES = ['cards', 'zodiac'];
+
+function parseVariant(variant) {
+  if (typeof variant === 'string' && variant.includes('-')) {
+    const idx = variant.lastIndexOf('-');
+    const template = variant.slice(0, idx);
+    const lang = variant.slice(idx + 1);
+    if (AVAILABLE_TEMPLATES.includes(template) && languagesConfig[lang]) {
+      return { template, lang };
+    }
+  }
+  return { template: 'cards', lang: 'en' };
+}
+
+function loadInitialSettings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        AVAILABLE_TEMPLATES.includes(parsed.template) &&
+        languagesConfig[parsed.lang]
+      ) {
+        return { template: parsed.template, lang: parsed.lang };
+      }
+    }
+  } catch {
+    // Ignore storage read errors and fall back to default
+  }
+  return parseVariant(DEFAULT_VARIANT);
+}
 
 // Deterministic decoy code so labels stay identical across re-renders
 function getDecoyCode(year, monthIdx) {
@@ -92,8 +127,13 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars) {
 }
 
 export default function App() {
-  const revealConfig = revealsConfig[ACTIVE_VARIANT] || revealsConfig['zodiac-en'];
-  const inputConfig = inputsConfig[revealConfig.inputId] || inputsConfig['zodiac-4x3'];
+  const [settings, setSettings] = useState(loadInitialSettings);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
+
+  const activeVariantKey = `${settings.template}-${settings.lang}`;
+  const revealConfig = revealsConfig[activeVariantKey] || revealsConfig['cards-en'];
+  const inputConfig = inputsConfig[revealConfig.inputId] || inputsConfig['cards-2plus5'];
   const langCode = revealConfig.lang || 'en';
   const lang = languagesConfig[langCode] || languagesConfig.en;
 
@@ -229,7 +269,7 @@ export default function App() {
     setActiveNote(null);
   };
 
-  // Stealth full reset wired to the three-dots menu button
+  // Stealth full reset wired to the floating "New note" button on the list view
   const handleStealthReset = () => {
     if (scrollEndTimerRef.current) {
       clearTimeout(scrollEndTimerRef.current);
@@ -248,6 +288,17 @@ export default function App() {
         listRef.current.scrollTop = 0;
       }
     });
+  };
+
+  const handleSettingChange = (key, value) => {
+    const next = { ...settings, [key]: value };
+    setSettings(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage write errors
+    }
+    handleStealthReset();
   };
 
   const isDetailOpen = activeNote !== null;
@@ -272,7 +323,7 @@ export default function App() {
               className="header-menu-btn"
               type="button"
               aria-label={lang.moreOptions}
-              onClick={handleStealthReset}
+              onClick={() => setShowConfirmModal(true)}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="5" r="1.8" />
@@ -324,7 +375,13 @@ export default function App() {
           </div>
         </div>
 
-        <button className="edit-fab" type="button" aria-label={lang.newNote}>
+        {/* Floating "New note" button doubles as stealth reset (list view only) */}
+        <button
+          className="edit-fab"
+          type="button"
+          aria-label={lang.newNote}
+          onClick={handleStealthReset}
+        >
           <svg
             width="20"
             height="20"
@@ -364,7 +421,7 @@ export default function App() {
               className="header-menu-btn"
               type="button"
               aria-label={lang.moreOptions}
-              onClick={handleStealthReset}
+              onClick={() => setShowConfirmModal(true)}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="5" r="1.8" />
@@ -382,6 +439,89 @@ export default function App() {
             </div>
           </main>
         </>
+      )}
+
+      {/* Confirmation dialog before opening settings */}
+      {showConfirmModal && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setShowConfirmModal(false)}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 className="modal-title">{lang.confirmSettingsTitle}</h2>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="modal-btn secondary"
+                onClick={() => setShowConfirmModal(false)}
+              >
+                {lang.cancel}
+              </button>
+              <button
+                type="button"
+                className="modal-btn primary"
+                onClick={() => {
+                  setShowConfirmModal(false);
+                  setShowSettingsModal(true);
+                }}
+              >
+                {lang.open}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Settings modal (dropdowns save immediately to localStorage) */}
+      {showSettingsModal && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setShowSettingsModal(false)}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 className="modal-title">{lang.settingsTitle}</h2>
+
+            <label className="settings-field">
+              <span className="settings-label">{lang.languageLabel}</span>
+              <select
+                className="settings-select"
+                value={settings.lang}
+                onChange={(e) => handleSettingChange('lang', e.target.value)}
+              >
+                {AVAILABLE_LANGUAGES.map((code) => (
+                  <option key={code} value={code}>
+                    {languagesConfig[code].name || code}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="settings-field">
+              <span className="settings-label">{lang.templateLabel}</span>
+              <select
+                className="settings-select"
+                value={settings.template}
+                onChange={(e) => handleSettingChange('template', e.target.value)}
+              >
+                {AVAILABLE_TEMPLATES.map((tpl) => (
+                  <option key={tpl} value={tpl}>
+                    {lang.templates?.[tpl] || tpl}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="modal-btn primary"
+                onClick={() => setShowSettingsModal(false)}
+              >
+                {lang.close}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
