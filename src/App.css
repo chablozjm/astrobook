@@ -113,6 +113,19 @@ body,
   background-color: #ffffff;
 }
 
+.note-row.separator {
+  background-color: #f4f4f6;
+  border-bottom: 1px solid #e2e2e7;
+}
+
+.separator-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8e8e93;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .note-row.clickable {
   cursor: pointer;
 }

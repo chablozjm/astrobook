@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import inputsConfig from './data/inputs.json';
 import revealsConfig from './data/reveals.json';
 import languagesConfig from './data/languages.json';
-import './app.css';
+import './App.css';
 
-const ACTIVE_VARIANT = 'cards-sv';//import.meta.env.VITE_APP_VARIANT || 'zodiac-en';
+const ACTIVE_VARIANT = 'cards-it';//import.meta.env.VITE_APP_VARIANT || 'zodiac-en';
 const HEADER_HEIGHT = 64;
 const ROW_HEIGHT = 76; // Matches CSS --row-height
 const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
@@ -21,7 +21,7 @@ function getDecoyCode(year, monthIdx) {
   return code;
 }
 
-function generateMonthlyNotes(count, inputConfig, lang) {
+function generateMonthlyNotes(count, inputConfig, lang, langCode) {
   const now = new Date();
   const notes = [];
   const inputRows = inputConfig.rows || [];
@@ -33,14 +33,25 @@ function generateMonthlyNotes(count, inputConfig, lang) {
     const monthIdx = d.getMonth();
     const isCurrentMonth = monthsAgo === 0;
 
+    const rowDef = i < inputRows.length ? inputRows[i] : null;
+    if (rowDef && rowDef.type === 'separator') {
+      notes.push({
+        id: `sep-${i}`,
+        type: 'separator',
+        title: lang.archive || 'Archive',
+      });
+      continue;
+    }
+
     const lastDay = new Date(year, monthIdx + 1, 0).getDate();
     const dateLabel = isCurrentMonth
       ? lang.thisMonth
       : `${lang.shortMonths[monthIdx]} ${lastDay}`;
 
+    const rowLabel = rowDef ? (rowDef.labels?.[langCode] ?? rowDef.label) : null;
     let preview;
-    if (i < inputRows.length && inputRows[i].label) {
-      preview = inputRows[i].label;
+    if (rowLabel) {
+      preview = rowLabel;
     } else if (isCurrentMonth && !inputConfig.useDecoyCodes) {
       preview = lang.schedule;
     } else if (inputConfig.useDecoyCodes) {
@@ -50,7 +61,8 @@ function generateMonthlyNotes(count, inputConfig, lang) {
     }
 
     notes.push({
-      id: `${year}-${monthIdx + 1}`,
+      id: `${year}-${monthIdx + 1}-${i}`,
+      type: 'note',
       title: `${lang.months[monthIdx]} ${year}`,
       date: dateLabel,
       preview,
@@ -82,10 +94,15 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars) {
 export default function App() {
   const revealConfig = revealsConfig[ACTIVE_VARIANT] || revealsConfig['zodiac-en'];
   const inputConfig = inputsConfig[revealConfig.inputId] || inputsConfig['zodiac-4x3'];
-  const lang = languagesConfig[revealConfig.lang] || languagesConfig.en;
+  const langCode = revealConfig.lang || 'en';
+  const lang = languagesConfig[langCode] || languagesConfig.en;
 
   const requiredVars = useMemo(() => {
-    const unique = new Set(inputConfig.rows.map((row) => row.var));
+    const unique = new Set(
+      inputConfig.rows
+        .filter((row) => row.type !== 'separator' && row.var !== undefined)
+        .map((row) => row.var)
+    );
     return Array.from(unique).sort((a, b) => a - b);
   }, [inputConfig]);
 
@@ -120,14 +137,14 @@ export default function App() {
   }, [inputConfig.rows.length]);
 
   const visibleNotes = useMemo(
-    () => generateMonthlyNotes(fillerCount, inputConfig, lang),
-    [fillerCount, inputConfig, lang]
+    () => generateMonthlyNotes(fillerCount, inputConfig, lang, langCode),
+    [fillerCount, inputConfig, lang, langCode]
   );
 
   // Record a *pending* value when a finger lands on an active input row
   const handleRowTouchStart = (rowIndex, e) => {
     const rowDef = inputConfig.rows[rowIndex];
-    if (!rowDef) return;
+    if (!rowDef || rowDef.type === 'separator') return;
 
     // Ignore if this variable is already locked
     if (recordedVarsRef.current[rowDef.var] !== undefined) return;
@@ -271,20 +288,26 @@ export default function App() {
           className="notes-list"
           onScroll={handleScroll}
         >
-          {visibleNotes.map((note, idx) => (
-            <div
-              key={note.id}
-              className="note-row"
-              onTouchStart={(e) => handleRowTouchStart(idx, e)}
-              onTouchEnd={handleRowTouchEnd}
-            >
-              <div className="note-row-top">
-                <span className="note-row-title">{note.title}</span>
-                <span className="note-row-date">{note.date}</span>
+          {visibleNotes.map((note, idx) =>
+            note.type === 'separator' ? (
+              <div key={note.id} className="note-row separator">
+                <span className="separator-title">{note.title}</span>
               </div>
-              <div className="note-row-preview">{note.preview}</div>
-            </div>
-          ))}
+            ) : (
+              <div
+                key={note.id}
+                className="note-row"
+                onTouchStart={(e) => handleRowTouchStart(idx, e)}
+                onTouchEnd={handleRowTouchEnd}
+              >
+                <div className="note-row-top">
+                  <span className="note-row-title">{note.title}</span>
+                  <span className="note-row-date">{note.date}</span>
+                </div>
+                <div className="note-row-preview">{note.preview}</div>
+              </div>
+            )
+          )}
 
           {/* Highlighted Prediction Note (warm tint, no pin icon) */}
           <div

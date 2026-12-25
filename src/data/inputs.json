@@ -45,7 +45,19 @@
           "S",
           "H"
         ],
-        "label": "#453SH"
+        "label": "#453SH",
+        "labels": {
+          "en": "#453SH",
+          "sv": "#453SH",
+          "no": "#453SH",
+          "da": "#453SH",
+          "fi": "#453PH",
+          "es": "#453PC",
+          "fr": "#PI453CO",
+          "de": "#453PH",
+          "it": "#453PC",
+          "pt": "#453EC"
+        }
       },
       {
         "var": 0,
@@ -53,7 +65,22 @@
           "C",
           "D"
         ],
-        "label": "#B53CD"
+        "label": "#B53CD",
+        "labels": {
+          "en": "#B53CD",
+          "sv": "#B53KR",
+          "no": "#B53KR",
+          "da": "#B53KR",
+          "fi": "#RI53RU",
+          "es": "#B53TD",
+          "fr": "#TR53CA",
+          "de": "#KR53KA",
+          "it": "#B53FQ",
+          "pt": "#B53PO"
+        }
+      },
+      {
+        "type": "separator"
       },
       {
         "var": 1,
@@ -62,7 +89,19 @@
           "2",
           "3"
         ],
-        "label": "#0E77FA"
+        "label": "#0E77FA",
+        "labels": {
+          "en": "#0E77FA",
+          "sv": "#0E77FE",
+          "no": "#0E77FE",
+          "da": "#0E77FE",
+          "fi": "#0E77FA",
+          "es": "#0E77FA",
+          "fr": "#0E77FA",
+          "de": "#0E77FA",
+          "it": "#0E77FA",
+          "pt": "#0E77FA"
+        }
       },
       {
         "var": 1,
@@ -89,14 +128,38 @@
           "J",
           "Q"
         ],
-        "label": "#602Q10"
+        "label": "#602Q10",
+        "labels": {
+          "en": "#602Q10",
+          "sv": "#602D10",
+          "no": "#602D10",
+          "da": "#602D10",
+          "fi": "#602R10",
+          "es": "#602Q10",
+          "fr": "#602D10",
+          "de": "#602D10",
+          "it": "#602D10",
+          "pt": "#602D10"
+        }
       },
       {
         "var": 1,
         "zones": [
           "K"
         ],
-        "label": "#6TY36K"
+        "label": "#6TY36K",
+        "labels": {
+          "en": "#6TY36K",
+          "sv": "#6TY36K",
+          "no": "#6TY36K",
+          "da": "#6TY36K",
+          "fi": "#6TY36K",
+          "es": "#6TY36R",
+          "fr": "#6TY36R",
+          "de": "#6TY36K",
+          "it": "#6TY36R",
+          "pt": "#6TY36R"
+        }
       }
     ]
   }
