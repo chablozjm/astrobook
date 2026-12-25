@@ -14,7 +14,7 @@ function getDecoyCode(year, monthIdx) {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
   let seed = year * 37 + monthIdx * 101 + 17;
   let code = '#';
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 5; i++) {
     seed = (seed * 1103515245 + 12345) & 0x7fffffff;
     code += chars[seed % chars.length];
   }
