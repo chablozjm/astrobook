@@ -151,6 +151,7 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
 export default function App() {
   const [settings, setSettings] = useState(loadInitialSettings);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   const activeVariantKey = `${settings.template}-${settings.lang}`;
   const revealConfig = revealsConfig[activeVariantKey] || revealsConfig['cards-en'];
@@ -320,12 +321,9 @@ export default function App() {
     });
   };
 
-  // Native system confirm dialog before opening full-screen settings
+  // Custom in-app confirmation modal before opening full-screen settings
   const handleMenuClick = () => {
-    const confirmed = window.confirm(lang.confirmSettingsTitle || 'Open settings?');
-    if (confirmed) {
-      setIsSettingsOpen(true);
-    }
+    setShowConfirmModal(true);
   };
 
   const handleSettingChange = (key, value) => {
@@ -556,6 +554,37 @@ export default function App() {
             </div>
           </main>
         </>
+      )}
+
+      {/* Custom confirmation modal before opening settings */}
+      {showConfirmModal && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setShowConfirmModal(false)}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 className="modal-title">{lang.confirmSettingsTitle}</h2>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="modal-btn secondary"
+                onClick={() => setShowConfirmModal(false)}
+              >
+                {lang.cancel}
+              </button>
+              <button
+                type="button"
+                className="modal-btn primary"
+                onClick={() => {
+                  setShowConfirmModal(false);
+                  setIsSettingsOpen(true);
+                }}
+              >
+                {lang.open}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
