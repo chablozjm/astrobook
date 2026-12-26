@@ -17,7 +17,8 @@
       "CAPRICORN": "CAPRICORN",
       "AQUARIUS": "AQUARIUS",
       "PISCES": "PISCES"
-    }
+    },
+    "isForce": false
   },
   "zodiac-sv": {
     "lang": "sv",
@@ -37,7 +38,8 @@
       "CAPRICORN": "STENBOCKEN",
       "AQUARIUS": "VATTUMANNEN",
       "PISCES": "FISKARNA"
-    }
+    },
+    "isForce": false
   },
   "zodiac-no": {
     "lang": "no",
@@ -57,7 +59,8 @@
       "CAPRICORN": "STEINBUKKEN",
       "AQUARIUS": "VANNMANNEN",
       "PISCES": "FISKENE"
-    }
+    },
+    "isForce": false
   },
   "zodiac-da": {
     "lang": "da",
@@ -77,7 +80,8 @@
       "CAPRICORN": "STENBUKKEN",
       "AQUARIUS": "VANDMANDEN",
       "PISCES": "FISKENE"
-    }
+    },
+    "isForce": false
   },
   "zodiac-fi": {
     "lang": "fi",
@@ -97,7 +101,8 @@
       "CAPRICORN": "KAURIS",
       "AQUARIUS": "VESIMIES",
       "PISCES": "KALAT"
-    }
+    },
+    "isForce": false
   },
   "zodiac-es": {
     "lang": "es",
@@ -117,7 +122,8 @@
       "CAPRICORN": "CAPRICORNIO",
       "AQUARIUS": "ACUARIO",
       "PISCES": "PISCIS"
-    }
+    },
+    "isForce": false
   },
   "zodiac-fr": {
     "lang": "fr",
@@ -137,7 +143,8 @@
       "CAPRICORN": "CAPRICORNE",
       "AQUARIUS": "VERSEAU",
       "PISCES": "POISSONS"
-    }
+    },
+    "isForce": false
   },
   "zodiac-de": {
     "lang": "de",
@@ -157,7 +164,8 @@
       "CAPRICORN": "STEINBOCK",
       "AQUARIUS": "WASSERMANN",
       "PISCES": "FISCHE"
-    }
+    },
+    "isForce": false
   },
   "zodiac-it": {
     "lang": "it",
@@ -177,7 +185,8 @@
       "CAPRICORN": "CAPRICORNO",
       "AQUARIUS": "ACQUARIO",
       "PISCES": "PESCI"
-    }
+    },
+    "isForce": false
   },
   "zodiac-pt": {
     "lang": "pt",
@@ -197,7 +206,8 @@
       "CAPRICORN": "CAPRICÓRNIO",
       "AQUARIUS": "AQUÁRIO",
       "PISCES": "PEIXES"
-    }
+    },
+    "isForce": false
   },
   "cards-en": {
     "lang": "en",
@@ -257,7 +267,8 @@
       "D|J": "Jack of Diamonds",
       "D|Q": "Queen of Diamonds",
       "D|K": "King of Diamonds"
-    }
+    },
+    "isForce": false
   },
   "cards-sv": {
     "lang": "sv",
@@ -317,7 +328,8 @@
       "D|J": "Ruter knekt",
       "D|Q": "Ruter dam",
       "D|K": "Ruter kung"
-    }
+    },
+    "isForce": false
   },
   "cards-no": {
     "lang": "no",
@@ -377,7 +389,8 @@
       "D|J": "Ruter knekt",
       "D|Q": "Ruter dame",
       "D|K": "Ruter konge"
-    }
+    },
+    "isForce": false
   },
   "cards-da": {
     "lang": "da",
@@ -437,7 +450,8 @@
       "D|J": "Ruder knægt",
       "D|Q": "Ruder dame",
       "D|K": "Ruder konge"
-    }
+    },
+    "isForce": false
   },
   "cards-fi": {
     "lang": "fi",
@@ -497,7 +511,8 @@
       "D|J": "Ruutu jätkä",
       "D|Q": "Ruutu rouva",
       "D|K": "Ruutu kuningas"
-    }
+    },
+    "isForce": false
   },
   "cards-es": {
     "lang": "es",
@@ -557,7 +572,8 @@
       "D|J": "Jota de Diamantes",
       "D|Q": "Reina de Diamantes",
       "D|K": "Rey de Diamantes"
-    }
+    },
+    "isForce": false
   },
   "cards-fr": {
     "lang": "fr",
@@ -617,7 +633,8 @@
       "D|J": "Valet de Carreau",
       "D|Q": "Dame de Carreau",
       "D|K": "Roi de Carreau"
-    }
+    },
+    "isForce": false
   },
   "cards-de": {
     "lang": "de",
@@ -677,7 +694,8 @@
       "D|J": "Karo Bube",
       "D|Q": "Karo Dame",
       "D|K": "Karo König"
-    }
+    },
+    "isForce": false
   },
   "cards-it": {
     "lang": "it",
@@ -737,7 +755,8 @@
       "D|J": "Fante di Quadri",
       "D|Q": "Donna di Quadri",
       "D|K": "Re di Quadri"
-    }
+    },
+    "isForce": false
   },
   "cards-pt": {
     "lang": "pt",
@@ -797,146 +816,167 @@
       "D|J": "Valete de Ouros",
       "D|Q": "Dama de Ouros",
       "D|K": "Rei de Ouros"
-    }
+    },
+    "isForce": false
   },
   "number-en": {
     "lang": "en",
     "inputId": "keypad-2digit",
     "noteTitle": "Prediction",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-en": {
     "lang": "en",
     "inputId": "keypad-2digit",
     "noteTitle": "Randomized deck",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-sv": {
     "lang": "sv",
     "inputId": "keypad-2digit",
     "noteTitle": "Förutsägelse",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-sv": {
     "lang": "sv",
     "inputId": "keypad-2digit",
     "noteTitle": "Blandad kortlek",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-no": {
     "lang": "no",
     "inputId": "keypad-2digit",
     "noteTitle": "Forutsigelse",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-no": {
     "lang": "no",
     "inputId": "keypad-2digit",
     "noteTitle": "Tilfeldig kortstokk",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-da": {
     "lang": "da",
     "inputId": "keypad-2digit",
     "noteTitle": "Forudsigelse",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-da": {
     "lang": "da",
     "inputId": "keypad-2digit",
     "noteTitle": "Blandet kortspil",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-fi": {
     "lang": "fi",
     "inputId": "keypad-2digit",
     "noteTitle": "Ennustus",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-fi": {
     "lang": "fi",
     "inputId": "keypad-2digit",
     "noteTitle": "Sekoitettu pakka",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-es": {
     "lang": "es",
     "inputId": "keypad-2digit",
     "noteTitle": "Predicción",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-es": {
     "lang": "es",
     "inputId": "keypad-2digit",
     "noteTitle": "Baraja mezclada",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-fr": {
     "lang": "fr",
     "inputId": "keypad-2digit",
     "noteTitle": "Prédiction",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-fr": {
     "lang": "fr",
     "inputId": "keypad-2digit",
     "noteTitle": "Jeu mélangé",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-de": {
     "lang": "de",
     "inputId": "keypad-2digit",
     "noteTitle": "Vorhersage",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-de": {
     "lang": "de",
     "inputId": "keypad-2digit",
     "noteTitle": "Gemischtes Kartenspiel",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-it": {
     "lang": "it",
     "inputId": "keypad-2digit",
     "noteTitle": "Previsione",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-it": {
     "lang": "it",
     "inputId": "keypad-2digit",
     "noteTitle": "Mazzo mescolato",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   },
   "number-pt": {
     "lang": "pt",
     "inputId": "keypad-2digit",
     "noteTitle": "Previsão",
     "revealSize": "large",
-    "resolver": "number1to100"
+    "resolver": "number1to100",
+    "isForce": false
   },
   "deck-pt": {
     "lang": "pt",
     "inputId": "keypad-2digit",
     "noteTitle": "Baralho misturado",
     "revealSize": "small",
-    "resolver": "deckForce"
+    "resolver": "deckForce",
+    "isForce": true
   }
 }

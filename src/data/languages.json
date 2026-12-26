@@ -21,10 +21,10 @@
     "forceCardLabel": "Force card",
     "close": "Done",
     "templates": {
-      "cards": "Cards",
-      "zodiac": "Zodiac",
-      "number": "Number",
-      "deck": "Deck"
+      "cards": "Card prediction",
+      "zodiac": "Zodiac prediction",
+      "number": "Number prediction",
+      "deck": "Card force"
     },
     "months": [
       "January",
@@ -77,10 +77,10 @@
     "forceCardLabel": "Tvingat kort",
     "close": "Klar",
     "templates": {
-      "cards": "Kort",
-      "zodiac": "Stjärntecken",
-      "number": "Nummer",
-      "deck": "Kortlek"
+      "cards": "Kortförutsägelse",
+      "zodiac": "Stjärnteckenförutsägelse",
+      "number": "Nummerförutsägelse",
+      "deck": "Kortforcering"
     },
     "months": [
       "Januari",
@@ -133,10 +133,10 @@
     "forceCardLabel": "Tvunget kort",
     "close": "Ferdig",
     "templates": {
-      "cards": "Kort",
-      "zodiac": "Stjernetegn",
-      "number": "Tall",
-      "deck": "Kortstokk"
+      "cards": "Kortforutsigelse",
+      "zodiac": "Stjernetegnforutsigelse",
+      "number": "Tallforutsigelse",
+      "deck": "Kortforsering"
     },
     "months": [
       "Januar",
@@ -189,10 +189,10 @@
     "forceCardLabel": "Tvunget kort",
     "close": "Færdig",
     "templates": {
-      "cards": "Kort",
-      "zodiac": "Stjernetegn",
-      "number": "Tal",
-      "deck": "Kortspil"
+      "cards": "Kortforudsigelse",
+      "zodiac": "Stjernetegnforudsigelse",
+      "number": "Talforudsigelse",
+      "deck": "Kortforcering"
     },
     "months": [
       "Januar",
@@ -245,10 +245,10 @@
     "forceCardLabel": "Pakotettu kortti",
     "close": "Valmis",
     "templates": {
-      "cards": "Kortit",
-      "zodiac": "Horoskooppi",
-      "number": "Numero",
-      "deck": "Korttipakka"
+      "cards": "Korttiennustus",
+      "zodiac": "Horoskooppiennustus",
+      "number": "Numeroennustus",
+      "deck": "Korttipakotus"
     },
     "months": [
       "Tammikuu",
@@ -301,10 +301,10 @@
     "forceCardLabel": "Carta forzada",
     "close": "Listo",
     "templates": {
-      "cards": "Cartas",
-      "zodiac": "Zodiaco",
-      "number": "Número",
-      "deck": "Baraja"
+      "cards": "Predicción de carta",
+      "zodiac": "Predicción de zodiaco",
+      "number": "Predicción de número",
+      "deck": "Forzaje de carta"
     },
     "months": [
       "Enero",
@@ -357,10 +357,10 @@
     "forceCardLabel": "Carte forcée",
     "close": "Terminé",
     "templates": {
-      "cards": "Cartes",
-      "zodiac": "Zodiaque",
-      "number": "Nombre",
-      "deck": "Jeu"
+      "cards": "Prédiction de carte",
+      "zodiac": "Prédiction zodiaque",
+      "number": "Prédiction de nombre",
+      "deck": "Forçage de carte"
     },
     "months": [
       "Janvier",
@@ -413,10 +413,10 @@
     "forceCardLabel": "Forcierte Karte",
     "close": "Fertig",
     "templates": {
-      "cards": "Karten",
-      "zodiac": "Sternzeichen",
-      "number": "Zahl",
-      "deck": "Kartenspiel"
+      "cards": "Kartenvorhersage",
+      "zodiac": "Sternzeichenvorhersage",
+      "number": "Zahlenvorhersage",
+      "deck": "Kartenforcierung"
     },
     "months": [
       "Januar",
@@ -469,10 +469,10 @@
     "forceCardLabel": "Carta forzata",
     "close": "Fatto",
     "templates": {
-      "cards": "Carte",
-      "zodiac": "Segni",
-      "number": "Numero",
-      "deck": "Mazzo"
+      "cards": "Previsione carta",
+      "zodiac": "Previsione segni",
+      "number": "Previsione numero",
+      "deck": "Forzatura carta"
     },
     "months": [
       "Gennaio",
@@ -525,10 +525,10 @@
     "forceCardLabel": "Carta forçada",
     "close": "Concluído",
     "templates": {
-      "cards": "Cartas",
-      "zodiac": "Zodíaco",
-      "number": "Número",
-      "deck": "Baralho"
+      "cards": "Previsão de carta",
+      "zodiac": "Previsão de zodíaco",
+      "number": "Previsão de número",
+      "deck": "Forçamento de carta"
     },
     "months": [
       "Janeiro",

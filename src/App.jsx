@@ -468,9 +468,11 @@ export default function App() {
           </header>
 
           <main className="note-detail">
-            <div className="detail-meta">{lang.editedPrefix} {activeNote.date}</div>
+            {!revealConfig.isForce && (
+              <div className="detail-meta">{lang.editedPrefix} {activeNote.date}</div>
+            )}
             <h1 className="detail-title">{activeNote.title}</h1>
-            <div className={`detail-body ${revealSizeClass}`}>
+            <div className={`detail-body ${revealSizeClass}${revealConfig.isForce ? ' force' : ''}`}>
               {revealText}
             </div>
           </main>

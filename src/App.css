@@ -248,26 +248,27 @@ body,
   filter: brightness(0.95);
 }
 
-/* Full-screen Settings page */
+.detail-body.force {
+  text-align: left;
+}
+
+/* Full-screen Settings page (flat white, no floating card box) */
 .settings-page {
   flex: 1;
   overflow-y: auto;
-  padding: 20px 20px max(env(safe-area-inset-bottom, 0px), 24px);
-  background-color: #f4f4f6;
+  padding: 8px 20px max(env(safe-area-inset-bottom, 0px), 24px);
+  background-color: #ffffff;
 }
 
 .settings-group {
   background-color: #ffffff;
-  border-radius: 14px;
-  border: 1px solid #e2e2e7;
-  overflow: hidden;
 }
 
 .settings-row {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px;
+  padding: 16px 0;
   border-bottom: 1px solid #ececef;
 }
 
