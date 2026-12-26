@@ -6,12 +6,22 @@ import './App.css';
 
 const DEFAULT_VARIANT = import.meta.env.VITE_APP_VARIANT || 'cards-en';
 const STORAGE_KEY = 'notes_pwa_settings_v1';
+const CUSTOM_TEMPLATES_KEY = 'notes_pwa_custom_templates_v1';
 const HEADER_HEIGHT = 64;
 const ROW_HEIGHT = 76; // Matches CSS --row-height
 const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
 
 const AVAILABLE_LANGUAGES = Object.keys(languagesConfig);
-const AVAILABLE_TEMPLATES = ['cards', 'zodiac', 'number', 'deck'];
+const BUILT_IN_TEMPLATES = ['cards', 'zodiac', 'number', 'deck'];
+const CUSTOM_SIZES = [3, 6, 10, 12, 100];
+
+const SIZE_TO_INPUT_ID = {
+  3: 'custom-1x3',
+  6: 'custom-2x3',
+  10: 'custom-keypad-1digit',
+  12: 'custom-4x3',
+  100: 'keypad-2digit',
+};
 
 // Fixed, natural-looking shuffled order of all 52 cards (used by the deck force)
 const BASE_SHUFFLED_DECK = [
@@ -28,11 +38,11 @@ function parseVariant(variant) {
     const idx = variant.lastIndexOf('-');
     const template = variant.slice(0, idx);
     const lang = variant.slice(idx + 1);
-    if (AVAILABLE_TEMPLATES.includes(template) && languagesConfig[lang]) {
-      return { template, lang, forceCard: 'S|A' };
+    if (BUILT_IN_TEMPLATES.includes(template) && languagesConfig[lang]) {
+      return { template, lang, forceCard: 'S|A', forceItemIdx: 0 };
     }
   }
-  return { template: 'cards', lang: 'en', forceCard: 'S|A' };
+  return { template: 'cards', lang: 'en', forceCard: 'S|A', forceItemIdx: 0 };
 }
 
 function loadInitialSettings() {
@@ -40,15 +50,12 @@ function loadInitialSettings() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (
-        parsed &&
-        AVAILABLE_TEMPLATES.includes(parsed.template) &&
-        languagesConfig[parsed.lang]
-      ) {
+      if (parsed && languagesConfig[parsed.lang] && typeof parsed.template === 'string') {
         return {
           template: parsed.template,
           lang: parsed.lang,
           forceCard: typeof parsed.forceCard === 'string' ? parsed.forceCard : 'S|A',
+          forceItemIdx: Number.isInteger(parsed.forceItemIdx) ? parsed.forceItemIdx : 0,
         };
       }
     }
@@ -56,6 +63,55 @@ function loadInitialSettings() {
     // Ignore storage read errors and fall back to default
   }
   return parseVariant(DEFAULT_VARIANT);
+}
+
+function loadCustomTemplates() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_TEMPLATES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return [];
+}
+
+function saveCustomTemplates(list) {
+  try {
+    localStorage.setItem(CUSTOM_TEMPLATES_KEY, JSON.stringify(list));
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
+// Highest 1-based index of a non-empty line
+function getHighestNonEmptyIndex(text) {
+  const lines = text.split('\n');
+  let maxIdx = 0;
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim().length > 0) {
+      maxIdx = i + 1;
+    }
+  }
+  return maxIdx;
+}
+
+// Build gutter labels for a given template size (last line is '0' for 10, '00' for 100)
+function getGutterLabels(size, textLineCount) {
+  const count = Math.max(size, textLineCount);
+  const labels = [];
+  for (let i = 1; i <= count; i++) {
+    if (size === 10 && i === 10) {
+      labels.push('0');
+    } else if (size === 100 && i === 100) {
+      labels.push('00');
+    } else {
+      labels.push(String(i));
+    }
+  }
+  return labels;
 }
 
 // Deterministic decoy code so labels stay identical across re-renders
@@ -112,23 +168,62 @@ function generateMonthlyNotes(count, inputConfig, lang, langCode) {
   return notes;
 }
 
-function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, forceCard) {
+function getNumericInput(recordedVars, size) {
+  if (size === 100) {
+    const tens = Number(recordedVars[0] ?? 0);
+    const units = Number(recordedVars[1] ?? 0);
+    const num = tens * 10 + units;
+    return num === 0 ? 100 : num;
+  }
+  if (size === 10) {
+    const val = Number(recordedVars[0] ?? 0);
+    return val === 0 ? 10 : val;
+  }
+  return Number(recordedVars[0] ?? 0);
+}
+
+function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, forceCard, customTemplate, forceItemIdx) {
+  // 0. Custom template resolver (prediction or force)
+  if (customTemplate) {
+    const pos = getNumericInput(recordedVars, customTemplate.size);
+    if (pos < 1 || pos > customTemplate.size) return null;
+
+    const items = customTemplate.items || [];
+    const targetRaw = items[pos - 1];
+    // Guard: empty line or out of range blocks opening
+    if (!targetRaw || targetRaw.trim().length === 0) return null;
+
+    if (!customTemplate.isForce) {
+      return targetRaw.trim();
+    }
+
+    // Force mode: collect all non-empty items (compact renumbering)
+    const nonEmptyItems = items.map((s) => s.trim()).filter((s) => s.length > 0);
+    if (nonEmptyItems.length === 0) return null;
+
+    const safeIdx = Math.min(nonEmptyItems.length - 1, Math.max(0, forceItemIdx));
+    const forceValue = nonEmptyItems[safeIdx];
+    const rest = nonEmptyItems.filter((_, idx) => idx !== safeIdx);
+
+    // Place forced item at the compact position corresponding to pos (clamped if sparse)
+    const insertIdx = Math.min(rest.length, pos - 1);
+    rest.splice(insertIdx, 0, forceValue);
+
+    return rest.map((val, idx) => `${idx + 1}. ${val}`).join('\n');
+  }
+
   const orderedValues = requiredVars.map((v) => recordedVars[v]);
 
   // 1. Dynamic 1-100 number resolver (00 -> 100)
   if (revealConfig.resolver === 'number1to100') {
-    const tens = Number(recordedVars[0] ?? 0);
-    const units = Number(recordedVars[1] ?? 0);
-    const num = tens * 10 + units;
-    return String(num === 0 ? 100 : num);
+    const num = getNumericInput(recordedVars, 100);
+    return String(num);
   }
 
   // 2. Dynamic DFB-style randomized deck force (52 cards, force card placed at position 1..52)
   if (revealConfig.resolver === 'deckForce') {
-    const tens = Number(recordedVars[0] ?? 0);
-    const units = Number(recordedVars[1] ?? 0);
-    const pos = tens * 10 + units;
-    if (pos < 1 || pos > 52) return null; // Invalid deck position
+    const pos = getNumericInput(recordedVars, 100);
+    if (pos < 1 || pos > 52) return null;
 
     const cardsMap = revealsConfig[`cards-${langCode}`]?.map || revealsConfig['cards-en'].map;
     const targetKey = cardsMap[forceCard] ? forceCard : 'S|A';
@@ -150,19 +245,64 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
 
 export default function App() {
   const [settings, setSettings] = useState(loadInitialSettings);
+  const [customTemplates, setCustomTemplates] = useState(loadCustomTemplates);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
-  const activeVariantKey = `${settings.template}-${settings.lang}`;
-  const revealConfig = revealsConfig[activeVariantKey] || revealsConfig['cards-en'];
-  const inputConfig = inputsConfig[revealConfig.inputId] || inputsConfig['cards-2plus5'];
-  const langCode = revealConfig.lang || 'en';
+  // Full-screen Custom Template Editor state
+  const [editorDraft, setEditorDraft] = useState(null); // null when closed
+
+  const gutterRef = useRef(null);
+  const textareaRef = useRef(null);
+
+  const langCode = settings.lang || 'en';
   const lang = languagesConfig[langCode] || languagesConfig.en;
+
+  // Custom templates visible ONLY in the currently selected language
+  const langCustomTemplates = useMemo(
+    () => customTemplates.filter((t) => t.lang === langCode),
+    [customTemplates, langCode]
+  );
+
+  // Resolve active custom template (if selected & belongs to active language)
+  const activeCustomTemplate = useMemo(() => {
+    if (typeof settings.template === 'string' && settings.template.startsWith('custom:')) {
+      const id = settings.template.slice('custom:'.length);
+      return langCustomTemplates.find((t) => t.id === id) || null;
+    }
+    return null;
+  }, [settings.template, langCustomTemplates]);
+
+  const effectiveTemplateKey = activeCustomTemplate
+    ? settings.template
+    : (BUILT_IN_TEMPLATES.includes(settings.template) ? settings.template : 'cards');
+
+  const activeVariantKey = `${effectiveTemplateKey}-${langCode}`;
+  const revealConfig = activeCustomTemplate
+    ? {
+        lang: langCode,
+        inputId: SIZE_TO_INPUT_ID[activeCustomTemplate.size] || 'custom-keypad-1digit',
+        noteTitle: activeCustomTemplate.noteTitle || lang.defaultPredictionTitle,
+        revealSize: activeCustomTemplate.isForce ? 'small' : 'large',
+        isForce: Boolean(activeCustomTemplate.isForce),
+      }
+    : (revealsConfig[activeVariantKey] || revealsConfig['cards-en']);
+
+  const inputConfig = inputsConfig[revealConfig.inputId] || inputsConfig['cards-2plus5'];
 
   const localizedCardsMap = useMemo(
     () => revealsConfig[`cards-${langCode}`]?.map || revealsConfig['cards-en'].map,
     [langCode]
   );
+
+  // Non-empty items for custom force dropdown
+  const customForceOptions = useMemo(() => {
+    if (!activeCustomTemplate || !activeCustomTemplate.isForce) return [];
+    return (activeCustomTemplate.items || [])
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+  }, [activeCustomTemplate]);
 
   const requiredVars = useMemo(() => {
     const unique = new Set(
@@ -248,7 +388,6 @@ export default function App() {
     if (!listRef.current) return;
     const scrollTop = listRef.current.scrollTop;
 
-    // 1. Commit the pending variable once scrolling has initiated
     if (scrollTop >= SCROLL_COMMIT_THRESHOLD) {
       hasScrolledDownRef.current = true;
       if (pendingInputRef.current !== null) {
@@ -260,7 +399,6 @@ export default function App() {
       }
     }
 
-    // 2. Deliberate reset: only after having scrolled down, and when scroll settles at top
     if (scrollEndTimerRef.current) clearTimeout(scrollEndTimerRef.current);
     scrollEndTimerRef.current = setTimeout(() => {
       if (!listRef.current) return;
@@ -274,7 +412,6 @@ export default function App() {
   };
 
   const openPredictionNote = () => {
-    // Only open if every required variable has been locked
     const allLocked = requiredVars.every(
       (v) => recordedVarsRef.current[v] !== undefined
     );
@@ -285,7 +422,9 @@ export default function App() {
       recordedVarsRef.current,
       requiredVars,
       langCode,
-      settings.forceCard
+      settings.forceCard,
+      activeCustomTemplate,
+      settings.forceItemIdx
     );
     if (text === null) return;
 
@@ -300,7 +439,6 @@ export default function App() {
     setActiveNote(null);
   };
 
-  // Stealth full reset wired to the floating "New note" button on the list view
   const handleStealthReset = () => {
     if (scrollEndTimerRef.current) {
       clearTimeout(scrollEndTimerRef.current);
@@ -321,13 +459,7 @@ export default function App() {
     });
   };
 
-  // Custom in-app confirmation modal before opening full-screen settings
-  const handleMenuClick = () => {
-    setShowConfirmModal(true);
-  };
-
-  const handleSettingChange = (key, value) => {
-    const next = { ...settings, [key]: value };
+  const persistSettings = (next) => {
     setSettings(next);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
@@ -337,10 +469,162 @@ export default function App() {
     handleStealthReset();
   };
 
+  const handleSettingChange = (key, value) => {
+    let next = { ...settings, [key]: value };
+    // When switching language, if current template is a custom template for another language, fall back to cards
+    if (key === 'lang' && typeof next.template === 'string' && next.template.startsWith('custom:')) {
+      const id = next.template.slice('custom:'.length);
+      const existsInNewLang = customTemplates.some((t) => t.id === id && t.lang === value);
+      if (!existsInNewLang) {
+        next.template = 'cards';
+      }
+    }
+    if (key === 'template') {
+      next.forceItemIdx = 0;
+    }
+    persistSettings(next);
+  };
+
+  const handleMenuClick = () => {
+    setShowConfirmModal(true);
+  };
+
+  // --- Custom Template Editor actions ---
+  const openNewTemplateEditor = () => {
+    setEditorDraft({
+      id: null,
+      isEdit: false,
+      name: '',
+      noteTitle: lang.defaultPredictionTitle || 'Prediction',
+      isForce: false,
+      size: 10,
+      text: '',
+    });
+  };
+
+  const openEditTemplateEditor = () => {
+    if (!activeCustomTemplate) return;
+    setEditorDraft({
+      id: activeCustomTemplate.id,
+      isEdit: true,
+      name: activeCustomTemplate.name,
+      noteTitle: activeCustomTemplate.noteTitle,
+      isForce: Boolean(activeCustomTemplate.isForce),
+      size: activeCustomTemplate.size,
+      text: (activeCustomTemplate.items || []).join('\n'),
+    });
+  };
+
+  const openDuplicateTemplateEditor = () => {
+    if (activeCustomTemplate) {
+      setEditorDraft({
+        id: null,
+        isEdit: false,
+        name: `${activeCustomTemplate.name}${lang.copySuffix || ' (copy)'}`,
+        noteTitle: activeCustomTemplate.noteTitle,
+        isForce: Boolean(activeCustomTemplate.isForce),
+        size: activeCustomTemplate.size,
+        text: (activeCustomTemplate.items || []).join('\n'),
+      });
+      return;
+    }
+
+    // Duplicate a built-in template in the currently selected language
+    const baseName = lang.templates?.[effectiveTemplateKey] || effectiveTemplateKey;
+    const builtInReveal = revealsConfig[`${effectiveTemplateKey}-${langCode}`] || revealsConfig['cards-en'];
+
+    let prefilledItems = [];
+    let defaultSize = 100;
+    let isForce = false;
+
+    if (effectiveTemplateKey === 'cards' || effectiveTemplateKey === 'deck') {
+      const cardsMap = revealsConfig[`cards-${langCode}`]?.map || revealsConfig['cards-en'].map;
+      prefilledItems = Object.values(cardsMap);
+      defaultSize = 100;
+      isForce = effectiveTemplateKey === 'deck';
+    } else if (effectiveTemplateKey === 'zodiac') {
+      prefilledItems = Object.values(builtInReveal.map || {});
+      defaultSize = 12;
+      isForce = false;
+    } else if (effectiveTemplateKey === 'number') {
+      prefilledItems = Array.from({ length: 100 }, (_, i) => String(i + 1));
+      defaultSize = 100;
+      isForce = false;
+    }
+
+    setEditorDraft({
+      id: null,
+      isEdit: false,
+      name: `${baseName}${lang.copySuffix || ' (copy)'}`,
+      noteTitle: builtInReveal.noteTitle || lang.defaultPredictionTitle,
+      isForce,
+      size: defaultSize,
+      text: prefilledItems.join('\n'),
+    });
+  };
+
+  const handleSaveDraft = () => {
+    if (!editorDraft) return;
+    const trimmedLines = editorDraft.text.split('\n').slice(0, editorDraft.size);
+    const id = editorDraft.isEdit && editorDraft.id
+      ? editorDraft.id
+      : `c_${Date.now()}`;
+
+    const entry = {
+      id,
+      lang: langCode,
+      name: editorDraft.name.trim() || lang.defaultCustomName || 'Custom list',
+      noteTitle: editorDraft.noteTitle.trim() || (editorDraft.isForce ? (lang.defaultForceTitle || 'List') : (lang.defaultPredictionTitle || 'Prediction')),
+      isForce: Boolean(editorDraft.isForce),
+      size: editorDraft.size,
+      items: trimmedLines,
+    };
+
+    const nextList = editorDraft.isEdit
+      ? customTemplates.map((t) => (t.id === id ? entry : t))
+      : [...customTemplates, entry];
+
+    setCustomTemplates(nextList);
+    saveCustomTemplates(nextList);
+    setEditorDraft(null);
+    persistSettings({
+      ...settings,
+      template: `custom:${id}`,
+      forceItemIdx: 0,
+    });
+  };
+
+  const handleDeleteConfirmed = () => {
+    if (!activeCustomTemplate) return;
+    const nextList = customTemplates.filter((t) => t.id !== activeCustomTemplate.id);
+    setCustomTemplates(nextList);
+    saveCustomTemplates(nextList);
+    setShowDeleteConfirm(false);
+    persistSettings({
+      ...settings,
+      template: 'cards',
+      forceItemIdx: 0,
+    });
+  };
+
+  const handleEditorScroll = () => {
+    if (gutterRef.current && textareaRef.current) {
+      gutterRef.current.scrollTop = textareaRef.current.scrollTop;
+    }
+  };
+
   const isDetailOpen = activeNote !== null;
-  const isListVisible = !isDetailOpen && !isSettingsOpen;
+  const isEditorOpen = editorDraft !== null;
+  const isListVisible = !isDetailOpen && !isSettingsOpen && !isEditorOpen;
   const revealSizeClass = revealConfig.revealSize || 'large';
   const notesCountLabel = lang.notesCount.replace('{count}', String(visibleNotes.length + 1));
+
+  // Editor derived values
+  const draftHighestIndex = editorDraft ? getHighestNonEmptyIndex(editorDraft.text) : 0;
+  const draftLineCount = editorDraft ? editorDraft.text.split('\n').length : 0;
+  const draftGutterLabels = editorDraft
+    ? getGutterLabels(editorDraft.size, draftLineCount)
+    : [];
 
   return (
     <div
@@ -394,7 +678,7 @@ export default function App() {
             </div>
           ))}
 
-          {/* Highlighted Prediction / Randomized Deck Note */}
+          {/* Highlighted Prediction / Force Note */}
           <div
             className="note-row prediction-target clickable"
             onClick={openPredictionNote}
@@ -432,8 +716,8 @@ export default function App() {
         </button>
       </div>
 
-      {/* Prediction detail view */}
-      {isDetailOpen && !isSettingsOpen && (
+      {/* Prediction / Force detail view */}
+      {isDetailOpen && !isSettingsOpen && !isEditorOpen && (
         <>
           <header className="app-header">
             <button className="header-back" type="button" onClick={goBackToList}>
@@ -478,7 +762,7 @@ export default function App() {
       )}
 
       {/* Full-screen Settings page */}
-      {isSettingsOpen && (
+      {isSettingsOpen && !isEditorOpen && (
         <>
           <header className="app-header">
             <button
@@ -524,18 +808,29 @@ export default function App() {
                 <span className="settings-label">{lang.templateLabel}</span>
                 <select
                   className="settings-select"
-                  value={settings.template}
+                  value={effectiveTemplateKey}
                   onChange={(e) => handleSettingChange('template', e.target.value)}
                 >
-                  {AVAILABLE_TEMPLATES.map((tpl) => (
-                    <option key={tpl} value={tpl}>
-                      {lang.templates?.[tpl] || tpl}
-                    </option>
-                  ))}
+                  <optgroup label={lang.builtInGroupLabel || 'Built-in'}>
+                    {BUILT_IN_TEMPLATES.map((tpl) => (
+                      <option key={tpl} value={tpl}>
+                        {lang.templates?.[tpl] || tpl}
+                      </option>
+                    ))}
+                  </optgroup>
+                  {langCustomTemplates.length > 0 && (
+                    <optgroup label={lang.customGroupLabel || 'Custom'}>
+                      {langCustomTemplates.map((ct) => (
+                        <option key={ct.id} value={`custom:${ct.id}`}>
+                          {ct.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
                 </select>
               </label>
 
-              {settings.template === 'deck' && (
+              {effectiveTemplateKey === 'deck' && (
                 <label className="settings-row">
                   <span className="settings-label">{lang.forceCardLabel}</span>
                   <select
@@ -551,6 +846,174 @@ export default function App() {
                   </select>
                 </label>
               )}
+
+              {activeCustomTemplate && activeCustomTemplate.isForce && customForceOptions.length > 0 && (
+                <label className="settings-row">
+                  <span className="settings-label">{lang.forceItemLabel || 'Force item'}</span>
+                  <select
+                    className="settings-select"
+                    value={Math.min(customForceOptions.length - 1, settings.forceItemIdx)}
+                    onChange={(e) => handleSettingChange('forceItemIdx', Number(e.target.value))}
+                  >
+                    {customForceOptions.map((label, idx) => (
+                      <option key={`${idx}-${label}`} value={idx}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              <div className="settings-actions-row">
+                <div className="settings-btn-group">
+                  {activeCustomTemplate && (
+                    <button
+                      type="button"
+                      className="settings-btn secondary"
+                      onClick={openEditTemplateEditor}
+                    >
+                      {lang.editTemplate || 'Edit'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="settings-btn secondary"
+                    onClick={openDuplicateTemplateEditor}
+                  >
+                    {lang.duplicateTemplate || 'Duplicate'}
+                  </button>
+                  {activeCustomTemplate && (
+                    <button
+                      type="button"
+                      className="settings-btn danger"
+                      onClick={() => setShowDeleteConfirm(true)}
+                    >
+                      {lang.deleteTemplate || 'Delete'}
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className="settings-btn primary full-width"
+                  onClick={openNewTemplateEditor}
+                >
+                  {lang.newTemplate || '+ New template'}
+                </button>
+              </div>
+            </div>
+          </main>
+        </>
+      )}
+
+      {/* Full-screen Custom Template Editor */}
+      {isEditorOpen && (
+        <>
+          <header className="app-header">
+            <button
+              className="header-back"
+              type="button"
+              onClick={() => setEditorDraft(null)}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+              <span>{lang.settingsTitle}</span>
+            </button>
+            <button
+              type="button"
+              className="header-save-btn"
+              onClick={handleSaveDraft}
+            >
+              {lang.save || 'Save'}
+            </button>
+          </header>
+
+          <main className="settings-page">
+            <div className="settings-group">
+              <label className="settings-row">
+                <span className="settings-label">{lang.templateNameLabel || 'Template name'}</span>
+                <input
+                  type="text"
+                  className="settings-input"
+                  value={editorDraft.name}
+                  onChange={(e) => setEditorDraft({ ...editorDraft, name: e.target.value })}
+                  placeholder={lang.defaultCustomName || 'Custom list'}
+                />
+              </label>
+
+              <label className="settings-row">
+                <span className="settings-label">{lang.noteTitleLabel || 'Note title'}</span>
+                <input
+                  type="text"
+                  className="settings-input"
+                  value={editorDraft.noteTitle}
+                  onChange={(e) => setEditorDraft({ ...editorDraft, noteTitle: e.target.value })}
+                  placeholder={editorDraft.isForce ? (lang.defaultForceTitle || 'List') : (lang.defaultPredictionTitle || 'Prediction')}
+                />
+              </label>
+
+              <div className="settings-row-inline">
+                <label className="settings-row flex-1">
+                  <span className="settings-label">{lang.modeLabel || 'Type'}</span>
+                  <select
+                    className="settings-select"
+                    value={editorDraft.isForce ? 'force' : 'prediction'}
+                    onChange={(e) => setEditorDraft({ ...editorDraft, isForce: e.target.value === 'force' })}
+                  >
+                    <option value="prediction">{lang.modePrediction || 'Prediction'}</option>
+                    <option value="force">{lang.modeForce || 'Force'}</option>
+                  </select>
+                </label>
+
+                <label className="settings-row flex-1">
+                  <span className="settings-label">{lang.sizeLabel || 'Outs / Size'}</span>
+                  <select
+                    className="settings-select"
+                    value={editorDraft.size}
+                    onChange={(e) => setEditorDraft({ ...editorDraft, size: Number(e.target.value) })}
+                  >
+                    {CUSTOM_SIZES.map((sz) => (
+                      <option
+                        key={sz}
+                        value={sz}
+                        disabled={sz < draftHighestIndex}
+                      >
+                        {(lang.sizeOption || '{n} outs').replace('{n}', String(sz))}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <div className="settings-row">
+                <span className="settings-label">{lang.itemsLabel || 'Items (one per line)'}</span>
+                <div className="code-editor-box">
+                  <div ref={gutterRef} className="code-editor-gutter" aria-hidden="true">
+                    {draftGutterLabels.map((lbl, idx) => (
+                      <div key={idx} className="code-editor-line-num">{lbl}</div>
+                    ))}
+                  </div>
+                  <textarea
+                    ref={textareaRef}
+                    className="code-editor-textarea"
+                    wrap="off"
+                    spellCheck={false}
+                    value={editorDraft.text}
+                    onChange={(e) => setEditorDraft({ ...editorDraft, text: e.target.value })}
+                    onScroll={handleEditorScroll}
+                  />
+                </div>
+              </div>
             </div>
           </main>
         </>
@@ -581,6 +1044,34 @@ export default function App() {
                 }}
               >
                 {lang.open}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Custom confirmation modal before deleting a custom template */}
+      {showDeleteConfirm && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setShowDeleteConfirm(false)}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 className="modal-title">{lang.confirmDeleteTitle || 'Delete template?'}</h2>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="modal-btn secondary"
+                onClick={() => setShowDeleteConfirm(false)}
+              >
+                {lang.cancel}
+              </button>
+              <button
+                type="button"
+                className="modal-btn danger"
+                onClick={handleDeleteConfirmed}
+              >
+                {lang.deleteTemplate || 'Delete'}
               </button>
             </div>
           </div>

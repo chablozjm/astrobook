@@ -355,3 +355,143 @@ body,
 .modal-btn:active {
   opacity: 0.8;
 }
+
+/* Custom template actions & editor */
+.header-save-btn {
+  background-color: #fbbc04;
+  color: #202124;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.header-save-btn:active {
+  opacity: 0.8;
+}
+
+.settings-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  color: #1f1f1f;
+  background-color: #f4f4f6;
+  border: 1px solid #d2d2d7;
+  border-radius: 10px;
+  outline: none;
+}
+
+.settings-row-inline {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid #ececef;
+}
+
+.settings-row-inline .settings-row {
+  border-bottom: none;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-actions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 0 8px;
+}
+
+.settings-btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.settings-btn {
+  flex: 1;
+  padding: 11px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.settings-btn.full-width {
+  width: 100%;
+}
+
+.settings-btn.secondary {
+  background-color: #ececef;
+  color: #3c4043;
+}
+
+.settings-btn.primary {
+  background-color: #fbbc04;
+  color: #202124;
+}
+
+.settings-btn.danger {
+  background-color: #fdecea;
+  color: #c62828;
+}
+
+.settings-btn:active {
+  opacity: 0.8;
+}
+
+.modal-btn.danger {
+  background-color: #d32f2f;
+  color: #ffffff;
+}
+
+/* Synchronized code-style line-numbered editor */
+.code-editor-box {
+  display: flex;
+  border: 1px solid #d2d2d7;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ffffff;
+  height: 300px;
+}
+
+.code-editor-gutter {
+  width: 40px;
+  flex-shrink: 0;
+  background-color: #f4f4f6;
+  border-right: 1px solid #e2e2e7;
+  padding: 10px 6px;
+  overflow: hidden;
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  line-height: 22px;
+  color: #8e8e93;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.code-editor-line-num {
+  height: 22px;
+}
+
+.code-editor-textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  line-height: 22px;
+  color: #1f1f1f;
+  background-color: #ffffff;
+  overflow: auto;
+  white-space: pre;
+  user-select: text;
+  -webkit-user-select: text;
+}
