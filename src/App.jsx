@@ -156,12 +156,16 @@ function generateMonthlyNotes(count, inputConfig, lang, langCode) {
       preview = isCurrentMonth ? lang.schedule : lang.defaultLog;
     }
 
+    const prevRowDef = i > 0 && i - 1 < inputRows.length ? inputRows[i - 1] : null;
+    const isNewVar = Boolean(rowDef && prevRowDef && rowDef.var !== prevRowDef.var);
+    const isFirstGeneric = i === inputRows.length && inputRows.length > 0;
+
     notes.push({
       id: `${year}-${monthIdx + 1}-${i}`,
       title: `${lang.months[monthIdx]} ${year}`,
       date: dateLabel,
       preview,
-      mark: Boolean(rowDef && rowDef.mark),
+      mark: isNewVar || isFirstGeneric,
     });
   }
 
