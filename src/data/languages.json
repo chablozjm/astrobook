@@ -20,12 +20,6 @@
     "templateLabel": "Template",
     "forceCardLabel": "Force card",
     "close": "Done",
-    "templates": {
-      "cards": "Card prediction",
-      "zodiac": "Zodiac prediction",
-      "number": "Number prediction",
-      "deck": "Card force"
-    },
     "months": [
       "January",
       "February",
@@ -99,12 +93,6 @@
     "templateLabel": "Mall",
     "forceCardLabel": "Tvingat kort",
     "close": "Klar",
-    "templates": {
-      "cards": "Kortförutsägelse",
-      "zodiac": "Stjärnteckenförutsägelse",
-      "number": "Nummerförutsägelse",
-      "deck": "Kortforcering"
-    },
     "months": [
       "Januari",
       "Februari",
@@ -178,12 +166,6 @@
     "templateLabel": "Mal",
     "forceCardLabel": "Tvunget kort",
     "close": "Ferdig",
-    "templates": {
-      "cards": "Kortforutsigelse",
-      "zodiac": "Stjernetegnforutsigelse",
-      "number": "Tallforutsigelse",
-      "deck": "Kortforsering"
-    },
     "months": [
       "Januar",
       "Februar",
@@ -257,12 +239,6 @@
     "templateLabel": "Skabelon",
     "forceCardLabel": "Tvunget kort",
     "close": "Færdig",
-    "templates": {
-      "cards": "Kortforudsigelse",
-      "zodiac": "Stjernetegnforudsigelse",
-      "number": "Talforudsigelse",
-      "deck": "Kortforcering"
-    },
     "months": [
       "Januar",
       "Februar",
@@ -336,12 +312,6 @@
     "templateLabel": "Pohja",
     "forceCardLabel": "Pakotettu kortti",
     "close": "Valmis",
-    "templates": {
-      "cards": "Korttiennustus",
-      "zodiac": "Horoskooppiennustus",
-      "number": "Numeroennustus",
-      "deck": "Korttipakotus"
-    },
     "months": [
       "Tammikuu",
       "Helmikuu",
@@ -415,12 +385,6 @@
     "templateLabel": "Plantilla",
     "forceCardLabel": "Carta forzada",
     "close": "Listo",
-    "templates": {
-      "cards": "Predicción de carta",
-      "zodiac": "Predicción de zodiaco",
-      "number": "Predicción de número",
-      "deck": "Forzaje de carta"
-    },
     "months": [
       "Enero",
       "Febrero",
@@ -494,12 +458,6 @@
     "templateLabel": "Modèle",
     "forceCardLabel": "Carte forcée",
     "close": "Terminé",
-    "templates": {
-      "cards": "Prédiction de carte",
-      "zodiac": "Prédiction zodiaque",
-      "number": "Prédiction de nombre",
-      "deck": "Forçage de carte"
-    },
     "months": [
       "Janvier",
       "Février",
@@ -573,12 +531,6 @@
     "templateLabel": "Vorlage",
     "forceCardLabel": "Forcierte Karte",
     "close": "Fertig",
-    "templates": {
-      "cards": "Kartenvorhersage",
-      "zodiac": "Sternzeichenvorhersage",
-      "number": "Zahlenvorhersage",
-      "deck": "Kartenforcierung"
-    },
     "months": [
       "Januar",
       "Februar",
@@ -652,12 +604,6 @@
     "templateLabel": "Modello",
     "forceCardLabel": "Carta forzata",
     "close": "Fatto",
-    "templates": {
-      "cards": "Previsione carta",
-      "zodiac": "Previsione segni",
-      "number": "Previsione numero",
-      "deck": "Forzatura carta"
-    },
     "months": [
       "Gennaio",
       "Febbraio",
@@ -731,12 +677,6 @@
     "templateLabel": "Modelo",
     "forceCardLabel": "Carta forçada",
     "close": "Concluído",
-    "templates": {
-      "cards": "Previsão de carta",
-      "zodiac": "Previsão de zodíaco",
-      "number": "Previsão de número",
-      "deck": "Forçamento de carta"
-    },
     "months": [
       "Janeiro",
       "Fevereiro",

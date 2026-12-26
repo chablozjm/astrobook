@@ -12,7 +12,6 @@ const ROW_HEIGHT = 76; // Matches CSS --row-height
 const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
 
 const AVAILABLE_LANGUAGES = Object.keys(languagesConfig);
-const BUILT_IN_TEMPLATES = ['cards', 'zodiac', 'number', 'deck'];
 const CUSTOM_SIZES = [3, 6, 10, 12, 100];
 
 const SIZE_TO_INPUT_ID = {
@@ -33,12 +32,24 @@ const BASE_SHUFFLED_DECK = [
   'S|5', 'D|3',
 ];
 
+function getBuiltInTemplatesForLang(langCode) {
+  const suffix = `-${langCode}`;
+  return Object.entries(revealsConfig)
+    .filter(([key, cfg]) => cfg.lang === langCode && key.endsWith(suffix))
+    .map(([key, cfg]) => ({
+      key: key.slice(0, -suffix.length),
+      fullKey: key,
+      name: cfg.templateName || cfg.noteTitle || key,
+      cfg,
+    }));
+}
+
 function parseVariant(variant) {
   if (typeof variant === 'string' && variant.includes('-')) {
     const idx = variant.lastIndexOf('-');
     const template = variant.slice(0, idx);
     const lang = variant.slice(idx + 1);
-    if (BUILT_IN_TEMPLATES.includes(template) && languagesConfig[lang]) {
+    if (languagesConfig[lang] && revealsConfig[variant]) {
       return { template, lang, forceCard: 'S|A', forceItemIdx: 0 };
     }
   }
@@ -186,6 +197,20 @@ function getNumericInput(recordedVars, size) {
   return Number(recordedVars[0] ?? 0);
 }
 
+function resolveListForce(items, pos, forceItemIdx) {
+  if (!Array.isArray(items) || pos < 1 || pos > items.length) return null;
+  const nonEmptyItems = items.map((s) => String(s).trim()).filter((s) => s.length > 0);
+  if (nonEmptyItems.length === 0) return null;
+
+  const safeIdx = Math.min(nonEmptyItems.length - 1, Math.max(0, forceItemIdx));
+  const forceValue = nonEmptyItems[safeIdx];
+  const rest = nonEmptyItems.filter((_, idx) => idx !== safeIdx);
+  const insertIdx = Math.min(rest.length, pos - 1);
+  rest.splice(insertIdx, 0, forceValue);
+
+  return rest.map((val, idx) => `${idx + 1}. ${val}`).join('\n');
+}
+
 function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, forceCard, customTemplate, forceItemIdx) {
   // 0. Custom template resolver (prediction or force)
   if (customTemplate) {
@@ -201,30 +226,24 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
       return targetRaw.trim();
     }
 
-    // Force mode: collect all non-empty items (compact renumbering)
-    const nonEmptyItems = items.map((s) => s.trim()).filter((s) => s.length > 0);
-    if (nonEmptyItems.length === 0) return null;
-
-    const safeIdx = Math.min(nonEmptyItems.length - 1, Math.max(0, forceItemIdx));
-    const forceValue = nonEmptyItems[safeIdx];
-    const rest = nonEmptyItems.filter((_, idx) => idx !== safeIdx);
-
-    // Place forced item at the compact position corresponding to pos (clamped if sparse)
-    const insertIdx = Math.min(rest.length, pos - 1);
-    rest.splice(insertIdx, 0, forceValue);
-
-    return rest.map((val, idx) => `${idx + 1}. ${val}`).join('\n');
+    return resolveListForce(items, pos, forceItemIdx);
   }
 
-  const orderedValues = requiredVars.map((v) => recordedVars[v]);
+  // 1. Generic built-in listForce resolver driven purely by reveals.json
+  if (revealConfig.resolver === 'listForce') {
+    const size = Array.isArray(revealConfig.items) ? revealConfig.items.length : 100;
+    const inputSize = revealConfig.inputId === 'keypad-2digit' ? 100 : (size <= 10 ? 10 : size);
+    const pos = getNumericInput(recordedVars, inputSize);
+    return resolveListForce(revealConfig.items, pos, forceItemIdx);
+  }
 
-  // 1. Dynamic 1-100 number resolver (00 -> 100)
+  // 2. Dynamic 1-100 number resolver (00 -> 100)
   if (revealConfig.resolver === 'number1to100') {
     const num = getNumericInput(recordedVars, 100);
     return String(num);
   }
 
-  // 2. Dynamic DFB-style randomized deck force (52 cards, force card placed at position 1..52)
+  // 3. Dynamic DFB-style randomized deck force (52 cards, force card placed at position 1..52)
   if (revealConfig.resolver === 'deckForce') {
     const pos = getNumericInput(recordedVars, 100);
     if (pos < 1 || pos > 52) return null;
@@ -238,7 +257,8 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
     return deck.map((cardKey, idx) => `${idx + 1}. ${cardsMap[cardKey] || cardKey}`).join('\n');
   }
 
-  // 3. Standard explicit map lookup (cards, zodiac)
+  // 4. Standard explicit map lookup (cards, zodiac, or any new JSON map prediction)
+  const orderedValues = requiredVars.map((v) => recordedVars[v]);
   const mapKey = orderedValues.join('|');
   if (revealConfig.map && Object.prototype.hasOwnProperty.call(revealConfig.map, mapKey)) {
     return revealConfig.map[mapKey];
@@ -263,6 +283,12 @@ export default function App() {
   const langCode = settings.lang || 'en';
   const lang = languagesConfig[langCode] || languagesConfig.en;
 
+  // Built-in templates derived dynamically from reveals.json for the active language
+  const builtInTemplates = useMemo(
+    () => getBuiltInTemplatesForLang(langCode),
+    [langCode]
+  );
+
   // Custom templates visible ONLY in the currently selected language
   const langCustomTemplates = useMemo(
     () => customTemplates.filter((t) => t.lang === langCode),
@@ -278,9 +304,14 @@ export default function App() {
     return null;
   }, [settings.template, langCustomTemplates]);
 
+  const builtInExists = useMemo(
+    () => builtInTemplates.some((t) => t.key === settings.template),
+    [builtInTemplates, settings.template]
+  );
+
   const effectiveTemplateKey = activeCustomTemplate
     ? settings.template
-    : (BUILT_IN_TEMPLATES.includes(settings.template) ? settings.template : 'cards');
+    : (builtInExists ? settings.template : (builtInTemplates[0]?.key || 'cards'));
 
   const activeVariantKey = `${effectiveTemplateKey}-${langCode}`;
   const revealConfig = activeCustomTemplate
@@ -300,13 +331,20 @@ export default function App() {
     [langCode]
   );
 
-  // Non-empty items for custom force dropdown
-  const customForceOptions = useMemo(() => {
-    if (!activeCustomTemplate || !activeCustomTemplate.isForce) return [];
-    return (activeCustomTemplate.items || [])
-      .map((s) => s.trim())
-      .filter((s) => s.length > 0);
-  }, [activeCustomTemplate]);
+  // Non-empty items for custom OR built-in listForce dropdown
+  const forceItemOptions = useMemo(() => {
+    if (activeCustomTemplate && activeCustomTemplate.isForce) {
+      return (activeCustomTemplate.items || [])
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+    }
+    if (!activeCustomTemplate && revealConfig.resolver === 'listForce' && Array.isArray(revealConfig.items)) {
+      return revealConfig.items
+        .map((s) => String(s).trim())
+        .filter((s) => s.length > 0);
+    }
+    return [];
+  }, [activeCustomTemplate, revealConfig]);
 
   const requiredVars = useMemo(() => {
     const unique = new Set(
@@ -533,27 +571,27 @@ export default function App() {
       return;
     }
 
-    // Duplicate a built-in template in the currently selected language
-    const baseName = lang.templates?.[effectiveTemplateKey] || effectiveTemplateKey;
+    // Duplicate ANY built-in template directly from reveals.json
     const builtInReveal = revealsConfig[`${effectiveTemplateKey}-${langCode}`] || revealsConfig['cards-en'];
+    const baseName = builtInReveal.templateName || effectiveTemplateKey;
 
     let prefilledItems = [];
     let defaultSize = 100;
-    let isForce = false;
+    const isForce = Boolean(builtInReveal.isForce);
 
-    if (effectiveTemplateKey === 'cards' || effectiveTemplateKey === 'deck') {
+    if (Array.isArray(builtInReveal.items)) {
+      prefilledItems = builtInReveal.items.map(String);
+      defaultSize = prefilledItems.length <= 3 ? 3 : prefilledItems.length <= 6 ? 6 : prefilledItems.length <= 10 ? 10 : prefilledItems.length <= 12 ? 12 : 100;
+    } else if (builtInReveal.resolver === 'deckForce') {
       const cardsMap = revealsConfig[`cards-${langCode}`]?.map || revealsConfig['cards-en'].map;
       prefilledItems = Object.values(cardsMap);
       defaultSize = 100;
-      isForce = effectiveTemplateKey === 'deck';
-    } else if (effectiveTemplateKey === 'zodiac') {
-      prefilledItems = Object.values(builtInReveal.map || {});
-      defaultSize = 12;
-      isForce = false;
-    } else if (effectiveTemplateKey === 'number') {
+    } else if (builtInReveal.resolver === 'number1to100') {
       prefilledItems = Array.from({ length: 100 }, (_, i) => String(i + 1));
       defaultSize = 100;
-      isForce = false;
+    } else if (builtInReveal.map) {
+      prefilledItems = Object.values(builtInReveal.map);
+      defaultSize = prefilledItems.length <= 3 ? 3 : prefilledItems.length <= 6 ? 6 : prefilledItems.length <= 10 ? 10 : prefilledItems.length <= 12 ? 12 : 100;
     }
 
     setEditorDraft({
@@ -816,9 +854,9 @@ export default function App() {
                   onChange={(e) => handleSettingChange('template', e.target.value)}
                 >
                   <optgroup label={lang.builtInGroupLabel || 'Built-in'}>
-                    {BUILT_IN_TEMPLATES.map((tpl) => (
-                      <option key={tpl} value={tpl}>
-                        {lang.templates?.[tpl] || tpl}
+                    {builtInTemplates.map((tpl) => (
+                      <option key={tpl.key} value={tpl.key}>
+                        {tpl.name}
                       </option>
                     ))}
                   </optgroup>
@@ -834,7 +872,7 @@ export default function App() {
                 </select>
               </label>
 
-              {effectiveTemplateKey === 'deck' && (
+              {!activeCustomTemplate && revealConfig.resolver === 'deckForce' && (
                 <label className="settings-row">
                   <span className="settings-label">{lang.forceCardLabel}</span>
                   <select
@@ -851,15 +889,15 @@ export default function App() {
                 </label>
               )}
 
-              {activeCustomTemplate && activeCustomTemplate.isForce && customForceOptions.length > 0 && (
+              {forceItemOptions.length > 0 && (
                 <label className="settings-row">
                   <span className="settings-label">{lang.forceItemLabel || 'Force item'}</span>
                   <select
                     className="settings-select"
-                    value={Math.min(customForceOptions.length - 1, settings.forceItemIdx)}
+                    value={Math.min(forceItemOptions.length - 1, settings.forceItemIdx)}
                     onChange={(e) => handleSettingChange('forceItemIdx', Number(e.target.value))}
                   >
-                    {customForceOptions.map((label, idx) => (
+                    {forceItemOptions.map((label, idx) => (
                       <option key={`${idx}-${label}`} value={idx}>
                         {label}
                       </option>

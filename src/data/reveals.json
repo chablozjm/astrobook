@@ -18,7 +18,8 @@
       "AQUARIUS": "AQUARIUS",
       "PISCES": "PISCES"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Zodiac prediction"
   },
   "zodiac-sv": {
     "lang": "sv",
@@ -39,7 +40,8 @@
       "AQUARIUS": "VATTUMANNEN",
       "PISCES": "FISKARNA"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Stjärnteckenförutsägelse"
   },
   "zodiac-no": {
     "lang": "no",
@@ -60,7 +62,8 @@
       "AQUARIUS": "VANNMANNEN",
       "PISCES": "FISKENE"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Stjernetegnforutsigelse"
   },
   "zodiac-da": {
     "lang": "da",
@@ -81,7 +84,8 @@
       "AQUARIUS": "VANDMANDEN",
       "PISCES": "FISKENE"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Stjernetegnforudsigelse"
   },
   "zodiac-fi": {
     "lang": "fi",
@@ -102,7 +106,8 @@
       "AQUARIUS": "VESIMIES",
       "PISCES": "KALAT"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Horoskooppiennustus"
   },
   "zodiac-es": {
     "lang": "es",
@@ -123,7 +128,8 @@
       "AQUARIUS": "ACUARIO",
       "PISCES": "PISCIS"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Predicción de zodiaco"
   },
   "zodiac-fr": {
     "lang": "fr",
@@ -144,7 +150,8 @@
       "AQUARIUS": "VERSEAU",
       "PISCES": "POISSONS"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Prédiction zodiaque"
   },
   "zodiac-de": {
     "lang": "de",
@@ -165,7 +172,8 @@
       "AQUARIUS": "WASSERMANN",
       "PISCES": "FISCHE"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Sternzeichenvorhersage"
   },
   "zodiac-it": {
     "lang": "it",
@@ -186,7 +194,8 @@
       "AQUARIUS": "ACQUARIO",
       "PISCES": "PESCI"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Previsione segni"
   },
   "zodiac-pt": {
     "lang": "pt",
@@ -207,7 +216,8 @@
       "AQUARIUS": "AQUÁRIO",
       "PISCES": "PEIXES"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Previsão de zodíaco"
   },
   "cards-en": {
     "lang": "en",
@@ -268,7 +278,8 @@
       "D|Q": "Queen of Diamonds",
       "D|K": "King of Diamonds"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Card prediction"
   },
   "cards-sv": {
     "lang": "sv",
@@ -329,7 +340,8 @@
       "D|Q": "Ruter dam",
       "D|K": "Ruter kung"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Kortförutsägelse"
   },
   "cards-no": {
     "lang": "no",
@@ -390,7 +402,8 @@
       "D|Q": "Ruter dame",
       "D|K": "Ruter konge"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Kortforutsigelse"
   },
   "cards-da": {
     "lang": "da",
@@ -451,7 +464,8 @@
       "D|Q": "Ruder dame",
       "D|K": "Ruder konge"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Kortforudsigelse"
   },
   "cards-fi": {
     "lang": "fi",
@@ -512,7 +526,8 @@
       "D|Q": "Ruutu rouva",
       "D|K": "Ruutu kuningas"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Korttiennustus"
   },
   "cards-es": {
     "lang": "es",
@@ -573,7 +588,8 @@
       "D|Q": "Reina de Diamantes",
       "D|K": "Rey de Diamantes"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Predicción de carta"
   },
   "cards-fr": {
     "lang": "fr",
@@ -634,7 +650,8 @@
       "D|Q": "Dame de Carreau",
       "D|K": "Roi de Carreau"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Prédiction de carte"
   },
   "cards-de": {
     "lang": "de",
@@ -695,7 +712,8 @@
       "D|Q": "Karo Dame",
       "D|K": "Karo König"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Kartenvorhersage"
   },
   "cards-it": {
     "lang": "it",
@@ -756,7 +774,8 @@
       "D|Q": "Donna di Quadri",
       "D|K": "Re di Quadri"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Previsione carta"
   },
   "cards-pt": {
     "lang": "pt",
@@ -817,7 +836,8 @@
       "D|Q": "Dama de Ouros",
       "D|K": "Rei de Ouros"
     },
-    "isForce": false
+    "isForce": false,
+    "templateName": "Previsão de carta"
   },
   "number-en": {
     "lang": "en",
@@ -825,7 +845,8 @@
     "noteTitle": "Prediction",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Number prediction"
   },
   "deck-en": {
     "lang": "en",
@@ -833,7 +854,8 @@
     "noteTitle": "Randomized deck",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Card force"
   },
   "number-sv": {
     "lang": "sv",
@@ -841,7 +863,8 @@
     "noteTitle": "Förutsägelse",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Nummerförutsägelse"
   },
   "deck-sv": {
     "lang": "sv",
@@ -849,7 +872,8 @@
     "noteTitle": "Blandad kortlek",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Kortforcering"
   },
   "number-no": {
     "lang": "no",
@@ -857,7 +881,8 @@
     "noteTitle": "Forutsigelse",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Tallforutsigelse"
   },
   "deck-no": {
     "lang": "no",
@@ -865,7 +890,8 @@
     "noteTitle": "Tilfeldig kortstokk",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Kortforsering"
   },
   "number-da": {
     "lang": "da",
@@ -873,7 +899,8 @@
     "noteTitle": "Forudsigelse",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Talforudsigelse"
   },
   "deck-da": {
     "lang": "da",
@@ -881,7 +908,8 @@
     "noteTitle": "Blandet kortspil",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Kortforcering"
   },
   "number-fi": {
     "lang": "fi",
@@ -889,7 +917,8 @@
     "noteTitle": "Ennustus",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Numeroennustus"
   },
   "deck-fi": {
     "lang": "fi",
@@ -897,7 +926,8 @@
     "noteTitle": "Sekoitettu pakka",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Korttipakotus"
   },
   "number-es": {
     "lang": "es",
@@ -905,7 +935,8 @@
     "noteTitle": "Predicción",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Predicción de número"
   },
   "deck-es": {
     "lang": "es",
@@ -913,7 +944,8 @@
     "noteTitle": "Baraja mezclada",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Forzaje de carta"
   },
   "number-fr": {
     "lang": "fr",
@@ -921,7 +953,8 @@
     "noteTitle": "Prédiction",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Prédiction de nombre"
   },
   "deck-fr": {
     "lang": "fr",
@@ -929,7 +962,8 @@
     "noteTitle": "Jeu mélangé",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Forçage de carte"
   },
   "number-de": {
     "lang": "de",
@@ -937,7 +971,8 @@
     "noteTitle": "Vorhersage",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Zahlenvorhersage"
   },
   "deck-de": {
     "lang": "de",
@@ -945,7 +980,8 @@
     "noteTitle": "Gemischtes Kartenspiel",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Kartenforcierung"
   },
   "number-it": {
     "lang": "it",
@@ -953,7 +989,8 @@
     "noteTitle": "Previsione",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Previsione numero"
   },
   "deck-it": {
     "lang": "it",
@@ -961,7 +998,8 @@
     "noteTitle": "Mazzo mescolato",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Forzatura carta"
   },
   "number-pt": {
     "lang": "pt",
@@ -969,7 +1007,8 @@
     "noteTitle": "Previsão",
     "revealSize": "large",
     "resolver": "number1to100",
-    "isForce": false
+    "isForce": false,
+    "templateName": "Previsão de número"
   },
   "deck-pt": {
     "lang": "pt",
@@ -977,6 +1016,7 @@
     "noteTitle": "Baralho misturado",
     "revealSize": "small",
     "resolver": "deckForce",
-    "isForce": true
+    "isForce": true,
+    "templateName": "Forçamento de carta"
   }
 }
