@@ -6,7 +6,6 @@
     "thisMonth": "This month",
     "schedule": "Schedule",
     "defaultLog": "Log",
-    "archive": "Archive",
     "savedNote": "Saved note",
     "editedPrefix": "Edited",
     "today": "Today",
@@ -19,10 +18,13 @@
     "settingsTitle": "Settings",
     "languageLabel": "Language",
     "templateLabel": "Template",
+    "forceCardLabel": "Force card",
     "close": "Done",
     "templates": {
       "cards": "Cards",
-      "zodiac": "Zodiac"
+      "zodiac": "Zodiac",
+      "number": "Number",
+      "deck": "Deck"
     },
     "months": [
       "January",
@@ -60,7 +62,6 @@
     "thisMonth": "Denna månad",
     "schedule": "Schema",
     "defaultLog": "Logg",
-    "archive": "Arkiv",
     "savedNote": "Sparad anteckning",
     "editedPrefix": "Redigerad",
     "today": "Idag",
@@ -73,10 +74,13 @@
     "settingsTitle": "Inställningar",
     "languageLabel": "Språk",
     "templateLabel": "Mall",
+    "forceCardLabel": "Tvingat kort",
     "close": "Klar",
     "templates": {
       "cards": "Kort",
-      "zodiac": "Stjärntecken"
+      "zodiac": "Stjärntecken",
+      "number": "Nummer",
+      "deck": "Kortlek"
     },
     "months": [
       "Januari",
@@ -114,7 +118,6 @@
     "thisMonth": "Denne måneden",
     "schedule": "Plan",
     "defaultLog": "Logg",
-    "archive": "Arkiv",
     "savedNote": "Lagret notat",
     "editedPrefix": "Redigert",
     "today": "I dag",
@@ -127,10 +130,13 @@
     "settingsTitle": "Innstillinger",
     "languageLabel": "Språk",
     "templateLabel": "Mal",
+    "forceCardLabel": "Tvunget kort",
     "close": "Ferdig",
     "templates": {
       "cards": "Kort",
-      "zodiac": "Stjernetegn"
+      "zodiac": "Stjernetegn",
+      "number": "Tall",
+      "deck": "Kortstokk"
     },
     "months": [
       "Januar",
@@ -168,7 +174,6 @@
     "thisMonth": "Denne måned",
     "schedule": "Tidsplan",
     "defaultLog": "Log",
-    "archive": "Arkiv",
     "savedNote": "Gemt note",
     "editedPrefix": "Redigeret",
     "today": "I dag",
@@ -181,10 +186,13 @@
     "settingsTitle": "Indstillinger",
     "languageLabel": "Sprog",
     "templateLabel": "Skabelon",
+    "forceCardLabel": "Tvunget kort",
     "close": "Færdig",
     "templates": {
       "cards": "Kort",
-      "zodiac": "Stjernetegn"
+      "zodiac": "Stjernetegn",
+      "number": "Tal",
+      "deck": "Kortspil"
     },
     "months": [
       "Januar",
@@ -222,7 +230,6 @@
     "thisMonth": "Tässä kuussa",
     "schedule": "Aikataulu",
     "defaultLog": "Loki",
-    "archive": "Arkisto",
     "savedNote": "Tallennettu",
     "editedPrefix": "Muokattu",
     "today": "Tänään",
@@ -235,10 +242,13 @@
     "settingsTitle": "Asetukset",
     "languageLabel": "Kieli",
     "templateLabel": "Pohja",
+    "forceCardLabel": "Pakotettu kortti",
     "close": "Valmis",
     "templates": {
       "cards": "Kortit",
-      "zodiac": "Horoskooppi"
+      "zodiac": "Horoskooppi",
+      "number": "Numero",
+      "deck": "Korttipakka"
     },
     "months": [
       "Tammikuu",
@@ -276,7 +286,6 @@
     "thisMonth": "Este mes",
     "schedule": "Agenda",
     "defaultLog": "Registro",
-    "archive": "Archivo",
     "savedNote": "Nota guardada",
     "editedPrefix": "Editado",
     "today": "Hoy",
@@ -289,10 +298,13 @@
     "settingsTitle": "Ajustes",
     "languageLabel": "Idioma",
     "templateLabel": "Plantilla",
+    "forceCardLabel": "Carta forzada",
     "close": "Listo",
     "templates": {
       "cards": "Cartas",
-      "zodiac": "Zodiaco"
+      "zodiac": "Zodiaco",
+      "number": "Número",
+      "deck": "Baraja"
     },
     "months": [
       "Enero",
@@ -330,7 +342,6 @@
     "thisMonth": "Ce mois-ci",
     "schedule": "Agenda",
     "defaultLog": "Journal",
-    "archive": "Archives",
     "savedNote": "Note enregistrée",
     "editedPrefix": "Modifié",
     "today": "Aujourd'hui",
@@ -343,10 +354,13 @@
     "settingsTitle": "Réglages",
     "languageLabel": "Langue",
     "templateLabel": "Modèle",
+    "forceCardLabel": "Carte forcée",
     "close": "Terminé",
     "templates": {
       "cards": "Cartes",
-      "zodiac": "Zodiaque"
+      "zodiac": "Zodiaque",
+      "number": "Nombre",
+      "deck": "Jeu"
     },
     "months": [
       "Janvier",
@@ -384,7 +398,6 @@
     "thisMonth": "Diesen Monat",
     "schedule": "Plan",
     "defaultLog": "Log",
-    "archive": "Archiv",
     "savedNote": "Gespeicherte Notiz",
     "editedPrefix": "Bearbeitet",
     "today": "Heute",
@@ -397,10 +410,13 @@
     "settingsTitle": "Einstellungen",
     "languageLabel": "Sprache",
     "templateLabel": "Vorlage",
+    "forceCardLabel": "Forcierte Karte",
     "close": "Fertig",
     "templates": {
       "cards": "Karten",
-      "zodiac": "Sternzeichen"
+      "zodiac": "Sternzeichen",
+      "number": "Zahl",
+      "deck": "Kartenspiel"
     },
     "months": [
       "Januar",
@@ -438,7 +454,6 @@
     "thisMonth": "Questo mese",
     "schedule": "Agenda",
     "defaultLog": "Log",
-    "archive": "Archivio",
     "savedNote": "Nota salvata",
     "editedPrefix": "Modificato",
     "today": "Oggi",
@@ -451,10 +466,13 @@
     "settingsTitle": "Impostazioni",
     "languageLabel": "Lingua",
     "templateLabel": "Modello",
+    "forceCardLabel": "Carta forzata",
     "close": "Fatto",
     "templates": {
       "cards": "Carte",
-      "zodiac": "Segni"
+      "zodiac": "Segni",
+      "number": "Numero",
+      "deck": "Mazzo"
     },
     "months": [
       "Gennaio",
@@ -492,7 +510,6 @@
     "thisMonth": "Este mês",
     "schedule": "Agenda",
     "defaultLog": "Registo",
-    "archive": "Arquivo",
     "savedNote": "Nota guardada",
     "editedPrefix": "Editado",
     "today": "Hoje",
@@ -505,10 +522,13 @@
     "settingsTitle": "Definições",
     "languageLabel": "Idioma",
     "templateLabel": "Modelo",
+    "forceCardLabel": "Carta forçada",
     "close": "Concluído",
     "templates": {
       "cards": "Cartas",
-      "zodiac": "Zodíaco"
+      "zodiac": "Zodíaco",
+      "number": "Número",
+      "deck": "Baralho"
     },
     "months": [
       "Janeiro",

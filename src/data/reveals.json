@@ -798,5 +798,145 @@
       "D|Q": "Dama de Ouros",
       "D|K": "Rei de Ouros"
     }
+  },
+  "number-en": {
+    "lang": "en",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Prediction",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-en": {
+    "lang": "en",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Randomized deck",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-sv": {
+    "lang": "sv",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Förutsägelse",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-sv": {
+    "lang": "sv",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Blandad kortlek",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-no": {
+    "lang": "no",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Forutsigelse",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-no": {
+    "lang": "no",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Tilfeldig kortstokk",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-da": {
+    "lang": "da",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Forudsigelse",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-da": {
+    "lang": "da",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Blandet kortspil",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-fi": {
+    "lang": "fi",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Ennustus",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-fi": {
+    "lang": "fi",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Sekoitettu pakka",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-es": {
+    "lang": "es",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Predicción",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-es": {
+    "lang": "es",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Baraja mezclada",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-fr": {
+    "lang": "fr",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Prédiction",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-fr": {
+    "lang": "fr",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Jeu mélangé",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-de": {
+    "lang": "de",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Vorhersage",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-de": {
+    "lang": "de",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Gemischtes Kartenspiel",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-it": {
+    "lang": "it",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Previsione",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-it": {
+    "lang": "it",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Mazzo mescolato",
+    "revealSize": "small",
+    "resolver": "deckForce"
+  },
+  "number-pt": {
+    "lang": "pt",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Previsão",
+    "revealSize": "large",
+    "resolver": "number1to100"
+  },
+  "deck-pt": {
+    "lang": "pt",
+    "inputId": "keypad-2digit",
+    "noteTitle": "Baralho misturado",
+    "revealSize": "small",
+    "resolver": "deckForce"
   }
 }

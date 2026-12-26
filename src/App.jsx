@@ -11,7 +11,17 @@ const ROW_HEIGHT = 76; // Matches CSS --row-height
 const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
 
 const AVAILABLE_LANGUAGES = Object.keys(languagesConfig);
-const AVAILABLE_TEMPLATES = ['cards', 'zodiac'];
+const AVAILABLE_TEMPLATES = ['cards', 'zodiac', 'number', 'deck'];
+
+// Fixed, natural-looking shuffled order of all 52 cards (used by the deck force)
+const BASE_SHUFFLED_DECK = [
+  'H|7', 'C|Q', 'S|3', 'D|10', 'H|A', 'C|8', 'S|K', 'D|4', 'H|J', 'C|2',
+  'S|9', 'D|6', 'H|5', 'C|A', 'S|10', 'D|Q', 'H|3', 'C|7', 'S|J', 'D|2',
+  'H|8', 'C|4', 'S|6', 'D|K', 'H|10', 'C|9', 'S|A', 'D|5', 'H|Q', 'C|3',
+  'S|7', 'D|J', 'H|2', 'C|10', 'S|4', 'D|8', 'H|K', 'C|6', 'S|Q', 'D|9',
+  'H|4', 'C|J', 'S|2', 'D|7', 'H|6', 'C|K', 'S|8', 'D|A', 'H|9', 'C|5',
+  'S|5', 'D|3',
+];
 
 function parseVariant(variant) {
   if (typeof variant === 'string' && variant.includes('-')) {
@@ -19,10 +29,10 @@ function parseVariant(variant) {
     const template = variant.slice(0, idx);
     const lang = variant.slice(idx + 1);
     if (AVAILABLE_TEMPLATES.includes(template) && languagesConfig[lang]) {
-      return { template, lang };
+      return { template, lang, forceCard: 'S|A' };
     }
   }
-  return { template: 'cards', lang: 'en' };
+  return { template: 'cards', lang: 'en', forceCard: 'S|A' };
 }
 
 function loadInitialSettings() {
@@ -35,7 +45,11 @@ function loadInitialSettings() {
         AVAILABLE_TEMPLATES.includes(parsed.template) &&
         languagesConfig[parsed.lang]
       ) {
-        return { template: parsed.template, lang: parsed.lang };
+        return {
+          template: parsed.template,
+          lang: parsed.lang,
+          forceCard: typeof parsed.forceCard === 'string' ? parsed.forceCard : 'S|A',
+        };
       }
     }
   } catch {
@@ -69,15 +83,6 @@ function generateMonthlyNotes(count, inputConfig, lang, langCode) {
     const isCurrentMonth = monthsAgo === 0;
 
     const rowDef = i < inputRows.length ? inputRows[i] : null;
-    if (rowDef && rowDef.type === 'separator') {
-      notes.push({
-        id: `sep-${i}`,
-        type: 'separator',
-        title: lang.archive || 'Archive',
-      });
-      continue;
-    }
-
     const lastDay = new Date(year, monthIdx + 1, 0).getDate();
     const dateLabel = isCurrentMonth
       ? lang.thisMonth
@@ -97,30 +102,47 @@ function generateMonthlyNotes(count, inputConfig, lang, langCode) {
 
     notes.push({
       id: `${year}-${monthIdx + 1}-${i}`,
-      type: 'note',
       title: `${lang.months[monthIdx]} ${year}`,
       date: dateLabel,
       preview,
+      mark: Boolean(rowDef && rowDef.mark),
     });
   }
 
   return notes;
 }
 
-function resolveRevealText(revealConfig, recordedVars, requiredVars) {
+function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, forceCard) {
   const orderedValues = requiredVars.map((v) => recordedVars[v]);
-  const mapKey = orderedValues.join('|');
 
-  if (revealConfig.map && Object.prototype.hasOwnProperty.call(revealConfig.map, mapKey)) {
-    return revealConfig.map[mapKey];
+  // 1. Dynamic 1-100 number resolver (00 -> 100)
+  if (revealConfig.resolver === 'number1to100') {
+    const tens = Number(recordedVars[0] ?? 0);
+    const units = Number(recordedVars[1] ?? 0);
+    const num = tens * 10 + units;
+    return String(num === 0 ? 100 : num);
   }
 
-  if (revealConfig.template) {
-    const labels = revealConfig.valueLabels || {};
-    return revealConfig.template.replace(/\{(\d+)\}/g, (_, idxStr) => {
-      const raw = recordedVars[Number(idxStr)];
-      return labels[raw] ?? raw ?? '';
-    });
+  // 2. Dynamic DFB-style randomized deck force (52 cards, force card placed at position 1..52)
+  if (revealConfig.resolver === 'deckForce') {
+    const tens = Number(recordedVars[0] ?? 0);
+    const units = Number(recordedVars[1] ?? 0);
+    const pos = tens * 10 + units;
+    if (pos < 1 || pos > 52) return null; // Invalid deck position
+
+    const cardsMap = revealsConfig[`cards-${langCode}`]?.map || revealsConfig['cards-en'].map;
+    const targetKey = cardsMap[forceCard] ? forceCard : 'S|A';
+
+    const deck = BASE_SHUFFLED_DECK.filter((k) => k !== targetKey);
+    deck.splice(pos - 1, 0, targetKey);
+
+    return deck.map((cardKey, idx) => `${idx + 1}. ${cardsMap[cardKey] || cardKey}`).join('\n');
+  }
+
+  // 3. Standard explicit map lookup (cards, zodiac)
+  const mapKey = orderedValues.join('|');
+  if (revealConfig.map && Object.prototype.hasOwnProperty.call(revealConfig.map, mapKey)) {
+    return revealConfig.map[mapKey];
   }
 
   return orderedValues.join(' ');
@@ -128,8 +150,7 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars) {
 
 export default function App() {
   const [settings, setSettings] = useState(loadInitialSettings);
-  const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const activeVariantKey = `${settings.template}-${settings.lang}`;
   const revealConfig = revealsConfig[activeVariantKey] || revealsConfig['cards-en'];
@@ -137,10 +158,15 @@ export default function App() {
   const langCode = revealConfig.lang || 'en';
   const lang = languagesConfig[langCode] || languagesConfig.en;
 
+  const localizedCardsMap = useMemo(
+    () => revealsConfig[`cards-${langCode}`]?.map || revealsConfig['cards-en'].map,
+    [langCode]
+  );
+
   const requiredVars = useMemo(() => {
     const unique = new Set(
       inputConfig.rows
-        .filter((row) => row.type !== 'separator' && row.var !== undefined)
+        .filter((row) => row.var !== undefined)
         .map((row) => row.var)
     );
     return Array.from(unique).sort((a, b) => a - b);
@@ -184,7 +210,7 @@ export default function App() {
   // Record a *pending* value when a finger lands on an active input row
   const handleRowTouchStart = (rowIndex, e) => {
     const rowDef = inputConfig.rows[rowIndex];
-    if (!rowDef || rowDef.type === 'separator') return;
+    if (!rowDef) return;
 
     // Ignore if this variable is already locked
     if (recordedVarsRef.current[rowDef.var] !== undefined) return;
@@ -256,8 +282,12 @@ export default function App() {
     const text = resolveRevealText(
       revealConfig,
       recordedVarsRef.current,
-      requiredVars
+      requiredVars,
+      langCode,
+      settings.forceCard
     );
+    if (text === null) return;
+
     setRevealText(text);
     setActiveNote({
       title: revealConfig.noteTitle || 'Prediction',
@@ -290,6 +320,14 @@ export default function App() {
     });
   };
 
+  // Native system confirm dialog before opening full-screen settings
+  const handleMenuClick = () => {
+    const confirmed = window.confirm(lang.confirmSettingsTitle || 'Open settings?');
+    if (confirmed) {
+      setIsSettingsOpen(true);
+    }
+  };
+
   const handleSettingChange = (key, value) => {
     const next = { ...settings, [key]: value };
     setSettings(next);
@@ -302,6 +340,7 @@ export default function App() {
   };
 
   const isDetailOpen = activeNote !== null;
+  const isListVisible = !isDetailOpen && !isSettingsOpen;
   const revealSizeClass = revealConfig.revealSize || 'large';
   const notesCountLabel = lang.notesCount.replace('{count}', String(visibleNotes.length + 1));
 
@@ -314,7 +353,7 @@ export default function App() {
       }}
     >
       {/* List view stays mounted to preserve exact scroll position */}
-      <div className={`notes-view${isDetailOpen ? ' hidden' : ''}`}>
+      <div className={`notes-view${isListVisible ? '' : ' hidden'}`}>
         <header className="app-header">
           <span className="header-title">{lang.appTitle}</span>
           <div className="header-right">
@@ -323,7 +362,7 @@ export default function App() {
               className="header-menu-btn"
               type="button"
               aria-label={lang.moreOptions}
-              onClick={() => setShowConfirmModal(true)}
+              onClick={handleMenuClick}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="5" r="1.8" />
@@ -339,28 +378,25 @@ export default function App() {
           className="notes-list"
           onScroll={handleScroll}
         >
-          {visibleNotes.map((note, idx) =>
-            note.type === 'separator' ? (
-              <div key={note.id} className="note-row separator">
-                <span className="separator-title">{note.title}</span>
+          {visibleNotes.map((note, idx) => (
+            <div
+              key={note.id}
+              className="note-row"
+              onTouchStart={(e) => handleRowTouchStart(idx, e)}
+              onTouchEnd={handleRowTouchEnd}
+            >
+              <div className="note-row-top">
+                <span className="note-row-title">{note.title}</span>
+                <span className="note-row-date">
+                  {note.mark && <span className="row-marker" aria-hidden="true">★</span>}
+                  {note.date}
+                </span>
               </div>
-            ) : (
-              <div
-                key={note.id}
-                className="note-row"
-                onTouchStart={(e) => handleRowTouchStart(idx, e)}
-                onTouchEnd={handleRowTouchEnd}
-              >
-                <div className="note-row-top">
-                  <span className="note-row-title">{note.title}</span>
-                  <span className="note-row-date">{note.date}</span>
-                </div>
-                <div className="note-row-preview">{note.preview}</div>
-              </div>
-            )
-          )}
+              <div className="note-row-preview">{note.preview}</div>
+            </div>
+          ))}
 
-          {/* Highlighted Prediction Note (warm tint, no pin icon) */}
+          {/* Highlighted Prediction / Randomized Deck Note */}
           <div
             className="note-row prediction-target clickable"
             onClick={openPredictionNote}
@@ -399,7 +435,7 @@ export default function App() {
       </div>
 
       {/* Prediction detail view */}
-      {isDetailOpen && (
+      {isDetailOpen && !isSettingsOpen && (
         <>
           <header className="app-header">
             <button className="header-back" type="button" onClick={goBackToList}>
@@ -421,7 +457,7 @@ export default function App() {
               className="header-menu-btn"
               type="button"
               aria-label={lang.moreOptions}
-              onClick={() => setShowConfirmModal(true)}
+              onClick={handleMenuClick}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="5" r="1.8" />
@@ -441,87 +477,83 @@ export default function App() {
         </>
       )}
 
-      {/* Confirmation dialog before opening settings */}
-      {showConfirmModal && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setShowConfirmModal(false)}
-        >
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2 className="modal-title">{lang.confirmSettingsTitle}</h2>
-            <div className="modal-actions">
-              <button
-                type="button"
-                className="modal-btn secondary"
-                onClick={() => setShowConfirmModal(false)}
+      {/* Full-screen Settings page */}
+      {isSettingsOpen && (
+        <>
+          <header className="app-header">
+            <button
+              className="header-back"
+              type="button"
+              onClick={() => setIsSettingsOpen(false)}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                {lang.cancel}
-              </button>
-              <button
-                type="button"
-                className="modal-btn primary"
-                onClick={() => {
-                  setShowConfirmModal(false);
-                  setShowSettingsModal(true);
-                }}
-              >
-                {lang.open}
-              </button>
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+              <span>{lang.appTitle}</span>
+            </button>
+            <span className="header-page-label">{lang.settingsTitle}</span>
+          </header>
+
+          <main className="settings-page">
+            <div className="settings-group">
+              <label className="settings-row">
+                <span className="settings-label">{lang.languageLabel}</span>
+                <select
+                  className="settings-select"
+                  value={settings.lang}
+                  onChange={(e) => handleSettingChange('lang', e.target.value)}
+                >
+                  {AVAILABLE_LANGUAGES.map((code) => (
+                    <option key={code} value={code}>
+                      {languagesConfig[code].name || code}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="settings-row">
+                <span className="settings-label">{lang.templateLabel}</span>
+                <select
+                  className="settings-select"
+                  value={settings.template}
+                  onChange={(e) => handleSettingChange('template', e.target.value)}
+                >
+                  {AVAILABLE_TEMPLATES.map((tpl) => (
+                    <option key={tpl} value={tpl}>
+                      {lang.templates?.[tpl] || tpl}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              {settings.template === 'deck' && (
+                <label className="settings-row">
+                  <span className="settings-label">{lang.forceCardLabel}</span>
+                  <select
+                    className="settings-select"
+                    value={settings.forceCard}
+                    onChange={(e) => handleSettingChange('forceCard', e.target.value)}
+                  >
+                    {Object.entries(localizedCardsMap).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Settings modal (dropdowns save immediately to localStorage) */}
-      {showSettingsModal && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setShowSettingsModal(false)}
-        >
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2 className="modal-title">{lang.settingsTitle}</h2>
-
-            <label className="settings-field">
-              <span className="settings-label">{lang.languageLabel}</span>
-              <select
-                className="settings-select"
-                value={settings.lang}
-                onChange={(e) => handleSettingChange('lang', e.target.value)}
-              >
-                {AVAILABLE_LANGUAGES.map((code) => (
-                  <option key={code} value={code}>
-                    {languagesConfig[code].name || code}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="settings-field">
-              <span className="settings-label">{lang.templateLabel}</span>
-              <select
-                className="settings-select"
-                value={settings.template}
-                onChange={(e) => handleSettingChange('template', e.target.value)}
-              >
-                {AVAILABLE_TEMPLATES.map((tpl) => (
-                  <option key={tpl} value={tpl}>
-                    {lang.templates?.[tpl] || tpl}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <div className="modal-actions">
-              <button
-                type="button"
-                className="modal-btn primary"
-                onClick={() => setShowSettingsModal(false)}
-              >
-                {lang.close}
-              </button>
-            </div>
-          </div>
-        </div>
+          </main>
+        </>
       )}
     </div>
   );
