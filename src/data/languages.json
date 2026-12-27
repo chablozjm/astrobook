@@ -72,7 +72,22 @@
     "defaultPredictionTitle": "Prediction",
     "defaultForceTitle": "List",
     "binarySizeOption": "Binary {n}",
-    "showHelperLabels": "Show cue codes"
+    "showHelperLabels": "Show cue codes",
+    "firstFillerNote": "First filler note",
+    "diagramHints": {
+      "cards-2plus5": "Suit first, then value.",
+      "keypad-2digit": "Tens digit first, then units digit. (00 = 100)",
+      "keypad-1digit": "Single digit. (0 = 10)",
+      "keypad-1x3": "Choose 1–3 on the first note.",
+      "keypad-2x3": "Choose 1–6 across the first two notes.",
+      "keypad-4x3": "Choose 1–12 across the first four notes.",
+      "binary-2": "Left = 0, right = 1.",
+      "binary-4": "Most significant bit first. Left = 0, right = 1.",
+      "binary-8": "Most significant bit first. Left = 0, right = 1.",
+      "binary-16": "Most significant bit first. Left = 0, right = 1.",
+      "binary-32": "Most significant bit first. Left = 0, right = 1.",
+      "binary-64": "Most significant bit first. Left = 0, right = 1."
+    }
   },
   "sv": {
     "name": "Svenska",
@@ -147,7 +162,22 @@
     "defaultPredictionTitle": "Förutsägelse",
     "defaultForceTitle": "Lista",
     "binarySizeOption": "Binär {n}",
-    "showHelperLabels": "Visa stödkoder"
+    "showHelperLabels": "Visa stödkoder",
+    "firstFillerNote": "Första utfyllnadsnoten",
+    "diagramHints": {
+      "cards-2plus5": "Färg först, sedan valör.",
+      "keypad-2digit": "Tiotal först, sedan ental. (00 = 100)",
+      "keypad-1digit": "Enkel siffra. (0 = 10)",
+      "keypad-1x3": "Välj 1–3 på första noten.",
+      "keypad-2x3": "Välj 1–6 över de två första noterna.",
+      "keypad-4x3": "Välj 1–12 över de fyra första noterna.",
+      "binary-2": "Vänster = 0, höger = 1.",
+      "binary-4": "Mest signifikanta biten först. Vänster = 0, höger = 1.",
+      "binary-8": "Mest signifikanta biten först. Vänster = 0, höger = 1.",
+      "binary-16": "Mest signifikanta biten först. Vänster = 0, höger = 1.",
+      "binary-32": "Mest signifikanta biten först. Vänster = 0, höger = 1.",
+      "binary-64": "Mest signifikanta biten först. Vänster = 0, höger = 1."
+    }
   },
   "no": {
     "name": "Norsk",
@@ -222,7 +252,22 @@
     "defaultPredictionTitle": "Forutsigelse",
     "defaultForceTitle": "Liste",
     "binarySizeOption": "Binær {n}",
-    "showHelperLabels": "Vis støttekoder"
+    "showHelperLabels": "Vis støttekoder",
+    "firstFillerNote": "Første fyllnotat",
+    "diagramHints": {
+      "cards-2plus5": "Farge først, deretter verdi.",
+      "keypad-2digit": "Tier først, deretter ener. (00 = 100)",
+      "keypad-1digit": "Enkelt siffer. (0 = 10)",
+      "keypad-1x3": "Velg 1–3 på første notat.",
+      "keypad-2x3": "Velg 1–6 over de to første notatene.",
+      "keypad-4x3": "Velg 1–12 over de fire første notatene.",
+      "binary-2": "Venstre = 0, høyre = 1.",
+      "binary-4": "Mest signifikante bit først. Venstre = 0, høyre = 1.",
+      "binary-8": "Mest signifikante bit først. Venstre = 0, høyre = 1.",
+      "binary-16": "Mest signifikante bit først. Venstre = 0, høyre = 1.",
+      "binary-32": "Mest signifikante bit først. Venstre = 0, høyre = 1.",
+      "binary-64": "Mest signifikante bit først. Venstre = 0, høyre = 1."
+    }
   },
   "da": {
     "name": "Dansk",
@@ -297,7 +342,22 @@
     "defaultPredictionTitle": "Forudsigelse",
     "defaultForceTitle": "Liste",
     "binarySizeOption": "Binær {n}",
-    "showHelperLabels": "Vis hjælpekoder"
+    "showHelperLabels": "Vis hjælpekoder",
+    "firstFillerNote": "Første fyldnote",
+    "diagramHints": {
+      "cards-2plus5": "Kulør først, derefter værdi.",
+      "keypad-2digit": "Tiere først, derefter enere. (00 = 100)",
+      "keypad-1digit": "Enkelt ciffer. (0 = 10)",
+      "keypad-1x3": "Vælg 1–3 på første note.",
+      "keypad-2x3": "Vælg 1–6 over de to første noter.",
+      "keypad-4x3": "Vælg 1–12 over de fire første noter.",
+      "binary-2": "Venstre = 0, højre = 1.",
+      "binary-4": "Mest betydende bit først. Venstre = 0, højre = 1.",
+      "binary-8": "Mest betydende bit først. Venstre = 0, højre = 1.",
+      "binary-16": "Mest betydende bit først. Venstre = 0, højre = 1.",
+      "binary-32": "Mest betydende bit først. Venstre = 0, højre = 1.",
+      "binary-64": "Mest betydende bit først. Venstre = 0, højre = 1."
+    }
   },
   "fi": {
     "name": "Suomi",
@@ -372,7 +432,22 @@
     "defaultPredictionTitle": "Ennustus",
     "defaultForceTitle": "Lista",
     "binarySizeOption": "Binääri {n}",
-    "showHelperLabels": "Näytä vihjekoodit"
+    "showHelperLabels": "Näytä vihjekoodit",
+    "firstFillerNote": "Ensimmäinen täytemuistiinpano",
+    "diagramHints": {
+      "cards-2plus5": "Maa ensin, sitten arvo.",
+      "keypad-2digit": "Kymmenet ensin, sitten ykköset. (00 = 100)",
+      "keypad-1digit": "Yksi numero. (0 = 10)",
+      "keypad-1x3": "Valitse 1–3 ensimmäiseltä riviltä.",
+      "keypad-2x3": "Valitse 1–6 kahdelta ensimmäiseltä riviltä.",
+      "keypad-4x3": "Valitse 1–12 neljältä ensimmäiseltä riviltä.",
+      "binary-2": "Vasen = 0, oikea = 1.",
+      "binary-4": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1.",
+      "binary-8": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1.",
+      "binary-16": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1.",
+      "binary-32": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1.",
+      "binary-64": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1."
+    }
   },
   "es": {
     "name": "Español",
@@ -447,7 +522,22 @@
     "defaultPredictionTitle": "Predicción",
     "defaultForceTitle": "Lista",
     "binarySizeOption": "Binario {n}",
-    "showHelperLabels": "Mostrar códigos guía"
+    "showHelperLabels": "Mostrar códigos guía",
+    "firstFillerNote": "Primera nota de relleno",
+    "diagramHints": {
+      "cards-2plus5": "Palo primero, luego valor.",
+      "keypad-2digit": "Decenas primero, luego unidades. (00 = 100)",
+      "keypad-1digit": "Un solo dígito. (0 = 10)",
+      "keypad-1x3": "Elige 1–3 en la primera nota.",
+      "keypad-2x3": "Elige 1–6 en las dos primeras notas.",
+      "keypad-4x3": "Elige 1–12 en las cuatro primeras notas.",
+      "binary-2": "Izquierda = 0, derecha = 1.",
+      "binary-4": "Bit más significativo primero. Izquierda = 0, derecha = 1.",
+      "binary-8": "Bit más significativo primero. Izquierda = 0, derecha = 1.",
+      "binary-16": "Bit más significativo primero. Izquierda = 0, derecha = 1.",
+      "binary-32": "Bit más significativo primero. Izquierda = 0, derecha = 1.",
+      "binary-64": "Bit más significativo primero. Izquierda = 0, derecha = 1."
+    }
   },
   "fr": {
     "name": "Français",
@@ -522,7 +612,22 @@
     "defaultPredictionTitle": "Prédiction",
     "defaultForceTitle": "Liste",
     "binarySizeOption": "Binaire {n}",
-    "showHelperLabels": "Afficher les codes repères"
+    "showHelperLabels": "Afficher les codes repères",
+    "firstFillerNote": "Première note neutre",
+    "diagramHints": {
+      "cards-2plus5": "Couleur d’abord, puis valeur.",
+      "keypad-2digit": "Dizaines d’abord, puis unités. (00 = 100)",
+      "keypad-1digit": "Un seul chiffre. (0 = 10)",
+      "keypad-1x3": "Choisissez 1–3 sur la première note.",
+      "keypad-2x3": "Choisissez 1–6 sur les deux premières notes.",
+      "keypad-4x3": "Choisissez 1–12 sur les quatre premières notes.",
+      "binary-2": "Gauche = 0, droite = 1.",
+      "binary-4": "Bit de poids fort en premier. Gauche = 0, droite = 1.",
+      "binary-8": "Bit de poids fort en premier. Gauche = 0, droite = 1.",
+      "binary-16": "Bit de poids fort en premier. Gauche = 0, droite = 1.",
+      "binary-32": "Bit de poids fort en premier. Gauche = 0, droite = 1.",
+      "binary-64": "Bit de poids fort en premier. Gauche = 0, droite = 1."
+    }
   },
   "de": {
     "name": "Deutsch",
@@ -597,7 +702,22 @@
     "defaultPredictionTitle": "Vorhersage",
     "defaultForceTitle": "Liste",
     "binarySizeOption": "Binär {n}",
-    "showHelperLabels": "Hilfscodes anzeigen"
+    "showHelperLabels": "Hilfscodes anzeigen",
+    "firstFillerNote": "Erste Füllnotiz",
+    "diagramHints": {
+      "cards-2plus5": "Farbe zuerst, dann Wert.",
+      "keypad-2digit": "Zehner zuerst, dann Einer. (00 = 100)",
+      "keypad-1digit": "Einzelne Ziffer. (0 = 10)",
+      "keypad-1x3": "Wähle 1–3 auf der ersten Notiz.",
+      "keypad-2x3": "Wähle 1–6 auf den ersten beiden Notizen.",
+      "keypad-4x3": "Wähle 1–12 auf den ersten vier Notizen.",
+      "binary-2": "Links = 0, rechts = 1.",
+      "binary-4": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1.",
+      "binary-8": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1.",
+      "binary-16": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1.",
+      "binary-32": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1.",
+      "binary-64": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1."
+    }
   },
   "it": {
     "name": "Italiano",
@@ -672,7 +792,22 @@
     "defaultPredictionTitle": "Previsione",
     "defaultForceTitle": "Lista",
     "binarySizeOption": "Binario {n}",
-    "showHelperLabels": "Mostra codici guida"
+    "showHelperLabels": "Mostra codici guida",
+    "firstFillerNote": "Prima nota neutra",
+    "diagramHints": {
+      "cards-2plus5": "Seme prima, poi valore.",
+      "keypad-2digit": "Decine prima, poi unità. (00 = 100)",
+      "keypad-1digit": "Cifra singola. (0 = 10)",
+      "keypad-1x3": "Scegli 1–3 sulla prima nota.",
+      "keypad-2x3": "Scegli 1–6 sulle prime due note.",
+      "keypad-4x3": "Scegli 1–12 sulle prime quattro note.",
+      "binary-2": "Sinistra = 0, destra = 1.",
+      "binary-4": "Bit più significativo per primo. Sinistra = 0, destra = 1.",
+      "binary-8": "Bit più significativo per primo. Sinistra = 0, destra = 1.",
+      "binary-16": "Bit più significativo per primo. Sinistra = 0, destra = 1.",
+      "binary-32": "Bit più significativo per primo. Sinistra = 0, destra = 1.",
+      "binary-64": "Bit più significativo per primo. Sinistra = 0, destra = 1."
+    }
   },
   "pt": {
     "name": "Português",
@@ -747,6 +882,21 @@
     "defaultPredictionTitle": "Previsão",
     "defaultForceTitle": "Lista",
     "binarySizeOption": "Binário {n}",
-    "showHelperLabels": "Mostrar códigos de apoio"
+    "showHelperLabels": "Mostrar códigos de apoio",
+    "firstFillerNote": "Primeira nota neutra",
+    "diagramHints": {
+      "cards-2plus5": "Naipe primeiro, depois valor.",
+      "keypad-2digit": "Dezenas primeiro, depois unidades. (00 = 100)",
+      "keypad-1digit": "Dígito único. (0 = 10)",
+      "keypad-1x3": "Escolha 1–3 na primeira nota.",
+      "keypad-2x3": "Escolha 1–6 nas duas primeiras notas.",
+      "keypad-4x3": "Escolha 1–12 nas quatro primeiras notas.",
+      "binary-2": "Esquerda = 0, direita = 1.",
+      "binary-4": "Bit mais significativo primeiro. Esquerda = 0, direita = 1.",
+      "binary-8": "Bit mais significativo primeiro. Esquerda = 0, direita = 1.",
+      "binary-16": "Bit mais significativo primeiro. Esquerda = 0, direita = 1.",
+      "binary-32": "Bit mais significativo primeiro. Esquerda = 0, direita = 1.",
+      "binary-64": "Bit mais significativo primeiro. Esquerda = 0, direita = 1."
+    }
   }
 }

@@ -341,6 +341,73 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
   return orderedValues.join(' ');
 }
 
+const SUIT_SYMBOLS = {
+  S: { char: '♠', red: false },
+  H: { char: '♥', red: true },
+  C: { char: '♣', red: false },
+  D: { char: '♦', red: true },
+};
+
+function InputDiagram({ inputId, inputConfig, lang, langCode, showHelperLabels }) {
+  const rows = inputConfig?.rows || [];
+  if (rows.length === 0) return null;
+
+  const hint = lang.diagramHints?.[inputId] || '';
+  const hasAnyLabel = showHelperLabels && rows.some((r) => Boolean(r.labels?.[langCode] ?? r.label));
+  const isCards = inputId === 'cards-2plus5';
+
+  return (
+    <div className="input-diagram-wrap">
+      {hint && <div className="input-diagram-hint">{hint}</div>}
+      <div className="input-diagram-grid">
+        {rows.map((row, idx) => {
+          const prevRow = idx > 0 ? rows[idx - 1] : null;
+          const isVarBoundary = Boolean(prevRow && row.var !== prevRow.var);
+          const isNewVar = !inputConfig.markOnlyEnd && isVarBoundary;
+          const rowLabel = showHelperLabels ? (row.labels?.[langCode] ?? row.label ?? '') : '';
+
+          return (
+            <div key={idx} className="input-diagram-row-wrap">
+              <div
+                className={`input-diagram-row${idx === 0 ? ' first' : ''}${isVarBoundary ? ' var-boundary' : ''}`}
+              >
+                {(row.zones || []).map((z, zIdx) => {
+                  const suit = isCards ? SUIT_SYMBOLS[z] : null;
+                  return (
+                    <div
+                      key={zIdx}
+                      className={`input-diagram-cell${zIdx > 0 ? ' with-divider' : ''}${suit?.red ? ' red-suit' : ''}`}
+                    >
+                      {suit ? suit.char : z}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className={`input-diagram-gutter${hasAnyLabel ? ' wide' : ''}`}>
+                <span className="input-diagram-star" aria-hidden="true">{isNewVar ? '★' : ''}</span>
+                {hasAnyLabel && <span className="input-diagram-code">{rowLabel}</span>}
+              </div>
+            </div>
+          );
+        })}
+
+        {/* First filler note row with thick top border and final star */}
+        <div className="input-diagram-row-wrap">
+          <div className="input-diagram-row filler-row var-boundary last">
+            <div className="input-diagram-cell filler-cell">
+              {lang.firstFillerNote || 'First filler note'}
+            </div>
+          </div>
+          <div className={`input-diagram-gutter${hasAnyLabel ? ' wide' : ''}`}>
+            <span className="input-diagram-star" aria-hidden="true">★</span>
+            {hasAnyLabel && <span className="input-diagram-code" />}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [settings, setSettings] = useState(loadInitialSettings);
   const [customTemplates, setCustomTemplates] = useState(loadCustomTemplates);
@@ -999,6 +1066,16 @@ export default function App() {
                   onChange={(e) => handleSettingChange('showHelperLabels', e.target.checked)}
                 />
               </label>
+
+              <div className="settings-row">
+                <InputDiagram
+                  inputId={revealConfig.inputId}
+                  inputConfig={inputConfig}
+                  lang={lang}
+                  langCode={langCode}
+                  showHelperLabels={settings.showHelperLabels !== false}
+                />
+              </div>
 
               <div className="settings-actions-row">
                 <div className="settings-btn-group">
