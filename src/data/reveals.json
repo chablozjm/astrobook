@@ -96,7 +96,7 @@
     "noteTitle": "Prediction",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "ESP symbols",
+    "templateName": "ESP prediction",
     "map": {
       "1": "CIRCLE",
       "2": "CROSS",
@@ -561,7 +561,7 @@
     "noteTitle": "Förutsägelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "ESP-symboler",
+    "templateName": "ESP-förutsägelse",
     "map": {
       "1": "CIRKEL",
       "2": "KORS",
@@ -1026,7 +1026,7 @@
     "noteTitle": "Forutsigelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "ESP-symboler",
+    "templateName": "ESP-forutsigelse",
     "map": {
       "1": "SIRKEL",
       "2": "KORS",
@@ -1491,7 +1491,7 @@
     "noteTitle": "Forudsigelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "ESP-symboler",
+    "templateName": "ESP-forudsigelse",
     "map": {
       "1": "CIRKEL",
       "2": "KORS",
@@ -1956,7 +1956,7 @@
     "noteTitle": "Ennustus",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "ESP-symbolit",
+    "templateName": "ESP-ennustus",
     "map": {
       "1": "YMPYRÄ",
       "2": "RISTI",
@@ -2421,7 +2421,7 @@
     "noteTitle": "Predicción",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "Símbolos ESP",
+    "templateName": "Predicción ESP",
     "map": {
       "1": "CÍRCULO",
       "2": "CRUZ",
@@ -2886,7 +2886,7 @@
     "noteTitle": "Prédiction",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "Symboles ESP",
+    "templateName": "Prédiction ESP",
     "map": {
       "1": "CERCLE",
       "2": "CROIX",
@@ -3351,7 +3351,7 @@
     "noteTitle": "Vorhersage",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "ESP-Symbole",
+    "templateName": "ESP-Vorhersage",
     "map": {
       "1": "KREIS",
       "2": "KREUZ",
@@ -3816,7 +3816,7 @@
     "noteTitle": "Previsione",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "Simboli ESP",
+    "templateName": "Previsione ESP",
     "map": {
       "1": "CERCHIO",
       "2": "CROCE",
@@ -4281,7 +4281,7 @@
     "noteTitle": "Previsão",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "Símbolos ESP",
+    "templateName": "Previsão ESP",
     "map": {
       "1": "CÍRCULO",
       "2": "CRUZ",
