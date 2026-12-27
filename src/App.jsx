@@ -313,11 +313,13 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
     return deck.map((cardKey, idx) => `${idx + 1}. ${cardsMap[cardKey] || cardKey}`).join('\n');
   }
 
-  // 4. Standard explicit map lookup (cards, zodiac, or any new JSON map prediction)
+  // 4. Standard explicit map lookup (cards, zodiac, zodiac-binary, esp, or any new JSON map prediction)
   const orderedValues = requiredVars.map((v) => recordedVars[v]);
   const mapKey = orderedValues.join('|');
-  if (revealConfig.map && Object.prototype.hasOwnProperty.call(revealConfig.map, mapKey)) {
-    return revealConfig.map[mapKey];
+  if (revealConfig.map) {
+    return Object.prototype.hasOwnProperty.call(revealConfig.map, mapKey)
+      ? revealConfig.map[mapKey]
+      : null;
   }
 
   return orderedValues.join(' ');
