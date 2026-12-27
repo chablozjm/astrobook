@@ -8,19 +8,7 @@
           "S",
           "H"
         ],
-        "label": "#453SH",
-        "labels": {
-          "en": "#453SH",
-          "sv": "#453SH",
-          "no": "#453SH",
-          "da": "#453SH",
-          "fi": "#453PH",
-          "es": "#453PC",
-          "fr": "#5PICO",
-          "de": "#453PH",
-          "it": "#453PC",
-          "pt": "#453EC"
-        }
+        "label": "#453SH"
       },
       {
         "var": 0,
@@ -28,19 +16,7 @@
           "C",
           "D"
         ],
-        "label": "#539CD",
-        "labels": {
-          "en": "#539CD",
-          "sv": "#539KR",
-          "no": "#539KR",
-          "da": "#539KR",
-          "fi": "#3RIRU",
-          "es": "#539TD",
-          "fr": "#3TRCA",
-          "de": "#3KRKA",
-          "it": "#539FQ",
-          "pt": "#539PO"
-        }
+        "label": "#539CD"
       },
       {
         "var": 1,
@@ -49,19 +25,7 @@
           "2",
           "3"
         ],
-        "label": "#0E7A3",
-        "labels": {
-          "en": "#0E7A3",
-          "sv": "#0E7E3",
-          "no": "#0E7E3",
-          "da": "#0E7E3",
-          "fi": "#0E7A3",
-          "es": "#0E7A3",
-          "fr": "#0E7A3",
-          "de": "#0E7A3",
-          "it": "#0E7A3",
-          "pt": "#0E7A3"
-        }
+        "label": "#0E7A3"
       },
       {
         "var": 1,
@@ -88,38 +52,14 @@
           "J",
           "Q"
         ],
-        "label": "#6F10Q",
-        "labels": {
-          "en": "#6F10Q",
-          "sv": "#6F10D",
-          "no": "#6F10D",
-          "da": "#6F10D",
-          "fi": "#6F10R",
-          "es": "#6F10Q",
-          "fr": "#6F10D",
-          "de": "#6F10D",
-          "it": "#6F10D",
-          "pt": "#6F10D"
-        }
+        "label": "#6F10Q"
       },
       {
         "var": 1,
         "zones": [
           "K"
         ],
-        "label": "#6TY3K",
-        "labels": {
-          "en": "#6TY3K",
-          "sv": "#6TY3K",
-          "no": "#6TY3K",
-          "da": "#6TY3K",
-          "fi": "#6TY3K",
-          "es": "#6TY3R",
-          "fr": "#6TY3R",
-          "de": "#6TY3K",
-          "it": "#6TY3R",
-          "pt": "#6TY3R"
-        }
+        "label": "#6TY3K"
       }
     ]
   },
