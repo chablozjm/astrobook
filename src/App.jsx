@@ -37,6 +37,14 @@ const SIZE_TO_INPUT_ID = {
   'b64': 'binary-64',
 };
 
+function padOrClampLines(text, cap) {
+  const lines = text.split('\n').slice(0, cap);
+  while (lines.length < cap) {
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
 function isBinarySize(size) {
   return typeof size === 'string' && Object.prototype.hasOwnProperty.call(BINARY_KEY_MAP, size);
 }
@@ -132,13 +140,12 @@ function getHighestNonEmptyIndex(text) {
   return maxIdx;
 }
 
-// Build gutter labels for a given template size (binary 0000.., or last line '0'/'00')
+// Build gutter labels for a given template size (binary 0000.., strictly capped at max size)
 function getGutterLabels(size, textLineCount) {
   if (isBinarySize(size)) {
     const { size: cap, bits } = BINARY_KEY_MAP[size];
-    const count = Math.max(cap, textLineCount);
     const labels = [];
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < cap; i++) {
       labels.push(i.toString(2).padStart(bits, '0'));
     }
     return labels;
@@ -606,7 +613,9 @@ export default function App() {
       noteTitle: activeCustomTemplate.noteTitle,
       isForce: Boolean(activeCustomTemplate.isForce),
       size: activeCustomTemplate.size,
-      text: (activeCustomTemplate.items || []).join('\n'),
+      text: isBinarySize(activeCustomTemplate.size)
+        ? padOrClampLines((activeCustomTemplate.items || []).join('\n'), getSizeCapacity(activeCustomTemplate.size))
+        : (activeCustomTemplate.items || []).join('\n'),
     });
   };
 
@@ -1082,9 +1091,13 @@ export default function App() {
                     onChange={(e) => {
                       const raw = e.target.value;
                       const nextSize = raw.startsWith('b') ? raw : Number(raw);
+                      const nextText = isBinarySize(nextSize)
+                        ? padOrClampLines(editorDraft.text, getSizeCapacity(nextSize))
+                        : editorDraft.text;
                       setEditorDraft({
                         ...editorDraft,
                         size: nextSize,
+                        text: nextText,
                         isForce: isBinarySize(nextSize) ? false : editorDraft.isForce,
                       });
                     }}
@@ -1132,7 +1145,17 @@ export default function App() {
                     wrap="off"
                     spellCheck={false}
                     value={editorDraft.text}
-                    onChange={(e) => setEditorDraft({ ...editorDraft, text: e.target.value })}
+                    onChange={(e) => {
+                      let nextText = e.target.value;
+                      if (isBinarySize(editorDraft.size)) {
+                        const cap = getSizeCapacity(editorDraft.size);
+                        const lines = nextText.split('\n');
+                        if (lines.length > cap) {
+                          nextText = lines.slice(0, cap).join('\n');
+                        }
+                      }
+                      setEditorDraft({ ...editorDraft, text: nextText });
+                    }}
                     onScroll={handleEditorScroll}
                   />
                 </div>
