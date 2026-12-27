@@ -70,7 +70,8 @@
     "copySuffix": " (copy)",
     "defaultCustomName": "Custom list",
     "defaultPredictionTitle": "Prediction",
-    "defaultForceTitle": "List"
+    "defaultForceTitle": "List",
+    "binarySizeOption": "Binary {n}"
   },
   "sv": {
     "name": "Svenska",
@@ -143,7 +144,8 @@
     "copySuffix": " (kopia)",
     "defaultCustomName": "Egen lista",
     "defaultPredictionTitle": "Förutsägelse",
-    "defaultForceTitle": "Lista"
+    "defaultForceTitle": "Lista",
+    "binarySizeOption": "Binär {n}"
   },
   "no": {
     "name": "Norsk",
@@ -216,7 +218,8 @@
     "copySuffix": " (kopi)",
     "defaultCustomName": "Egen liste",
     "defaultPredictionTitle": "Forutsigelse",
-    "defaultForceTitle": "Liste"
+    "defaultForceTitle": "Liste",
+    "binarySizeOption": "Binær {n}"
   },
   "da": {
     "name": "Dansk",
@@ -289,7 +292,8 @@
     "copySuffix": " (kopi)",
     "defaultCustomName": "Egen liste",
     "defaultPredictionTitle": "Forudsigelse",
-    "defaultForceTitle": "Liste"
+    "defaultForceTitle": "Liste",
+    "binarySizeOption": "Binær {n}"
   },
   "fi": {
     "name": "Suomi",
@@ -362,7 +366,8 @@
     "copySuffix": " (kopio)",
     "defaultCustomName": "Oma lista",
     "defaultPredictionTitle": "Ennustus",
-    "defaultForceTitle": "Lista"
+    "defaultForceTitle": "Lista",
+    "binarySizeOption": "Binääri {n}"
   },
   "es": {
     "name": "Español",
@@ -435,7 +440,8 @@
     "copySuffix": " (copia)",
     "defaultCustomName": "Lista personalizada",
     "defaultPredictionTitle": "Predicción",
-    "defaultForceTitle": "Lista"
+    "defaultForceTitle": "Lista",
+    "binarySizeOption": "Binario {n}"
   },
   "fr": {
     "name": "Français",
@@ -508,7 +514,8 @@
     "copySuffix": " (copie)",
     "defaultCustomName": "Liste personnalisée",
     "defaultPredictionTitle": "Prédiction",
-    "defaultForceTitle": "Liste"
+    "defaultForceTitle": "Liste",
+    "binarySizeOption": "Binaire {n}"
   },
   "de": {
     "name": "Deutsch",
@@ -581,7 +588,8 @@
     "copySuffix": " (Kopie)",
     "defaultCustomName": "Eigene Liste",
     "defaultPredictionTitle": "Vorhersage",
-    "defaultForceTitle": "Liste"
+    "defaultForceTitle": "Liste",
+    "binarySizeOption": "Binär {n}"
   },
   "it": {
     "name": "Italiano",
@@ -654,7 +662,8 @@
     "copySuffix": " (copia)",
     "defaultCustomName": "Lista personalizzata",
     "defaultPredictionTitle": "Previsione",
-    "defaultForceTitle": "Lista"
+    "defaultForceTitle": "Lista",
+    "binarySizeOption": "Binario {n}"
   },
   "pt": {
     "name": "Português",
@@ -727,6 +736,7 @@
     "copySuffix": " (cópia)",
     "defaultCustomName": "Lista personalizada",
     "defaultPredictionTitle": "Previsão",
-    "defaultForceTitle": "Lista"
+    "defaultForceTitle": "Lista",
+    "binarySizeOption": "Binário {n}"
   }
 }

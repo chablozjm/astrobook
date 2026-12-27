@@ -13,6 +13,15 @@ const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
 
 const AVAILABLE_LANGUAGES = Object.keys(languagesConfig);
 const CUSTOM_SIZES = [3, 6, 10, 12, 100];
+const BINARY_SIZES = [2, 4, 8, 16, 32, 64];
+const BINARY_KEY_MAP = {
+  'b2': { size: 2, bits: 1, inputId: 'binary-2' },
+  'b4': { size: 4, bits: 2, inputId: 'binary-4' },
+  'b8': { size: 8, bits: 3, inputId: 'binary-8' },
+  'b16': { size: 16, bits: 4, inputId: 'binary-16' },
+  'b32': { size: 32, bits: 5, inputId: 'binary-32' },
+  'b64': { size: 64, bits: 6, inputId: 'binary-64' },
+};
 
 const SIZE_TO_INPUT_ID = {
   3: 'custom-1x3',
@@ -20,7 +29,21 @@ const SIZE_TO_INPUT_ID = {
   10: 'custom-keypad-1digit',
   12: 'custom-4x3',
   100: 'keypad-2digit',
+  'b2': 'binary-2',
+  'b4': 'binary-4',
+  'b8': 'binary-8',
+  'b16': 'binary-16',
+  'b32': 'binary-32',
+  'b64': 'binary-64',
 };
+
+function isBinarySize(size) {
+  return typeof size === 'string' && Object.prototype.hasOwnProperty.call(BINARY_KEY_MAP, size);
+}
+
+function getSizeCapacity(size) {
+  return isBinarySize(size) ? BINARY_KEY_MAP[size].size : Number(size);
+}
 
 // Fixed, natural-looking shuffled order of all 52 cards (used by the deck force)
 const BASE_SHUFFLED_DECK = [
@@ -109,14 +132,25 @@ function getHighestNonEmptyIndex(text) {
   return maxIdx;
 }
 
-// Build gutter labels for a given template size (last line is '0' for 10, '00' for 100)
+// Build gutter labels for a given template size (binary 0000.., or last line '0'/'00')
 function getGutterLabels(size, textLineCount) {
-  const count = Math.max(size, textLineCount);
+  if (isBinarySize(size)) {
+    const { size: cap, bits } = BINARY_KEY_MAP[size];
+    const count = Math.max(cap, textLineCount);
+    const labels = [];
+    for (let i = 0; i < count; i++) {
+      labels.push(i.toString(2).padStart(bits, '0'));
+    }
+    return labels;
+  }
+
+  const numSize = Number(size);
+  const count = Math.max(numSize, textLineCount);
   const labels = [];
   for (let i = 1; i <= count; i++) {
-    if (size === 10 && i === 10) {
+    if (numSize === 10 && i === 10) {
       labels.push('0');
-    } else if (size === 100 && i === 100) {
+    } else if (numSize === 100 && i === 100) {
       labels.push('00');
     } else {
       labels.push(String(i));
@@ -168,7 +202,7 @@ function generateMonthlyNotes(count, inputConfig, lang, langCode) {
     }
 
     const prevRowDef = i > 0 && i - 1 < inputRows.length ? inputRows[i - 1] : null;
-    const isNewVar = Boolean(rowDef && prevRowDef && rowDef.var !== prevRowDef.var);
+    const isNewVar = !inputConfig.markOnlyEnd && Boolean(rowDef && prevRowDef && rowDef.var !== prevRowDef.var);
     const isFirstGeneric = i === inputRows.length && inputRows.length > 0;
 
     notes.push({
@@ -212,8 +246,22 @@ function resolveListForce(items, pos, forceItemIdx) {
 }
 
 function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, forceCard, customTemplate, forceItemIdx) {
-  // 0. Custom template resolver (prediction or force)
+  // 0. Custom template resolver (binary prediction, standard prediction, or force)
   if (customTemplate) {
+    if (isBinarySize(customTemplate.size)) {
+      const { size: cap, bits } = BINARY_KEY_MAP[customTemplate.size];
+      let idx = 0;
+      for (let b = 0; b < bits; b++) {
+        const bit = Number(recordedVars[b] ?? 0);
+        idx = (idx << 1) | (bit ? 1 : 0);
+      }
+      if (idx < 0 || idx >= cap) return null;
+      const items = customTemplate.items || [];
+      const targetRaw = items[idx];
+      if (!targetRaw || targetRaw.trim().length === 0) return null;
+      return targetRaw.trim();
+    }
+
     const pos = getNumericInput(recordedVars, customTemplate.size);
     if (pos < 1 || pos > customTemplate.size) return null;
 
@@ -412,6 +460,7 @@ export default function App() {
     pendingInputRef.current = {
       varIndex: rowDef.var,
       value: zones[col],
+      startScrollTop: listRef.current ? listRef.current.scrollTop : 0,
     };
   };
 
@@ -432,8 +481,12 @@ export default function App() {
 
     if (scrollTop >= SCROLL_COMMIT_THRESHOLD) {
       hasScrolledDownRef.current = true;
-      if (pendingInputRef.current !== null) {
-        const { varIndex, value } = pendingInputRef.current;
+    }
+
+    // Commit pending variable on either downward OR upward scroll
+    if (pendingInputRef.current !== null) {
+      const { varIndex, value, startScrollTop } = pendingInputRef.current;
+      if (Math.abs(scrollTop - startScrollTop) >= SCROLL_COMMIT_THRESHOLD) {
         if (recordedVarsRef.current[varIndex] === undefined) {
           recordedVarsRef.current[varIndex] = value;
         }
@@ -607,7 +660,10 @@ export default function App() {
 
   const handleSaveDraft = () => {
     if (!editorDraft) return;
-    const trimmedLines = editorDraft.text.split('\n').slice(0, editorDraft.size);
+    const cap = getSizeCapacity(editorDraft.size);
+    const isBinary = isBinarySize(editorDraft.size);
+    const isForce = isBinary ? false : Boolean(editorDraft.isForce);
+    const trimmedLines = editorDraft.text.split('\n').slice(0, cap);
     const id = editorDraft.isEdit && editorDraft.id
       ? editorDraft.id
       : `c_${Date.now()}`;
@@ -616,8 +672,8 @@ export default function App() {
       id,
       lang: langCode,
       name: editorDraft.name.trim() || lang.defaultCustomName || 'Custom list',
-      noteTitle: editorDraft.noteTitle.trim() || (editorDraft.isForce ? (lang.defaultForceTitle || 'List') : (lang.defaultPredictionTitle || 'Prediction')),
-      isForce: Boolean(editorDraft.isForce),
+      noteTitle: editorDraft.noteTitle.trim() || (isForce ? (lang.defaultForceTitle || 'List') : (lang.defaultPredictionTitle || 'Prediction')),
+      isForce,
       size: editorDraft.size,
       items: trimmedLines,
     };
@@ -1009,7 +1065,8 @@ export default function App() {
                   <span className="settings-label">{lang.modeLabel || 'Type'}</span>
                   <select
                     className="settings-select"
-                    value={editorDraft.isForce ? 'force' : 'prediction'}
+                    value={isBinarySize(editorDraft.size) ? 'prediction' : (editorDraft.isForce ? 'force' : 'prediction')}
+                    disabled={isBinarySize(editorDraft.size)}
                     onChange={(e) => setEditorDraft({ ...editorDraft, isForce: e.target.value === 'force' })}
                   >
                     <option value="prediction">{lang.modePrediction || 'Prediction'}</option>
@@ -1021,18 +1078,42 @@ export default function App() {
                   <span className="settings-label">{lang.sizeLabel || 'Outs / Size'}</span>
                   <select
                     className="settings-select"
-                    value={editorDraft.size}
-                    onChange={(e) => setEditorDraft({ ...editorDraft, size: Number(e.target.value) })}
+                    value={String(editorDraft.size)}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      const nextSize = raw.startsWith('b') ? raw : Number(raw);
+                      setEditorDraft({
+                        ...editorDraft,
+                        size: nextSize,
+                        isForce: isBinarySize(nextSize) ? false : editorDraft.isForce,
+                      });
+                    }}
                   >
-                    {CUSTOM_SIZES.map((sz) => (
-                      <option
-                        key={sz}
-                        value={sz}
-                        disabled={sz < draftHighestIndex}
-                      >
-                        {(lang.sizeOption || '{n} outs').replace('{n}', String(sz))}
-                      </option>
-                    ))}
+                    <optgroup label={lang.modePrediction || 'Standard'}>
+                      {CUSTOM_SIZES.map((sz) => (
+                        <option
+                          key={sz}
+                          value={String(sz)}
+                          disabled={sz < draftHighestIndex}
+                        >
+                          {(lang.sizeOption || '{n} outs').replace('{n}', String(sz))}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Binary">
+                      {BINARY_SIZES.map((sz) => {
+                        const bKey = `b${sz}`;
+                        return (
+                          <option
+                            key={bKey}
+                            value={bKey}
+                            disabled={sz < draftHighestIndex}
+                          >
+                            {(lang.binarySizeOption || 'Binary {n}').replace('{n}', String(sz))}
+                          </option>
+                        );
+                      })}
+                    </optgroup>
                   </select>
                 </label>
               </div>
@@ -1040,7 +1121,7 @@ export default function App() {
               <div className="settings-row">
                 <span className="settings-label">{lang.itemsLabel || 'Items (one per line)'}</span>
                 <div className="code-editor-box">
-                  <div ref={gutterRef} className="code-editor-gutter" aria-hidden="true">
+                  <div ref={gutterRef} className={`code-editor-gutter${isBinarySize(editorDraft.size) ? ' wide' : ''}`} aria-hidden="true">
                     {draftGutterLabels.map((lbl, idx) => (
                       <div key={idx} className="code-editor-line-num">{lbl}</div>
                     ))}

@@ -495,3 +495,7 @@ body,
   user-select: text;
   -webkit-user-select: text;
 }
+
+.code-editor-gutter.wide {
+  width: 64px;
+}
