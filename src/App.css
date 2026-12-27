@@ -499,3 +499,18 @@ body,
 .code-editor-gutter.wide {
   width: 64px;
 }
+
+.settings-toggle-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.settings-checkbox {
+  width: 22px;
+  height: 22px;
+  accent-color: #fbbc04;
+  cursor: pointer;
+  flex-shrink: 0;
+}

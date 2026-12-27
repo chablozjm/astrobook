@@ -71,7 +71,8 @@
     "defaultCustomName": "Custom list",
     "defaultPredictionTitle": "Prediction",
     "defaultForceTitle": "List",
-    "binarySizeOption": "Binary {n}"
+    "binarySizeOption": "Binary {n}",
+    "showHelperLabels": "Show cue codes"
   },
   "sv": {
     "name": "Svenska",
@@ -145,7 +146,8 @@
     "defaultCustomName": "Egen lista",
     "defaultPredictionTitle": "Förutsägelse",
     "defaultForceTitle": "Lista",
-    "binarySizeOption": "Binär {n}"
+    "binarySizeOption": "Binär {n}",
+    "showHelperLabels": "Visa stödkoder"
   },
   "no": {
     "name": "Norsk",
@@ -219,7 +221,8 @@
     "defaultCustomName": "Egen liste",
     "defaultPredictionTitle": "Forutsigelse",
     "defaultForceTitle": "Liste",
-    "binarySizeOption": "Binær {n}"
+    "binarySizeOption": "Binær {n}",
+    "showHelperLabels": "Vis støttekoder"
   },
   "da": {
     "name": "Dansk",
@@ -293,7 +296,8 @@
     "defaultCustomName": "Egen liste",
     "defaultPredictionTitle": "Forudsigelse",
     "defaultForceTitle": "Liste",
-    "binarySizeOption": "Binær {n}"
+    "binarySizeOption": "Binær {n}",
+    "showHelperLabels": "Vis hjælpekoder"
   },
   "fi": {
     "name": "Suomi",
@@ -367,7 +371,8 @@
     "defaultCustomName": "Oma lista",
     "defaultPredictionTitle": "Ennustus",
     "defaultForceTitle": "Lista",
-    "binarySizeOption": "Binääri {n}"
+    "binarySizeOption": "Binääri {n}",
+    "showHelperLabels": "Näytä vihjekoodit"
   },
   "es": {
     "name": "Español",
@@ -441,7 +446,8 @@
     "defaultCustomName": "Lista personalizada",
     "defaultPredictionTitle": "Predicción",
     "defaultForceTitle": "Lista",
-    "binarySizeOption": "Binario {n}"
+    "binarySizeOption": "Binario {n}",
+    "showHelperLabels": "Mostrar códigos guía"
   },
   "fr": {
     "name": "Français",
@@ -515,7 +521,8 @@
     "defaultCustomName": "Liste personnalisée",
     "defaultPredictionTitle": "Prédiction",
     "defaultForceTitle": "Liste",
-    "binarySizeOption": "Binaire {n}"
+    "binarySizeOption": "Binaire {n}",
+    "showHelperLabels": "Afficher les codes repères"
   },
   "de": {
     "name": "Deutsch",
@@ -589,7 +596,8 @@
     "defaultCustomName": "Eigene Liste",
     "defaultPredictionTitle": "Vorhersage",
     "defaultForceTitle": "Liste",
-    "binarySizeOption": "Binär {n}"
+    "binarySizeOption": "Binär {n}",
+    "showHelperLabels": "Hilfscodes anzeigen"
   },
   "it": {
     "name": "Italiano",
@@ -663,7 +671,8 @@
     "defaultCustomName": "Lista personalizzata",
     "defaultPredictionTitle": "Previsione",
     "defaultForceTitle": "Lista",
-    "binarySizeOption": "Binario {n}"
+    "binarySizeOption": "Binario {n}",
+    "showHelperLabels": "Mostra codici guida"
   },
   "pt": {
     "name": "Português",
@@ -737,6 +746,7 @@
     "defaultCustomName": "Lista personalizada",
     "defaultPredictionTitle": "Previsão",
     "defaultForceTitle": "Lista",
-    "binarySizeOption": "Binário {n}"
+    "binarySizeOption": "Binário {n}",
+    "showHelperLabels": "Mostrar códigos de apoio"
   }
 }

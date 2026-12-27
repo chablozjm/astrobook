@@ -24,10 +24,10 @@ const BINARY_KEY_MAP = {
 };
 
 const SIZE_TO_INPUT_ID = {
-  3: 'custom-1x3',
-  6: 'custom-2x3',
-  10: 'custom-keypad-1digit',
-  12: 'custom-4x3',
+  3: 'keypad-1x3',
+  6: 'keypad-2x3',
+  10: 'keypad-1digit',
+  12: 'keypad-4x3',
   100: 'keypad-2digit',
   'b2': 'binary-2',
   'b4': 'binary-4',
@@ -81,10 +81,10 @@ function parseVariant(variant) {
     const template = variant.slice(0, idx);
     const lang = variant.slice(idx + 1);
     if (languagesConfig[lang] && revealsConfig[variant]) {
-      return { template, lang, forceCard: 'S|A', forceItemIdx: 0 };
+      return { template, lang, forceCard: 'S|A', forceItemIdx: 0, showHelperLabels: true };
     }
   }
-  return { template: 'cards', lang: 'en', forceCard: 'S|A', forceItemIdx: 0 };
+  return { template: 'cards', lang: 'en', forceCard: 'S|A', forceItemIdx: 0, showHelperLabels: true };
 }
 
 function loadInitialSettings() {
@@ -98,6 +98,7 @@ function loadInitialSettings() {
           lang: parsed.lang,
           forceCard: typeof parsed.forceCard === 'string' ? parsed.forceCard : 'S|A',
           forceItemIdx: Number.isInteger(parsed.forceItemIdx) ? parsed.forceItemIdx : 0,
+          showHelperLabels: typeof parsed.showHelperLabels === 'boolean' ? parsed.showHelperLabels : true,
         };
       }
     }
@@ -178,7 +179,7 @@ function getDecoyCode(year, monthIdx) {
   return code;
 }
 
-function generateMonthlyNotes(count, inputConfig, lang, langCode) {
+function generateMonthlyNotes(count, inputConfig, lang, langCode, showHelperLabels = true) {
   const now = new Date();
   const notes = [];
   const inputRows = inputConfig.rows || [];
@@ -196,7 +197,7 @@ function generateMonthlyNotes(count, inputConfig, lang, langCode) {
       ? lang.thisMonth
       : `${lang.shortMonths[monthIdx]} ${lastDay}`;
 
-    const rowLabel = rowDef ? (rowDef.labels?.[langCode] ?? rowDef.label) : null;
+    const rowLabel = (showHelperLabels && rowDef) ? (rowDef.labels?.[langCode] ?? rowDef.label) : null;
     let preview;
     if (rowLabel) {
       preview = rowLabel;
@@ -372,7 +373,7 @@ export default function App() {
   const revealConfig = activeCustomTemplate
     ? {
         lang: langCode,
-        inputId: SIZE_TO_INPUT_ID[activeCustomTemplate.size] || 'custom-keypad-1digit',
+        inputId: SIZE_TO_INPUT_ID[activeCustomTemplate.size] || 'keypad-1digit',
         noteTitle: activeCustomTemplate.noteTitle || lang.defaultPredictionTitle,
         revealSize: activeCustomTemplate.isForce ? 'small' : 'large',
         isForce: Boolean(activeCustomTemplate.isForce),
@@ -441,8 +442,8 @@ export default function App() {
   }, [inputConfig.rows.length]);
 
   const visibleNotes = useMemo(
-    () => generateMonthlyNotes(fillerCount, inputConfig, lang, langCode),
-    [fillerCount, inputConfig, lang, langCode]
+    () => generateMonthlyNotes(fillerCount, inputConfig, lang, langCode, settings.showHelperLabels !== false),
+    [fillerCount, inputConfig, lang, langCode, settings.showHelperLabels]
   );
 
   // Record a *pending* value when a finger lands on an active input row
@@ -970,6 +971,16 @@ export default function App() {
                   </select>
                 </label>
               )}
+
+              <label className="settings-row settings-toggle-row">
+                <span className="settings-label">{lang.showHelperLabels || 'Show cue codes'}</span>
+                <input
+                  type="checkbox"
+                  className="settings-checkbox"
+                  checked={settings.showHelperLabels !== false}
+                  onChange={(e) => handleSettingChange('showHelperLabels', e.target.checked)}
+                />
+              </label>
 
               <div className="settings-actions-row">
                 <div className="settings-btn-group">
