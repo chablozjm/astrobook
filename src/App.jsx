@@ -53,15 +53,30 @@ function getSizeCapacity(size) {
   return isBinarySize(size) ? BINARY_KEY_MAP[size].size : Number(size);
 }
 
-// Fixed, natural-looking shuffled order of all 52 cards (used by the deck force)
-const BASE_SHUFFLED_DECK = [
-  'H|7', 'C|Q', 'S|3', 'D|10', 'H|A', 'C|8', 'S|K', 'D|4', 'H|J', 'C|2',
-  'S|9', 'D|6', 'H|5', 'C|A', 'S|10', 'D|Q', 'H|3', 'C|7', 'S|J', 'D|2',
-  'H|8', 'C|4', 'S|6', 'D|K', 'H|10', 'C|9', 'S|A', 'D|5', 'H|Q', 'C|3',
-  'S|7', 'D|J', 'H|2', 'C|10', 'S|4', 'D|8', 'H|K', 'C|6', 'S|Q', 'D|9',
-  'H|4', 'C|J', 'S|2', 'D|7', 'H|6', 'C|K', 'S|8', 'D|A', 'H|9', 'C|5',
-  'S|5', 'D|3',
-];
+// Deterministic seeded Fisher-Yates shuffle (single mechanism for all forces: cards, built-in lists, custom lists)
+function getSeedFromString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function deterministicShuffle(arr, seedKey) {
+  const result = arr.slice();
+  let state = getSeedFromString(seedKey || 'default') || 1;
+  for (let i = result.length - 1; i > 0; i--) {
+    // Mulberry32 PRNG step
+    state = (state + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    const rand = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    const j = Math.floor(rand * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
 
 function getBuiltInTemplatesForLang(langCode) {
   const suffix = `-${langCode}`;
@@ -239,7 +254,7 @@ function getNumericInput(recordedVars, size) {
   return Number(recordedVars[0] ?? 0);
 }
 
-function resolveListForce(items, pos, forceItemIdx) {
+function resolveListForce(items, pos, forceItemIdx, seedKey) {
   if (!Array.isArray(items) || pos < 1 || pos > items.length) return null;
   const nonEmptyItems = items.map((s) => String(s).trim()).filter((s) => s.length > 0);
   if (nonEmptyItems.length === 0) return null;
@@ -247,10 +262,11 @@ function resolveListForce(items, pos, forceItemIdx) {
   const safeIdx = Math.min(nonEmptyItems.length - 1, Math.max(0, forceItemIdx));
   const forceValue = nonEmptyItems[safeIdx];
   const rest = nonEmptyItems.filter((_, idx) => idx !== safeIdx);
-  const insertIdx = Math.min(rest.length, pos - 1);
-  rest.splice(insertIdx, 0, forceValue);
+  const shuffledRest = deterministicShuffle(rest, seedKey);
+  const insertIdx = Math.min(shuffledRest.length, pos - 1);
+  shuffledRest.splice(insertIdx, 0, forceValue);
 
-  return rest.map((val, idx) => `${idx + 1}. ${val}`).join('\n');
+  return shuffledRest.map((val, idx) => `${idx + 1}. ${val}`).join('\n');
 }
 
 function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, forceCard, customTemplate, forceItemIdx) {
@@ -282,7 +298,7 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
       return targetRaw.trim();
     }
 
-    return resolveListForce(items, pos, forceItemIdx);
+    return resolveListForce(items, pos, forceItemIdx, `custom:${customTemplate.id}`);
   }
 
   // 1. Generic built-in listForce resolver driven purely by reveals.json
@@ -290,7 +306,7 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
     const size = Array.isArray(revealConfig.items) ? revealConfig.items.length : 100;
     const inputSize = revealConfig.inputId === 'keypad-2digit' ? 100 : (size <= 10 ? 10 : size);
     const pos = getNumericInput(recordedVars, inputSize);
-    return resolveListForce(revealConfig.items, pos, forceItemIdx);
+    return resolveListForce(revealConfig.items, pos, forceItemIdx, revealConfig.templateName || revealConfig.noteTitle || 'list');
   }
 
   // 2. Dynamic 1-100 number resolver (00 -> 100)
@@ -299,18 +315,18 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
     return String(num);
   }
 
-  // 3. Dynamic DFB-style randomized deck force (52 cards, force card placed at position 1..52)
+  // 3. Dynamic DFB-style randomized deck force (uses the same resolveListForce mechanism)
   if (revealConfig.resolver === 'deckForce') {
     const pos = getNumericInput(recordedVars, 100);
     if (pos < 1 || pos > 52) return null;
 
     const cardsMap = revealsConfig[`cards-${langCode}`]?.map || revealsConfig['cards-en'].map;
+    const cardKeys = Object.keys(cardsMap);
     const targetKey = cardsMap[forceCard] ? forceCard : 'S|A';
+    const cardIdx = Math.max(0, cardKeys.indexOf(targetKey));
+    const cardNames = cardKeys.map((k) => cardsMap[k]);
 
-    const deck = BASE_SHUFFLED_DECK.filter((k) => k !== targetKey);
-    deck.splice(pos - 1, 0, targetKey);
-
-    return deck.map((cardKey, idx) => `${idx + 1}. ${cardsMap[cardKey] || cardKey}`).join('\n');
+    return resolveListForce(cardNames, pos, cardIdx, `deck-${langCode}`);
   }
 
   // 4. Standard explicit map lookup (cards, zodiac, zodiac-binary, esp, or any new JSON map prediction)
