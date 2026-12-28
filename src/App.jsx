@@ -37,6 +37,10 @@ const SIZE_TO_INPUT_ID = {
   'b64': 'binary-64',
 };
 
+const INPUT_ID_TO_SIZE = Object.fromEntries(
+  Object.entries(SIZE_TO_INPUT_ID).map(([sz, inpId]) => [inpId, sz.startsWith('b') ? sz : Number(sz)])
+);
+
 function padOrClampLines(text, cap) {
   const lines = text.split('\n').slice(0, cap);
   while (lines.length < cap) {
@@ -216,9 +220,7 @@ function generateMonthlyNotes(count, inputConfig, lang, langCode, showHelperLabe
     let preview;
     if (rowLabel) {
       preview = rowLabel;
-    } else if (isCurrentMonth && !inputConfig.useDecoyCodes) {
-      preview = lang.schedule;
-    } else if (inputConfig.useDecoyCodes) {
+    } else if (showHelperLabels && inputConfig.useDecoyCodes) {
       preview = getDecoyCode(year, monthIdx);
     } else {
       preview = isCurrentMonth ? lang.schedule : lang.defaultLog;
@@ -550,9 +552,15 @@ export default function App() {
     };
   }, [inputConfig.rows.length]);
 
+  const hasCueLabels = useMemo(
+    () => (inputConfig.rows || []).some((r) => Boolean(r.labels?.[langCode] ?? r.label)),
+    [inputConfig, langCode]
+  );
+  const effectiveShowHelperLabels = hasCueLabels && settings.showHelperLabels !== false;
+
   const visibleNotes = useMemo(
-    () => generateMonthlyNotes(fillerCount, inputConfig, lang, langCode, settings.showHelperLabels !== false),
-    [fillerCount, inputConfig, lang, langCode, settings.showHelperLabels]
+    () => generateMonthlyNotes(fillerCount, inputConfig, lang, langCode, effectiveShowHelperLabels),
+    [fillerCount, inputConfig, lang, langCode, effectiveShowHelperLabels]
   );
 
   // Record a *pending* value when a finger lands on an active input row
@@ -710,7 +718,7 @@ export default function App() {
       noteTitle: lang.defaultPredictionTitle || 'Prediction',
       isForce: false,
       size: 10,
-      text: '',
+      text: padOrClampLines('', getSizeCapacity(10)),
     });
   };
 
@@ -723,9 +731,7 @@ export default function App() {
       noteTitle: activeCustomTemplate.noteTitle,
       isForce: Boolean(activeCustomTemplate.isForce),
       size: activeCustomTemplate.size,
-      text: isBinarySize(activeCustomTemplate.size)
-        ? padOrClampLines((activeCustomTemplate.items || []).join('\n'), getSizeCapacity(activeCustomTemplate.size))
-        : (activeCustomTemplate.items || []).join('\n'),
+      text: padOrClampLines((activeCustomTemplate.items || []).join('\n'), getSizeCapacity(activeCustomTemplate.size)),
     });
   };
 
@@ -738,7 +744,7 @@ export default function App() {
         noteTitle: activeCustomTemplate.noteTitle,
         isForce: Boolean(activeCustomTemplate.isForce),
         size: activeCustomTemplate.size,
-        text: (activeCustomTemplate.items || []).join('\n'),
+        text: padOrClampLines((activeCustomTemplate.items || []).join('\n'), getSizeCapacity(activeCustomTemplate.size)),
       });
       return;
     }
@@ -747,13 +753,12 @@ export default function App() {
     const builtInReveal = revealsConfig[`${effectiveTemplateKey}-${langCode}`] || revealsConfig['cards-en'];
     const baseName = builtInReveal.templateName || effectiveTemplateKey;
 
+    let defaultSize = INPUT_ID_TO_SIZE[builtInReveal.inputId] ?? 100;
     let prefilledItems = [];
-    let defaultSize = 100;
-    const isForce = Boolean(builtInReveal.isForce);
+    const isForce = isBinarySize(defaultSize) ? false : Boolean(builtInReveal.isForce);
 
     if (Array.isArray(builtInReveal.items)) {
       prefilledItems = builtInReveal.items.map(String);
-      defaultSize = prefilledItems.length <= 3 ? 3 : prefilledItems.length <= 6 ? 6 : prefilledItems.length <= 10 ? 10 : prefilledItems.length <= 12 ? 12 : 100;
     } else if (builtInReveal.resolver === 'deckForce') {
       const cardsMap = revealsConfig[`cards-${langCode}`]?.map || revealsConfig['cards-en'].map;
       prefilledItems = Object.values(cardsMap);
@@ -762,8 +767,23 @@ export default function App() {
       prefilledItems = Array.from({ length: 100 }, (_, i) => String(i + 1));
       defaultSize = 100;
     } else if (builtInReveal.map) {
-      prefilledItems = Object.values(builtInReveal.map);
-      defaultSize = prefilledItems.length <= 3 ? 3 : prefilledItems.length <= 6 ? 6 : prefilledItems.length <= 10 ? 10 : prefilledItems.length <= 12 ? 12 : 100;
+      if (isBinarySize(defaultSize)) {
+        const { size: cap, bits } = BINARY_KEY_MAP[defaultSize];
+        prefilledItems = Array.from({ length: cap }, (_, i) => {
+          const binKey = i.toString(2).padStart(bits, '0').split('').join('|');
+          return Object.prototype.hasOwnProperty.call(builtInReveal.map, binKey)
+            ? builtInReveal.map[binKey]
+            : '';
+        });
+      } else {
+        const cap = getSizeCapacity(defaultSize);
+        prefilledItems = Array.from({ length: cap }, (_, i) => {
+          const key = (defaultSize === 10 && i === 9) ? '0' : String(i + 1);
+          return Object.prototype.hasOwnProperty.call(builtInReveal.map, key)
+            ? builtInReveal.map[key]
+            : '';
+        });
+      }
     }
 
     setEditorDraft({
@@ -773,7 +793,7 @@ export default function App() {
       noteTitle: builtInReveal.noteTitle || lang.defaultPredictionTitle,
       isForce,
       size: defaultSize,
-      text: prefilledItems.join('\n'),
+      text: padOrClampLines(prefilledItems.join('\n'), getSizeCapacity(defaultSize)),
     });
   };
 
@@ -1081,12 +1101,13 @@ export default function App() {
                 </label>
               )}
 
-              <label className="settings-row settings-toggle-row">
+              <label className={`settings-row settings-toggle-row${hasCueLabels ? '' : ' disabled'}`}>
                 <span className="settings-label">{lang.showHelperLabels || 'Show cue codes'}</span>
                 <input
                   type="checkbox"
                   className="settings-checkbox"
-                  checked={settings.showHelperLabels !== false}
+                  disabled={!hasCueLabels}
+                  checked={effectiveShowHelperLabels}
                   onChange={(e) => handleSettingChange('showHelperLabels', e.target.checked)}
                 />
               </label>
@@ -1097,7 +1118,7 @@ export default function App() {
                   inputConfig={inputConfig}
                   lang={lang}
                   langCode={langCode}
-                  showHelperLabels={settings.showHelperLabels !== false}
+                  showHelperLabels={effectiveShowHelperLabels}
                 />
               </div>
 
@@ -1221,9 +1242,7 @@ export default function App() {
                     onChange={(e) => {
                       const raw = e.target.value;
                       const nextSize = raw.startsWith('b') ? raw : Number(raw);
-                      const nextText = isBinarySize(nextSize)
-                        ? padOrClampLines(editorDraft.text, getSizeCapacity(nextSize))
-                        : editorDraft.text;
+                      const nextText = padOrClampLines(editorDraft.text, getSizeCapacity(nextSize));
                       setEditorDraft({
                         ...editorDraft,
                         size: nextSize,
@@ -1272,17 +1291,29 @@ export default function App() {
                   <textarea
                     ref={textareaRef}
                     className="code-editor-textarea"
+                    style={{ height: `${Math.max(draftGutterLabels.length, 1) * 22 + 20}px` }}
                     wrap="off"
                     spellCheck={false}
                     value={editorDraft.text}
                     onChange={(e) => {
-                      let nextText = e.target.value;
-                      if (isBinarySize(editorDraft.size)) {
-                        const cap = getSizeCapacity(editorDraft.size);
-                        const lines = nextText.split('\n');
-                        if (lines.length > cap) {
-                          nextText = lines.slice(0, cap).join('\n');
-                        }
+                      const el = e.target;
+                      const selStart = el.selectionStart;
+                      const selEnd = el.selectionEnd;
+                      let nextText = el.value;
+                      const cap = getSizeCapacity(editorDraft.size);
+                      const lines = nextText.split('\n');
+                      if (lines.length > cap) {
+                        nextText = lines.slice(0, cap).join('\n');
+                        const clampedStart = Math.min(selStart, nextText.length);
+                        const clampedEnd = Math.min(selEnd, nextText.length);
+                        setEditorDraft({ ...editorDraft, text: nextText });
+                        requestAnimationFrame(() => {
+                          if (textareaRef.current) {
+                            textareaRef.current.selectionStart = clampedStart;
+                            textareaRef.current.selectionEnd = clampedEnd;
+                          }
+                        });
+                        return;
                       }
                       setEditorDraft({ ...editorDraft, text: nextText });
                     }}

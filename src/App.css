@@ -452,9 +452,12 @@ body,
 /* Synchronized code-style line-numbered editor */
 .code-editor-box {
   display: flex;
+  align-items: flex-start;
   border: 1px solid #d2d2d7;
   border-radius: 10px;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
   background-color: #ffffff;
   height: 300px;
 }
@@ -465,7 +468,6 @@ body,
   background-color: #f4f4f6;
   border-right: 1px solid #e2e2e7;
   padding: 10px 6px;
-  overflow: hidden;
   text-align: right;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 14px;
@@ -481,6 +483,7 @@ body,
 
 .code-editor-textarea {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   resize: none;
@@ -490,7 +493,8 @@ body,
   line-height: 22px;
   color: #1f1f1f;
   background-color: #ffffff;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
   white-space: pre;
   user-select: text;
   -webkit-user-select: text;
@@ -624,4 +628,13 @@ body,
 .input-diagram-code-cue {
   color: #d93025;
   font-weight: 700;
+}
+
+.settings-toggle-row.disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.settings-toggle-row.disabled .settings-checkbox {
+  cursor: default;
 }

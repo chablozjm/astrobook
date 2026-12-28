@@ -64,7 +64,7 @@
     ]
   },
   "keypad-2digit": {
-    "useDecoyCodes": false,
+    "useDecoyCodes": true,
     "rows": [
       {
         "var": 0,
@@ -137,7 +137,7 @@
     ]
   },
   "keypad-1x3": {
-    "useDecoyCodes": false,
+    "useDecoyCodes": true,
     "rows": [
       {
         "var": 0,
@@ -151,7 +151,7 @@
     ]
   },
   "keypad-2x3": {
-    "useDecoyCodes": false,
+    "useDecoyCodes": true,
     "rows": [
       {
         "var": 0,
@@ -174,7 +174,7 @@
     ]
   },
   "keypad-1digit": {
-    "useDecoyCodes": false,
+    "useDecoyCodes": true,
     "rows": [
       {
         "var": 0,
@@ -213,7 +213,7 @@
     ]
   },
   "keypad-4x3": {
-    "useDecoyCodes": false,
+    "useDecoyCodes": true,
     "rows": [
       {
         "var": 0,
