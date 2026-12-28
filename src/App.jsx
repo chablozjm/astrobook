@@ -341,6 +341,22 @@ function resolveRevealText(revealConfig, recordedVars, requiredVars, langCode, f
   return orderedValues.join(' ');
 }
 
+function splitCueLabel(label, zones) {
+  if (!label || !Array.isArray(zones) || zones.length === 0) {
+    return { prefix: label || '', highlight: '' };
+  }
+  const suffix = zones.length === 1
+    ? String(zones[0])
+    : (zones.length === 2 ? `${zones[0]}${zones[1]}` : `${zones[0]}${zones[zones.length - 1]}`);
+  if (label.endsWith(suffix)) {
+    return {
+      prefix: label.slice(0, label.length - suffix.length),
+      highlight: suffix,
+    };
+  }
+  return { prefix: label, highlight: '' };
+}
+
 const SUIT_SYMBOLS = {
   S: { char: '♠', red: false },
   H: { char: '♥', red: true },
@@ -385,7 +401,15 @@ function InputDiagram({ inputId, inputConfig, lang, langCode, showHelperLabels }
               </div>
               <div className={`input-diagram-gutter${hasAnyLabel ? ' wide' : ''}`}>
                 <span className="input-diagram-star" aria-hidden="true">{isNewVar ? '★' : ''}</span>
-                {hasAnyLabel && <span className="input-diagram-code">{rowLabel}</span>}
+                {hasAnyLabel && (() => {
+                  const { prefix, highlight } = splitCueLabel(rowLabel, row.zones);
+                  return (
+                    <span className="input-diagram-code">
+                      {prefix}
+                      {highlight && <span className="input-diagram-code-cue">{highlight}</span>}
+                    </span>
+                  );
+                })()}
               </div>
             </div>
           );

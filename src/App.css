@@ -620,3 +620,8 @@ body,
 .input-diagram-code {
   white-space: nowrap;
 }
+
+.input-diagram-code-cue {
+  color: #d93025;
+  font-weight: 700;
+}
