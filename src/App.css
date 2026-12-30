@@ -728,7 +728,7 @@ body,
   text-align: left;
 }
 
-.guide-list code {
+.guide-page code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
   background-color: #f4f4f6;
