@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import inputsConfig from './data/inputs.json';
 import revealsConfig from './data/reveals.json';
 import languagesConfig from './data/languages.json';
+import helpConfig from './data/help.json';
 import './App.css';
 
 const DEFAULT_VARIANT = import.meta.env.VITE_APP_VARIANT || 'cards-en';
@@ -435,10 +436,8 @@ function InputDiagram({ inputId, inputConfig, lang, langCode, showHelperLabels }
 }
 
 function InstructionsView({ lang, langCode, onBack }) {
-  const cardsInput = inputsConfig['cards-2plus5'];
-  const keypad100Input = inputsConfig['keypad-2digit'];
-  const keypad12Input = inputsConfig['keypad-4x3'];
-  const binary16Input = inputsConfig['binary-16'];
+  const helpContent = helpConfig[langCode] || helpConfig.en;
+  const sections = helpContent?.sections || [];
 
   return (
     <>
@@ -462,185 +461,65 @@ function InstructionsView({ lang, langCode, onBack }) {
       </header>
 
       <main className="guide-page">
-        <details className="guide-accordion" open>
-          <summary className="guide-summary">
-            <span>Basics &amp; Use Cases</span>
-          </summary>
-          <div className="guide-body">
-            <p className="guide-p">
-              This app looks like a regular notes app, opening on a list of monthly notes, and can be used for both <strong>predictions</strong> and <strong>forces</strong>. Covert inputs are entered naturally while scrolling down to the highlighted yellow note at the bottom.
-            </p>
-            <p className="guide-p">
-              Once a template is selected in <strong>Settings</strong>, no setup or performance mode is needed before using it. When you are ready to perform, unlock your phone, point to the app icon on your home screen, tell the spectator that you have a note inside your notes app, ask them for their choice, and then open the app and scroll down.
-            </p>
-            <ul className="guide-list">
-              <li>
-                <strong>Emergency out:</strong> Use the app to save yourself if another trick goes wrong—with zero setup. For example, leave it set to card prediction: if a routine goes off track, pivot to having the spectator name any card, then open the app, scroll down, and show that your note already predicted that exact card. It serves the same role as an Invisible Deck. While a digital out may not always carry the same weight as a physical gimmick because of suspicion around technology, you always have your phone with you—unlike an Invisible Deck. You can also choose from other built-in predictions or build your own.
-              </li>
-              <li>
-                <strong>Turn mind reading into a prediction:</strong> Many routines (using impression pads or other peek methods) let a spectator make a free choice while you read their mind. With this app, you can turn that reveal into a prediction: tell them you have a note on your phone predicting their choice, let them decide, secretly read their mind, then open the app and scroll down to reveal the match. Even on a phone, it hits hard because spectators are left wondering <em>&ldquo;How could you possibly have known that?&rdquo;</em>
-              </li>
-              <li>
-                <strong>Binary decoding:</strong> Binary-based routines give you a string of zeroes and ones that you normally have to sum, check against a crib, and translate into the spectator&apos;s choice. This app skips the math and crib lookup by encoding both inside the template. Prepare the prediction for your binary trick, tell the spectator you have a prediction on your phone, let them make their choice, collect the bits, and enter them directly as you scroll down—the note automatically displays their choice.
-              </li>
-              <li>
-                <strong>Force:</strong> Using the principle popularized by the <strong>DFB</strong> coupled with this scroll-down input method, you can force any item from a list. Tell the spectator you have a list of things to choose from, ask them for a number, enter that number as you scroll down, and hand them the phone to look up the item at their freely chosen number—where your forced item will be waiting.
-              </li>
-            </ul>
-          </div>
-        </details>
-
-        <details className="guide-accordion">
-          <summary className="guide-summary">
-            <span>1. Invisible Deck &amp; Emergency Outs</span>
-          </summary>
-          <div className="guide-body">
-            <p className="guide-p">
-              The app is initially set up as an <strong>invisible deck</strong>. It looks like a simple list of monthly notes with a highlighted yellow <strong>Prediction</strong> note at the bottom, but the monthly notes at the top are secret input fields organized as shown in the diagram below. Every row represents one note, and <strong>thick lines separate different variables</strong>—for the invisible deck, the <strong>suit</strong> is entered first, followed by the <strong>value</strong>.
-            </p>
-
-            <div className="guide-diagram-card">
-              <InputDiagram
-                inputId="cards-2plus5"
-                inputConfig={cardsInput}
-                lang={lang}
-                langCode={langCode}
-                showHelperLabels={true}
-              />
+        {sections.map((section) => (
+          <details
+            key={section.id}
+            className="guide-accordion"
+            open={Boolean(section.defaultOpen)}
+          >
+            <summary className="guide-summary">
+              <span>{section.title}</span>
+            </summary>
+            <div className="guide-body">
+              {(section.blocks || []).map((block, bIdx) => {
+                if (block.type === 'p') {
+                  return (
+                    <p
+                      key={bIdx}
+                      className="guide-p"
+                      dangerouslySetInnerHTML={{ __html: block.html }}
+                    />
+                  );
+                }
+                if (block.type === 'h3') {
+                  return (
+                    <h3 key={bIdx} className="guide-subheading">
+                      {block.text}
+                    </h3>
+                  );
+                }
+                if (block.type === 'ul') {
+                  return (
+                    <ul key={bIdx} className="guide-list">
+                      {(block.items || []).map((item, iIdx) => (
+                        <li
+                          key={iIdx}
+                          dangerouslySetInnerHTML={{ __html: item }}
+                        />
+                      ))}
+                    </ul>
+                  );
+                }
+                if (block.type === 'diagram') {
+                  const cfg = inputsConfig[block.inputId];
+                  if (!cfg) return null;
+                  return (
+                    <div key={bIdx} className="guide-diagram-card">
+                      <InputDiagram
+                        inputId={block.inputId}
+                        inputConfig={cfg}
+                        lang={lang}
+                        langCode={langCode}
+                        showHelperLabels={block.showHelperLabels !== false}
+                      />
+                    </div>
+                  );
+                }
+                return null;
+              })}
             </div>
-
-            <ul className="guide-list">
-              <li>
-                <strong>Entering the suit (area 1, notes 1–2):</strong> Touch the left or right half of the note to pick <strong>♠ / ♥</strong> (row 1) or <strong>♣ / ♦</strong> (row 2), then <strong>scroll slightly</strong> in either direction. As soon as you put your finger down on area 1 and scroll, the suit is <strong>locked</strong>—subsequent scrolls starting from area 1 are ignored.
-              </li>
-              <li>
-                <strong>Entering the value (area 2, notes 3–7):</strong> Touch <strong>left, middle, or right</strong> on the matching row (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code>, or anywhere on <code>K</code>) and scroll slightly to lock it in. Lifting your finger without scrolling cancels the input.
-              </li>
-              <li>
-                <strong>Revealing:</strong> Scroll down to the highlighted yellow <strong>Prediction</strong> note and tap it. If both variables are locked, it opens to your spectator&apos;s card; if not, it stays closed.
-              </li>
-              <li>
-                <strong>Fixing a mistake / resetting:</strong> If you make a mistake, scroll <strong>all the way back to the very top</strong> of the list, or tap the floating yellow <strong>compose button</strong> at the bottom right, to clear all locked inputs and start over.
-              </li>
-              <li>
-                <strong>Stars (★) and cue codes:</strong> The subtle <strong>★</strong> marks the first note of a new variable (and the <strong>First filler note</strong> below the grid). When <strong>Show cue codes</strong> is turned on in Settings, each preview line ends with a <code>#XXXXX</code> code (highlighted in red in the diagram above) to help you find the right row at a glance. Turn it off once you know the layout for a completely clean list.
-              </li>
-            </ul>
-
-            <h3 className="guide-subheading">Emergency Outs (Numeric Keypads)</h3>
-            <p className="guide-p">
-              Instead of the invisible deck, you can switch to other prediction effects in <strong>Settings</strong>—such as <strong>Number prediction (1–10)</strong>, <strong>Number prediction (1–100)</strong>, <strong>ESP prediction</strong>, or <strong>Zodiac prediction</strong>. They use the exact same touch-and-scroll input and variable-locking rules, just with numeric keypads:
-            </p>
-
-            <div className="guide-diagram-card">
-              <InputDiagram
-                inputId="keypad-2digit"
-                inputConfig={keypad100Input}
-                lang={lang}
-                langCode={langCode}
-                showHelperLabels={true}
-              />
-            </div>
-
-            <div className="guide-diagram-card">
-              <InputDiagram
-                inputId="keypad-4x3"
-                inputConfig={keypad12Input}
-                lang={lang}
-                langCode={langCode}
-                showHelperLabels={true}
-              />
-            </div>
-
-            <ul className="guide-list">
-              <li><strong>10 outs:</strong> Same as the first half of the 100-out keypad (<code>1–9</code>, plus <code>0</code> for <code>10</code>). Used for <em>Number prediction (1–10)</em>.</li>
-              <li><strong>6 outs:</strong> Two rows (<code>1–3</code>, <code>4–6</code>). Used for <em>ESP prediction</em> (<code>1–5</code>; slot <code>6</code> unused) and custom 6-out lists.</li>
-              <li><strong>3 outs:</strong> One row (<code>1–3</code>). Used for custom 3-out lists.</li>
-            </ul>
-          </div>
-        </details>
-
-        <details className="guide-accordion">
-          <summary className="guide-summary">
-            <span>2. Creating Your Own Predictions</span>
-          </summary>
-          <div className="guide-body">
-            <p className="guide-p">
-              Open <strong>Settings</strong> (three dots → Open) to build your own predictions for any trick using the fixed-slot editor:
-            </p>
-            <ul className="guide-list">
-              <li>
-                <strong>+ New template:</strong> Give it a <strong>Template name</strong> (shown only in Settings) and a <strong>Note title</strong> (shown to the spectator), pick your <strong>Outs / Size</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code>, or <code>100</code>), and enter one prediction per line.
-              </li>
-              <li>
-                <strong>Duplicate:</strong> Select any built-in or custom template and tap <strong>Duplicate</strong> to start from a pre-filled copy that preserves the original input layout and empty slots.
-              </li>
-            </ul>
-            <p className="guide-p">
-              The editor always allocates the exact number of lines for the chosen size. Pressing Enter shifts lines down and permanently drops any overflow past the end; to switch to a smaller size, clear the text from the extra lines first. Leaving a line empty safely keeps the prediction note closed if that slot is accidentally selected.
-            </p>
-          </div>
-        </details>
-
-        <details className="guide-accordion">
-          <summary className="guide-summary">
-            <span>3. Binary Predictions (Automatic Out Decoding)</span>
-          </summary>
-          <div className="guide-body">
-            <p className="guide-p">
-              Binary templates let the app automatically decode <strong>1 to 6 yes/no answers</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code>, or <code>64</code> outs) into a reveal—ideal for existing binary-based routines such as <em>Nasty Little Book on Astrology</em>.
-            </p>
-            <ul className="guide-list">
-              <li>
-                <strong>How to input:</strong> Every note row represents <strong>one bit</strong> (<code>left = 0</code>, <code>right = 1</code>), starting with the <strong>most significant bit (MSB) first</strong>. Each row is its own variable, so scroll slightly after each choice to lock it in before touching the next row. The <strong>★</strong> marks the <strong>First filler note</strong> below the grid.
-              </li>
-              <li>
-                <strong>Example — <em>Nasty Little Book on Astrology</em> (4 bits):</strong> To decode <code>0101</code>, touch <strong>left</strong> on row 1 (<code>0</code>), <strong>right</strong> on row 2 (<code>1</code>), <strong>left</strong> on row 3 (<code>0</code>), and <strong>right</strong> on row 4 (<code>1</code>)—scrolling slightly between each—then open the note.
-              </li>
-            </ul>
-
-            <div className="guide-diagram-card">
-              <InputDiagram
-                inputId="binary-16"
-                inputConfig={binary16Input}
-                lang={lang}
-                langCode={langCode}
-                showHelperLabels={false}
-              />
-            </div>
-
-            <ul className="guide-list">
-              <li>
-                <strong>Cue codes:</strong> Binary templates do not use <code>#XXXXX</code> cue codes, so <strong>Show cue codes</strong> is automatically disabled in Settings.
-              </li>
-              <li>
-                <strong>Creating your own:</strong> In the template editor, choose a <strong>Binary</strong> size (<code>Binary 2</code> to <code>Binary 64</code>). The gutter displays the exact binary codes (<code>0000</code>–<code>1111</code>, etc.), and <strong>Type</strong> is locked to <strong>Prediction</strong>. If your routine only uses, say, 12 or 13 outcomes out of 16, simply <strong>leave the unused lines empty</strong>—the note will stay safely closed if an unused code is entered.
-              </li>
-            </ul>
-          </div>
-        </details>
-
-        <details className="guide-accordion">
-          <summary className="guide-summary">
-            <span>4. Forcing Items</span>
-          </summary>
-          <div className="guide-body">
-            <p className="guide-p">
-              The force mode is based on an idea popularized by the <strong>DFB</strong> (full credit to them): it generates a numbered list where your <strong>pre-selected item</strong> always appears at the <strong>exact position</strong> the spectator names.
-            </p>
-            <ul className="guide-list">
-              <li>
-                <strong>Performing:</strong> Beforehand, open <strong>Settings</strong> and select your target from <strong>Force card</strong> or <strong>Force item</strong> (built-in forces include cards, 100 cities, 100 classic songs, 50 animals, and 12 colors). During the performance, enter the spectator&apos;s number using the normal touch-and-scroll input and open the note—the forced item sits at their chosen number.
-              </li>
-              <li>
-                <strong>Alphabetical vs. shuffled:</strong> Force items appear <strong>alphabetically</strong> in Settings so you can find them quickly (songs are listed as <em>Artist – Title</em>), while the revealed note uses a deterministic shuffled order so related items never cluster together.
-              </li>
-              <li>
-                <strong>Creating your own:</strong> Tap <strong>+ New template</strong>, set <strong>Type</strong> to <strong>Force</strong>, choose a standard size (<code>3–100</code>), and enter one item per line in any natural order. Empty lines are skipped, and the remaining items are automatically shuffled around your forced item whenever the note is opened.
-              </li>
-            </ul>
-          </div>
-        </details>
+          </details>
+        ))}
       </main>
     </>
   );
