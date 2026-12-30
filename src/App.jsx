@@ -434,10 +434,179 @@ function InputDiagram({ inputId, inputConfig, lang, langCode, showHelperLabels }
   );
 }
 
+function InstructionsView({ lang, langCode, onBack }) {
+  const cardsInput = inputsConfig['cards-2plus5'];
+  const keypad100Input = inputsConfig['keypad-2digit'];
+  const keypad12Input = inputsConfig['keypad-4x3'];
+  const binary16Input = inputsConfig['binary-16'];
+
+  return (
+    <>
+      <header className="app-header">
+        <button className="header-back" type="button" onClick={onBack}>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span>{lang.settingsTitle}</span>
+        </button>
+        <span className="header-page-label">{lang.guideTitle || 'Instructions'}</span>
+      </header>
+
+      <main className="guide-page">
+        <section className="guide-section">
+          <h2 className="guide-heading">Part 1 — Invisible Deck &amp; Emergency Outs</h2>
+          <p className="guide-p">
+            The app is initially set up as an <strong>invisible deck</strong>. It looks like a simple list of monthly notes with a highlighted yellow <strong>Prediction</strong> note at the bottom, but the monthly notes at the top are secret input fields organized as shown in the diagram below. Every row represents one note, and <strong>thick lines separate different variables</strong>—for the invisible deck, the <strong>suit</strong> is entered first, followed by the <strong>value</strong>.
+          </p>
+
+          <div className="guide-diagram-card">
+            <InputDiagram
+              inputId="cards-2plus5"
+              inputConfig={cardsInput}
+              lang={lang}
+              langCode={langCode}
+              showHelperLabels={true}
+            />
+          </div>
+
+          <ul className="guide-list">
+            <li>
+              <strong>Entering the suit (area 1, notes 1–2):</strong> Touch the left or right half of the note to pick <strong>♠ / ♥</strong> (row 1) or <strong>♣ / ♦</strong> (row 2), then <strong>scroll slightly</strong> in either direction. As soon as you put your finger down on area 1 and scroll, the suit is <strong>locked</strong>—subsequent scrolls starting from area 1 are ignored.
+            </li>
+            <li>
+              <strong>Entering the value (area 2, notes 3–7):</strong> Touch <strong>left, middle, or right</strong> on the matching row (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code>, or anywhere on <code>K</code>) and scroll slightly to lock it in. Lifting your finger without scrolling cancels the input.
+            </li>
+            <li>
+              <strong>Revealing:</strong> Scroll down to the highlighted yellow <strong>Prediction</strong> note and tap it. If both variables are locked, it opens to your spectator&apos;s card; if not, it stays closed.
+            </li>
+            <li>
+              <strong>Fixing a mistake / resetting:</strong> If you make a mistake, scroll <strong>all the way back to the very top</strong> of the list, or tap the floating yellow <strong>compose button</strong> at the bottom right, to clear all locked inputs and start over.
+            </li>
+            <li>
+              <strong>Stars (★) and cue codes:</strong> The subtle <strong>★</strong> marks the first note of a new variable (and the <strong>First filler note</strong> below the grid). When <strong>Show cue codes</strong> is turned on in Settings, each preview line ends with a <code>#XXXXX</code> code (highlighted in red in the diagram above) to help you find the right row at a glance. Turn it off once you know the layout for a completely clean list.
+            </li>
+          </ul>
+
+          <h3 className="guide-subheading">Emergency Outs (Numeric Keypads)</h3>
+          <p className="guide-p">
+            Instead of the invisible deck, you can switch to other prediction effects in <strong>Settings</strong>—such as <strong>Number prediction (1–10)</strong>, <strong>Number prediction (1–100)</strong>, <strong>ESP prediction</strong>, or <strong>Zodiac prediction</strong>. They use the exact same touch-and-scroll input and variable-locking rules, just with numeric keypads:
+          </p>
+
+          <div className="guide-diagram-card">
+            <InputDiagram
+              inputId="keypad-2digit"
+              inputConfig={keypad100Input}
+              lang={lang}
+              langCode={langCode}
+              showHelperLabels={true}
+            />
+          </div>
+
+          <div className="guide-diagram-card">
+            <InputDiagram
+              inputId="keypad-4x3"
+              inputConfig={keypad12Input}
+              lang={lang}
+              langCode={langCode}
+              showHelperLabels={true}
+            />
+          </div>
+
+          <ul className="guide-list">
+            <li><strong>10 outs:</strong> Same as the first half of the 100-out keypad (<code>1–9</code>, plus <code>0</code> for <code>10</code>). Used for <em>Number prediction (1–10)</em>.</li>
+            <li><strong>6 outs:</strong> Two rows (<code>1–3</code>, <code>4–6</code>). Used for <em>ESP prediction</em> (<code>1–5</code>; slot <code>6</code> unused) and custom 6-out lists.</li>
+            <li><strong>3 outs:</strong> One row (<code>1–3</code>). Used for custom 3-out lists.</li>
+          </ul>
+        </section>
+
+        <section className="guide-section">
+          <h2 className="guide-heading">Part 2 — Creating Your Own Predictions</h2>
+          <p className="guide-p">
+            Open <strong>Settings</strong> (three dots → Open) to build your own predictions for any trick using the fixed-slot editor:
+          </p>
+          <ul className="guide-list">
+            <li>
+              <strong>+ New template:</strong> Give it a <strong>Template name</strong> (shown only in Settings) and a <strong>Note title</strong> (shown to the spectator), pick your <strong>Outs / Size</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code>, or <code>100</code>), and enter one prediction per line.
+            </li>
+            <li>
+              <strong>Duplicate:</strong> Select any built-in or custom template and tap <strong>Duplicate</strong> to start from a pre-filled copy that preserves the original input layout and empty slots.
+            </li>
+          </ul>
+          <p className="guide-p">
+            The editor always allocates the exact number of lines for the chosen size. Pressing Enter shifts lines down and permanently drops any overflow past the end; to switch to a smaller size, clear the text from the extra lines first. Leaving a line empty safely keeps the prediction note closed if that slot is accidentally selected.
+          </p>
+        </section>
+
+        <section className="guide-section">
+          <h2 className="guide-heading">Part 3 — Binary Predictions (Automatic Out Decoding)</h2>
+          <p className="guide-p">
+            Binary templates let the app automatically decode <strong>1 to 6 yes/no answers</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code>, or <code>64</code> outs) into a reveal—ideal for existing binary-based routines such as <em>Nasty Little Book on Astrology</em>.
+          </p>
+          <ul className="guide-list">
+            <li>
+              <strong>How to input:</strong> Every note row represents <strong>one bit</strong> (<code>left = 0</code>, <code>right = 1</code>), starting with the <strong>most significant bit (MSB) first</strong>. Each row is its own variable, so scroll slightly after each choice to lock it in before touching the next row. The <strong>★</strong> marks the <strong>First filler note</strong> below the grid.
+            </li>
+            <li>
+              <strong>Example — <em>Nasty Little Book on Astrology</em> (4 bits):</strong> To decode <code>0101</code>, touch <strong>left</strong> on row 1 (<code>0</code>), <strong>right</strong> on row 2 (<code>1</code>), <strong>left</strong> on row 3 (<code>0</code>), and <strong>right</strong> on row 4 (<code>1</code>)—scrolling slightly between each—then open the note.
+            </li>
+          </ul>
+
+          <div className="guide-diagram-card">
+            <InputDiagram
+              inputId="binary-16"
+              inputConfig={binary16Input}
+              lang={lang}
+              langCode={langCode}
+              showHelperLabels={false}
+            />
+          </div>
+
+          <ul className="guide-list">
+            <li>
+              <strong>Cue codes:</strong> Binary templates do not use <code>#XXXXX</code> cue codes, so <strong>Show cue codes</strong> is automatically disabled in Settings.
+            </li>
+            <li>
+              <strong>Creating your own:</strong> In the template editor, choose a <strong>Binary</strong> size (<code>Binary 2</code> to <code>Binary 64</code>). The gutter displays the exact binary codes (<code>0000</code>–<code>1111</code>, etc.), and <strong>Type</strong> is locked to <strong>Prediction</strong>. If your routine only uses, say, 12 or 13 outcomes out of 16, simply <strong>leave the unused lines empty</strong>—the note will stay safely closed if an unused code is entered.
+            </li>
+          </ul>
+        </section>
+
+        <section className="guide-section">
+          <h2 className="guide-heading">Part 4 — Forcing Items</h2>
+          <p className="guide-p">
+            The force mode is based on an idea popularized by the <strong>DFB</strong> (full credit to them): it generates a numbered list where your <strong>pre-selected item</strong> always appears at the <strong>exact position</strong> the spectator names.
+          </p>
+          <ul className="guide-list">
+            <li>
+              <strong>Performing:</strong> Beforehand, open <strong>Settings</strong> and select your target from <strong>Force card</strong> or <strong>Force item</strong> (built-in forces include cards, 100 cities, 100 classic songs, 50 animals, and 12 colors). During the performance, enter the spectator&apos;s number using the normal touch-and-scroll input and open the note—the forced item sits at their chosen number.
+            </li>
+            <li>
+              <strong>Alphabetical vs. shuffled:</strong> Force items appear <strong>alphabetically</strong> in Settings so you can find them quickly (songs are listed as <em>Artist – Title</em>), while the revealed note uses a deterministic shuffled order so related items never cluster together.
+            </li>
+            <li>
+              <strong>Creating your own:</strong> Tap <strong>+ New template</strong>, set <strong>Type</strong> to <strong>Force</strong>, choose a standard size (<code>3–100</code>), and enter one item per line in any natural order. Empty lines are skipped, and the remaining items are automatically shuffled around your forced item whenever the note is opened.
+            </li>
+          </ul>
+        </section>
+      </main>
+    </>
+  );
+}
+
 export default function App() {
   const [settings, setSettings] = useState(loadInitialSettings);
   const [customTemplates, setCustomTemplates] = useState(loadCustomTemplates);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
@@ -852,7 +1021,7 @@ export default function App() {
 
   const isDetailOpen = activeNote !== null;
   const isEditorOpen = editorDraft !== null;
-  const isListVisible = !isDetailOpen && !isSettingsOpen && !isEditorOpen;
+  const isListVisible = !isDetailOpen && !isSettingsOpen && !isEditorOpen && !isGuideOpen;
   const revealSizeClass = revealConfig.revealSize || 'large';
   const notesCountLabel = lang.notesCount.replace('{count}', String(visibleNotes.length + 1));
 
@@ -999,7 +1168,7 @@ export default function App() {
       )}
 
       {/* Full-screen Settings page */}
-      {isSettingsOpen && !isEditorOpen && (
+      {isSettingsOpen && !isEditorOpen && !isGuideOpen && (
         <>
           <header className="app-header">
             <button
@@ -1021,7 +1190,13 @@ export default function App() {
               </svg>
               <span>{lang.appTitle}</span>
             </button>
-            <span className="header-page-label">{lang.settingsTitle}</span>
+            <button
+              type="button"
+              className="header-save-btn"
+              onClick={() => setIsGuideOpen(true)}
+            >
+              {lang.guideButton || 'Guide'}
+            </button>
           </header>
 
           <main className="settings-page">
@@ -1162,6 +1337,15 @@ export default function App() {
             </div>
           </main>
         </>
+      )}
+
+      {/* Full-screen Instructions / Guide view */}
+      {isGuideOpen && (
+        <InstructionsView
+          lang={lang}
+          langCode={langCode}
+          onBack={() => setIsGuideOpen(false)}
+        />
       )}
 
       {/* Full-screen Custom Template Editor */}

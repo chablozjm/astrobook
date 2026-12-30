@@ -638,3 +638,76 @@ body,
 .settings-toggle-row.disabled .settings-checkbox {
   cursor: default;
 }
+
+/* Full-screen Instructions / Guide page */
+.guide-page {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px max(env(safe-area-inset-bottom, 0px), 36px);
+  background-color: #ffffff;
+  color: #1f1f1f;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.guide-section {
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #ececef;
+}
+
+.guide-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.guide-heading {
+  font-size: 19px;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 10px;
+  letter-spacing: -0.015em;
+}
+
+.guide-subheading {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c2c2e;
+  margin: 18px 0 8px;
+}
+
+.guide-p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #2c2c2e;
+  margin: 0 0 12px;
+}
+
+.guide-list {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.48;
+  color: #2c2c2e;
+}
+
+.guide-list code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  background-color: #f4f4f6;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #1c1c1e;
+}
+
+.guide-diagram-card {
+  margin: 14px 0 16px;
+  padding: 12px;
+  background-color: #f9f9fb;
+  border: 1px solid #e5e5ea;
+  border-radius: 12px;
+}

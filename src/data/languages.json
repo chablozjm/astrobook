@@ -87,7 +87,9 @@
       "binary-16": "Most significant bit first. Left = 0, right = 1.",
       "binary-32": "Most significant bit first. Left = 0, right = 1.",
       "binary-64": "Most significant bit first. Left = 0, right = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "sv": {
     "name": "Svenska",
@@ -177,7 +179,9 @@
       "binary-16": "Mest signifikanta biten först. Vänster = 0, höger = 1.",
       "binary-32": "Mest signifikanta biten först. Vänster = 0, höger = 1.",
       "binary-64": "Mest signifikanta biten först. Vänster = 0, höger = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "no": {
     "name": "Norsk",
@@ -267,7 +271,9 @@
       "binary-16": "Mest signifikante bit først. Venstre = 0, høyre = 1.",
       "binary-32": "Mest signifikante bit først. Venstre = 0, høyre = 1.",
       "binary-64": "Mest signifikante bit først. Venstre = 0, høyre = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "da": {
     "name": "Dansk",
@@ -357,7 +363,9 @@
       "binary-16": "Mest betydende bit først. Venstre = 0, højre = 1.",
       "binary-32": "Mest betydende bit først. Venstre = 0, højre = 1.",
       "binary-64": "Mest betydende bit først. Venstre = 0, højre = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "fi": {
     "name": "Suomi",
@@ -447,7 +455,9 @@
       "binary-16": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1.",
       "binary-32": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1.",
       "binary-64": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "es": {
     "name": "Español",
@@ -537,7 +547,9 @@
       "binary-16": "Bit más significativo primero. Izquierda = 0, derecha = 1.",
       "binary-32": "Bit más significativo primero. Izquierda = 0, derecha = 1.",
       "binary-64": "Bit más significativo primero. Izquierda = 0, derecha = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "fr": {
     "name": "Français",
@@ -627,7 +639,9 @@
       "binary-16": "Bit de poids fort en premier. Gauche = 0, droite = 1.",
       "binary-32": "Bit de poids fort en premier. Gauche = 0, droite = 1.",
       "binary-64": "Bit de poids fort en premier. Gauche = 0, droite = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "de": {
     "name": "Deutsch",
@@ -717,7 +731,9 @@
       "binary-16": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1.",
       "binary-32": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1.",
       "binary-64": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "it": {
     "name": "Italiano",
@@ -807,7 +823,9 @@
       "binary-16": "Bit più significativo per primo. Sinistra = 0, destra = 1.",
       "binary-32": "Bit più significativo per primo. Sinistra = 0, destra = 1.",
       "binary-64": "Bit più significativo per primo. Sinistra = 0, destra = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   },
   "pt": {
     "name": "Português",
@@ -897,6 +915,8 @@
       "binary-16": "Bit mais significativo primeiro. Esquerda = 0, direita = 1.",
       "binary-32": "Bit mais significativo primeiro. Esquerda = 0, direita = 1.",
       "binary-64": "Bit mais significativo primeiro. Esquerda = 0, direita = 1."
-    }
+    },
+    "guideButton": "Guide",
+    "guideTitle": "Instructions"
   }
 }
