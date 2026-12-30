@@ -4,7 +4,7 @@
       {
         "id": "basics",
         "title": "Basics",
-        "defaultOpen": true,
+        "defaultOpen": false,
         "blocks": [
           {
             "type": "p",
@@ -54,12 +54,12 @@
               "<strong>Revealing:</strong> Scroll down to the highlighted yellow <strong>Prediction</strong> note and tap it. If both variables are locked, it opens to your spectator's card; if not, it stays closed.",
               "<strong>Fixing a mistake:</strong> If you make a mistake, scroll <strong>all the way back to the very top</strong> of the list, or tap the floating yellow <strong>compose button</strong> at the bottom right, to clear all locked inputs and start over.",
               "<strong>Stars (★) and cue codes:</strong> The subtle <strong>★</strong> marks the first note of a new variable (and the <strong>First filler note</strong> below the grid). When <strong>Show cue codes</strong> is turned on in Settings, each preview line ends with a <code>#XXXXX</code> code (highlighted in red in the diagram above) to help you find the right row at a glance.",
-              "<strong>Resetting:</strong> Once you are done with your performance, close the app. In alternative, return to the notes list, then scroll all the way to the top or tap the floating yellow <strong>compose button</strong> at the bottom right, before putting away your phone, so you start from a clean slate next time you open the app."
+              "<strong>Resetting:</strong> Once you are done with your performance, close the app. Alternatively, return to the notes list, then scroll all the way to the top or tap the floating yellow <strong>compose button</strong> at the bottom right before putting away your phone, so you start from a clean slate next time you open the app."
             ]
           }
         ]
       },
-{
+      {
         "id": "otherpreds",
         "title": "Keypad-Based Predictions",
         "defaultOpen": false,
@@ -161,6 +161,1518 @@
             "items": [
               "<strong>Performing:</strong> Beforehand, open <strong>Settings</strong> and select your target from <strong>Force card</strong> or <strong>Force item</strong> (built-in forces include cards, 100 cities, 100 classic songs, 50 animals, and 12 colors). During the performance, enter the spectator's number using the normal touch-and-scroll input and open the note—the forced item sits at their chosen number.",
               "<strong>Creating your own force:</strong> Tap <strong>+ New template</strong>, set <strong>Type</strong> to <strong>Force</strong>, choose a standard size (<code>3–100</code>), and enter one item per line in any natural order. Empty lines are skipped, and the remaining items are automatically shuffled around your forced item whenever the note is opened."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sv": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Grunder",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Den här appen ser ut som en vanlig anteckningsapp, öppnas i en lista med månadsanteckningar och kan användas för både <strong>förutsägelser</strong> och <strong>forceringar</strong>. Dold inmatning sker naturligt medan du skrollar ner till den gulmarkerade anteckningen längst ner."
+          },
+          {
+            "type": "p",
+            "html": "När en mall har valts i <strong>Inställningar</strong> behövs ingen förberedelse eller något uppträdandeläge innan du använder appen. När du vill göra en forcering eller förutsägelse låser du upp mobilen, pekar på appikonen på hemskärmen, berättar för åskådaren att du har en anteckning i din anteckningsapp, ber om deras val och öppnar sedan appen och skrollar ner."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Användningsområden",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Nödutgång (emergency out):</strong> Använd appen för att rädda dig om ett annat trick går fel—helt utan förberedelse. Lämna till exempel appen inställd på kortförutsägelse: om en rutin spårar ur byter du spår—ta fram mobilen, lås upp den, peka på appikonen, nämn att du har en förutsägelse där och be åskådaren nämna vilket kort som helst. Öppna sedan appen, skrolla ner och visa att din anteckning redan förutsade just det kortet. Den fyller samma funktion som en Invisible Deck. Även om en digital utväg inte alltid väger lika tungt som en fysisk gimmick på grund av misstänksamhet mot teknik, har du alltid mobilen med dig—till skillnad från en Invisible Deck. Du kan också välja bland andra inbyggda förutsägelser (tal, ESP-symboler) eller bygga egna.",
+              "<strong>Förvandla tankeläsning till en förutsägelse:</strong> Många rutiner (med impression pads eller andra metoder) låter åskådaren göra ett fritt val följt av att du läser deras tankar. Med den här appen kan du förvandla avslöjandet till en förutsägelse: berätta att du har en anteckning i mobilen som förutspår deras val, låt dem välja, läs deras tankar i hemlighet, öppna sedan appen och skrolla ner för att visa träffen. Även på en mobil slår det hårt eftersom åskådaren undrar <em>&rdquo;Hur kunde du omöjligen veta det?&rdquo;</em>",
+              "<strong>Binär avkodning:</strong> Binärbaserade rutiner ger dig en sträng av nollor och ettor som du normalt måste summera, slå upp i en fusklapp och översätta till åskådarens val. Appen hoppar över både huvudräkningen och uppslaget genom att koda in båda i mallen. Förbered förutsägelsen för valfritt binärt trick, berätta att du har en förutsägelse i mobilen, låt åskådaren göra sitt val, samla in bitarna och mata in dem direkt i appen medan du skrollar ner—anteckningen visar automatiskt deras val.",
+              "<strong>Forcering:</strong> Med principen som gjorts känd av <strong>Digital Force Bag</strong> (all ära till dess skapare), kombinerad med den här skrollinmatningen, kan du forcera vilket objekt eller kort som helst ur en lista. Berätta för åskådaren att du har en lista att välja från, be om ett nummer, mata in numret medan du skrollar ner och räck över mobilen så att de kan titta på sitt fritt valda nummer—där ditt forcerade val väntar."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Kortförutsägelser & inmatning",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Appen är från början inställd som en <strong>kortförutsägelse</strong>. Den ser ut som en enkel lista med månadsanteckningar och en gulmarkerad <strong>Förutsägelse</strong> längst ner, men månadsanteckningarna överst är dolda inmatningsfält organiserade enligt diagrammet nedan. Varje rad motsvarar en anteckning, och <strong>tjocka linjer skiljer olika variabler åt</strong>—för kortförutsägelsen matas <strong>färgen</strong> in först, följt av <strong>valören</strong>."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Mata in färg (område 1, anteckning 1–2):</strong> Sätt fingret på vänster eller höger halva av anteckningen för att välja <strong>♠ / ♥</strong> (rad 1) eller <strong>♣ / ♦</strong> (rad 2) och <strong>skrolla ner</strong>. Så snart du sätter ner fingret på område 1 och skrollar <strong>låses</strong> färgen—efterföljande skrollningar som startar i område 1 ignoreras.",
+              "<strong>Mata in valör (område 2, anteckning 3–7):</strong> Sätt fingret till <strong>vänster, i mitten eller till höger</strong> på rätt rad (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> eller var som helst på <code>K</code>) och skrolla ner (eller till och med upp) för att låsa den. Om du lyfter fingret utan att skrolla avbryts inmatningen.",
+              "<strong>Avslöja:</strong> Skrolla ner till den gulmarkerade anteckningen <strong>Förutsägelse</strong> och tryck på den. Om båda variablerna är låsta öppnas åskådarens kort; annars förblir den stängd.",
+              "<strong>Rätta ett misstag:</strong> Om du råkar göra fel skrollar du <strong>hela vägen tillbaka längst upp</strong> i listan, eller trycker på den flytande gula <strong>skrivknappen</strong> längst ner till höger, för att rensa alla låsta val och börja om.",
+              "<strong>Stjärnor (★) och stödkoder:</strong> Den diskreta <strong>★</strong> markerar första anteckningen för en ny variabel (samt <strong>Första utfyllnadsnoten</strong> under rutnätet). När <strong>Visa stödkoder</strong> är aktiverat i Inställningar slutar varje förhandsvisningsrad med en <code>#XXXXX</code>-kod (rödmarkerad i diagrammet ovan) så att du hittar rätt rad med ett ögonkast.",
+              "<strong>Återställning:</strong> När du är klar med ditt framträdande stänger du appen. Alternativt går du tillbaka till anteckningslistan och skrollar hela vägen upp eller trycker på den flytande gula <strong>skrivknappen</strong> längst ner till höger innan du lägger undan mobilen, så att du börjar från ett rent blad nästa gång du öppnar appen."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Knappsatsbaserade förutsägelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Istället för kortförutsägelse kan du byta till andra förutsägelseeffekter i <strong>Inställningar</strong>—som <strong>Nummerförutsägelse (1–10)</strong>, <strong>Nummerförutsägelse (1–100)</strong>, <strong>ESP-förutsägelse</strong> eller <strong>Stjärnteckenförutsägelse</strong>. De använder exakt samma peka-och-skrolla-inmatning och variabellåsning, fast med sifferknappsatser:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 val:</strong> Två 4-raders knappsatser ovanpå varandra—mata in tiotalet först och sedan entalet efter <strong>★</strong> (<code>00</code> för <code>100</code>). Används för <em>Nummerförutsägelse (1–100)</em> och 100-postforceringar."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 val:</strong> Fyra rader (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Används för <em>Stjärnteckenförutsägelse</em> och <em>Färgforcering (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 val:</strong> Samma som första halvan av 100-knappsatsen (<code>1–9</code>, plus <code>0</code> för <code>10</code>). Används för <em>Nummerförutsägelse (1–10)</em>.",
+              "<strong>6 val:</strong> Två rader (<code>1–3</code>, <code>4–6</code>). Används för <em>ESP-förutsägelse</em> (<code>1–5</code>; plats <code>6</code> oanvänd) och egna 6-valslistor.",
+              "<strong>3 val:</strong> En rad (<code>1–3</code>). Används för egna 3-valslistor."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Skapa egna förutsägelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "I <strong>Inställningar</strong> trycker du på <strong>+ Ny mall</strong> eller <strong>Duplicera</strong> för att skapa en ny förutsägelsemall från grunden eller utifrån en befintlig mall."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Ny mall:</strong> Ange ett <strong>Mallnamn</strong> (visas i Inställningar) och en <strong>Anteckningstitel</strong> (visas för åskådaren), välj <strong>Antal val</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> eller <code>100</code>) och skriv en förutsägelse per rad.",
+              "<strong>Duplicera:</strong> Välj valfri inbyggd eller egen mall och tryck på <strong>Duplicera</strong> för att utgå från en förifylld kopia av originalet."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Bygga binära förutsägelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Binära mallar låter appen automatiskt avkoda binära koder på <strong>1 till 6 bitar</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> eller <code>64</code> val) till ett avslöjande."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Så matar du in:</strong> Varje anteckningsrad motsvarar <strong>en bit</strong> (<code>vänster = 0</code>, <code>höger = 1</code>), med den <strong>mest signifikanta biten (MSB) först</strong>. Varje rad är sin egen variabel, så skrolla lätt efter varje val för att låsa den innan du rör nästa rad (skrollning uppåt går också bra). <strong>★</strong> markerar <strong>Första utfyllnadsnoten</strong> under rutnätet (observera att binära mallar inte stöder stödkoder).",
+              "<strong>Exempel — <em>Nasty Little Book on Astrology</em></strong> (ett binärt trick av <strong>JMC Magic</strong>, 4 bitar): För att avkoda <code>0101</code> rör du <strong>vänster</strong> på rad 1 (<code>0</code>), <strong>höger</strong> på rad 2 (<code>1</code>), <strong>vänster</strong> på rad 3 (<code>0</code>) och <strong>höger</strong> på rad 4 (<code>1</code>)—med en liten skrollning mellan varje—och öppnar sedan anteckningen."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Skapa egna binära mallar:</strong> Välj en <strong>Binär</strong> storlek i malleditorn (<code>Binär 2</code> till <code>Binär 64</code>). Marginalen visar exakta binära koder (<code>0000</code>–<code>1111</code> osv.). Om din rutin bara använder exempelvis 12 eller 13 utfall av 16 <strong>lämnar du helt enkelt de oanvända raderna tomma</strong>—anteckningen förblir då säkert stängd om en oanvänd kod matas in."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Forcera val",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Forceringsläget bygger på en princip som gjorts känd av <strong>Digital Force Bag</strong> (all ära till dess skapare): det genererar en numrerad lista där ditt <strong>förvalda objekt</strong> alltid hamnar på <strong>exakt den position</strong> som åskådaren nämner."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Utförande:</strong> Öppna <strong>Inställningar</strong> i förväg och välj ditt mål under <strong>Tvingat kort</strong> eller <strong>Tvingat val</strong> (inbyggda forceringar omfattar kort, 100 städer, 100 klassiska låtar, 50 djur och 12 färger). Under framträdandet matar du in åskådarens nummer med vanlig peka-och-skrolla-inmatning och öppnar anteckningen—det forcerade valet står på deras valda nummer.",
+              "<strong>Skapa egen forcering:</strong> Tryck på <strong>+ Ny mall</strong>, sätt <strong>Typ</strong> till <strong>Forcering</strong>, välj en standardstorlek (<code>3–100</code>) och skriv en post per rad i valfri naturlig ordning. Tomma rader hoppas över och övriga poster blandas automatiskt runt ditt forcerade val när anteckningen öppnas."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "no": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Grunnleggende",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Denne appen ser ut som en vanlig notatapp, åpnes på en liste over månedsnotater, og kan brukes til både <strong>forutsigelser</strong> og <strong>forseringer</strong>. Skjult inndata legges inn naturlig mens du blar ned til det gulmerkede notatet nederst."
+          },
+          {
+            "type": "p",
+            "html": "Når en mal er valgt i <strong>Innstillinger</strong>, kreves det verken oppsett eller forestillingsmodus før bruk. Når du vil utføre en forsering eller forutsigelse, låser du opp mobilen, peker på appikonet på hjemskjermen, forteller tilskueren at du har et notat i notatappen din, ber om valget deres, og åpner deretter appen og blar ned."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Bruksområder",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Nødutgang (emergency out):</strong> Bruk appen til å redde deg hvis et annet triks går galt—helt uten forberedelse. La den for eksempel stå på kortforutsigelse: hvis en rutine sporer av, snur du om—ta frem mobilen, lås den opp, pek på appikonet, nevn at du har en forutsigelse inni og be tilskueren nevne et hvilket som helst kort. Åpne så appen, bla ned og vis at notatet ditt allerede forutsa akkurat det kortet. Den fyller samme rolle som en Invisible Deck. Selv om en digital løsning kanskje ikke alltid har samme tyngde som en fysisk gimmick på grunn av skepsis til teknologi, har du alltid mobilen med deg—i motsetning til en Invisible Deck. Du kan også velge andre innebygde forutsigelser (tall, ESP-symboler) eller lage dine egne.",
+              "<strong>Gjør tankelesing til en forutsigelse:</strong> Mange rutiner (med impression pads eller andre metoder) lar tilskueren gjøre et fritt valg, etterfulgt av at du leser tankene deres. Med denne appen kan du forvandle avsløringen til en forutsigelse: fortell at du har et notat på mobilen som forutsier valget deres, la dem bestemme seg, les tankene deres i hemmelighet, og åpne deretter appen og bla ned for å vise treffet. Selv på en mobil treffer det hardt fordi tilskuerne lurer på <em>&laquo;Hvordan kunne du vite det?&raquo;</em>",
+              "<strong>Binær dekoding:</strong> Binærbaserte rutiner gir deg en rekke nuller og enere som du vanligvis må summere, slå opp i en jukselapp og oversette til tilskuerens valg. Appen hopper over regningen og oppslaget ved å kode inn begge deler i malen. Forbered forutsigelsen for et hvilket som helst binært triks, fortell tilskueren at du har en forutsigelse på mobilen, la dem velge, samle inn bitene og legg dem rett inn i appen mens du blar ned—notatet viser automatisk valget deres.",
+              "<strong>Forsering:</strong> Ved hjelp av prinsippet som ble popularisert av <strong>Digital Force Bag</strong> (all ære til skaperne), kombinert med denne bla-ned-inndataen, kan du forsere hvilket som helst element eller kort fra en liste. Fortell tilskueren at du har en liste de kan velge fra, be om et tall, legg inn tallet mens du blar ned, og gi dem mobilen for å finne elementet på det fritt valgte tallet—der ditt forserte valg venter."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Kortforutsigelser og inndata",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Appen er i utgangspunktet satt opp som en <strong>kortforutsigelse</strong>. Den ser ut som en enkel liste over månedsnotater med et gulmerket <strong>Forutsigelse</strong>-notat nederst, men månedsnotatene øverst er skjulte inndatafelt organisert som vist i diagrammet nedenfor. Hver rad representerer ett notat, og <strong>tykke linjer skiller ulike variabler</strong>—for kortforutsigelsen legges <strong>fargen</strong> inn først, etterfulgt av <strong>verdien</strong>."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Legge inn farge (område 1, notat 1–2):</strong> Berør venstre eller høyre halvdel av notatet for å velge <strong>♠ / ♥</strong> (rad 1) eller <strong>♣ / ♦</strong> (rad 2), og <strong>bla ned</strong>. Så snart du setter fingeren på område 1 og blar, blir fargen <strong>låst</strong>—etterfølgende blaing som starter i område 1 ignoreres.",
+              "<strong>Legge inn verdi (område 2, notat 3–7):</strong> Berør <strong>venstre, midten eller høyre</strong> på riktig rad (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> eller hvor som helst på <code>K</code>) og bla ned (eller til og med opp) for å låse den. Løfter du fingeren uten å bla, avbrytes inndataen.",
+              "<strong>Avsløre:</strong> Bla ned til det gulmerkede notatet <strong>Forutsigelse</strong> og trykk på det. Hvis begge variablene er låst, åpnes tilskuerens kort; ellers forblir det lukket.",
+              "<strong>Rette en feil:</strong> Hvis du gjør en feil, blar du <strong>helt tilbake til toppen</strong> av listen, eller trykker på den flytende gule <strong>skriveknappen</strong> nederst til høyre, for å nullstille alle låste valg og starte på nytt.",
+              "<strong>Stjerner (★) og støttekoder:</strong> Den diskré <strong>★</strong> markerer første notat i en ny variabel (og <strong>Første fyllnotat</strong> under rutenettet). Når <strong>Vis støttekoder</strong> er aktivert i Innstillinger, slutter hver forhåndsvisningslinje med en <code>#XXXXX</code>-kode (markert i rødt i diagrammet over) som hjelper deg å finne riktig rad raskt.",
+              "<strong>Nullstilling:</strong> Når du er ferdig med fremføringen, lukker du appen. Alternativt går du tilbake til notatlisten og blar helt til toppen eller trykker på den flytende gule <strong>skriveknappen</strong> nederst til høyre før du legger bort mobilen, slik at du starter med blanke ark neste gang du åpner appen."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Tastaturbaserte forutsigelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "I stedet for kortforutsigelsen kan du bytte til andre forutsigelseseffekter i <strong>Innstillinger</strong>—som <strong>Tallforutsigelse (1–10)</strong>, <strong>Tallforutsigelse (1–100)</strong>, <strong>ESP-forutsigelse</strong> eller <strong>Stjernetegnforutsigelse</strong>. Disse bruker nøyaktig samme berør-og-bla-inndata og variabellåsing, bare med talltastatur:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 valg:</strong> To 4-raders tastaturer rett under hverandre—legg inn tieren først, deretter eneren etter <strong>★</strong> (<code>00</code> for <code>100</code>). Brukes til <em>Tallforutsigelse (1–100)</em> og 100-elements forseringer."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 valg:</strong> Fire rader (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Brukes til <em>Stjernetegnforutsigelse</em> og <em>Fargeforsering (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 valg:</strong> Samme som første halvdel av 100-tastaturet (<code>1–9</code>, pluss <code>0</code> for <code>10</code>). Brukes til <em>Tallforutsigelse (1–10)</em>.",
+              "<strong>6 valg:</strong> To rader (<code>1–3</code>, <code>4–6</code>). Brukes til <em>ESP-forutsigelse</em> (<code>1–5</code>; plass <code>6</code> ubrukt) og egne 6-valgs lister.",
+              "<strong>3 valg:</strong> Én rad (<code>1–3</code>). Brukes til egne 3-valgs lister."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Lage egne forutsigelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "I <strong>Innstillinger</strong> trykker du på <strong>+ Ny mal</strong> eller <strong>Dupliser</strong> for å lage en ny forutsigelsesmal fra bunnen av eller fra en eksisterende mal."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Ny mal:</strong> Gi den et <strong>Malnavn</strong> (vises i Innstillinger) og en <strong>Notattittel</strong> (vises for tilskueren), velg <strong>Antall valg</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> eller <code>100</code>), og skriv én forutsigelse per linje.",
+              "<strong>Dupliser:</strong> Velg en hvilken som helst innebygd eller egen mal og trykk <strong>Dupliser</strong> for å starte fra en forhåndsutfylt kopi av originalen."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Bygge binære forutsigelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Binære maler lar appen automatisk dekode binære koder på <strong>1 til 6 bit</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> eller <code>64</code> valg) til en avsløring."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Slik legger du inn:</strong> Hver notatrad representerer <strong>én bit</strong> (<code>venstre = 0</code>, <code>høyre = 1</code>), med den <strong>mest signifikante biten (MSB) først</strong>. Hver rad er sin egen variabel, så bla lett etter hvert valg for å låse det før du berører neste rad (blaing oppover er også tillatt). <strong>★</strong> markerer <strong>Første fyllnotat</strong> under rutenettet (merk at binære maler ikke støtter støttekoder).",
+              "<strong>Eksempel — <em>Nasty Little Book on Astrology</em></strong> (et binært triks av <strong>JMC Magic</strong>, 4 bit): For å dekode <code>0101</code> berører du <strong>venstre</strong> på rad 1 (<code>0</code>), <strong>høyre</strong> på rad 2 (<code>1</code>), <strong>venstre</strong> på rad 3 (<code>0</code>) og <strong>høyre</strong> på rad 4 (<code>1</code>)—med en liten blaing mellom hver—og åpner deretter notatet."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Lage egne binære maler:</strong> Velg en <strong>Binær</strong> størrelse i maleditoren (<code>Binær 2</code> til <code>Binær 64</code>). Margen viser nøyaktige binære koder (<code>0000</code>–<code>1111</code> osv.). Hvis rutinen din bare bruker for eksempel 12 eller 13 utfall av 16, <strong>lar du bare de ubrukte linjene stå tomme</strong>—notatet forblir trygt lukket hvis en ubrukt kode legges inn."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Forsere valg",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Forseringsmodusen bygger på et prinsipp popularisert av <strong>Digital Force Bag</strong> (all ære til skaperne): den genererer en nummerert liste der ditt <strong>forhåndsvalgte element</strong> alltid vises på <strong>nøyaktig den posisjonen</strong> tilskueren nevner."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Utførelse:</strong> På forhånd åpner du <strong>Innstillinger</strong> og velger målet ditt under <strong>Tvunget kort</strong> eller <strong>Tvunget valg</strong> (innebygde forseringer inkluderer kort, 100 byer, 100 klassiske sanger, 50 dyr og 12 farger). Under fremføringen legger du inn tilskuerens tall med vanlig berør-og-bla-inndata og åpner notatet—det forserte valget står på deres valgte nummer.",
+              "<strong>Lage egen forsering:</strong> Trykk <strong>+ Ny mal</strong>, sett <strong>Type</strong> til <strong>Forsering</strong>, velg en standardstørrelse (<code>3–100</code>), og skriv ett element per linje i valgfri naturlig rekkefølge. Tomme linjer hoppes over, og de øvrige elementene stokkes automatisk rundt ditt forserte valg hver gang notatet åpnes."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "da": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Grundlæggende",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Denne app ligner en almindelig noteapp, åbner på en liste med månedsnoter og kan bruges til både <strong>forudsigelser</strong> og <strong>forceringer</strong>. Skjult input indtastes naturligt, mens du scroller ned til den gulmarkerede note nederst."
+          },
+          {
+            "type": "p",
+            "html": "Når en skabelon er valgt i <strong>Indstillinger</strong>, kræves der ingen opsætning eller optrædenstilstand før brug. Når du vil udføre en forcering eller forudsigelse, låser du telefonen op, peger på appikonet på hjemmeskærmen, fortæller tilskueren, at du har en note i din noteapp, beder om deres valg, og åbner derefter appen og scroller ned."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Anvendelsesområder",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Nødudgang (emergency out):</strong> Brug appen til at redde dig, hvis et andet trick går galt—helt uden forberedelse. Lad den for eksempel stå på kortforudsigelse: hvis en rutine kører af sporet, skifter du spor—tag telefonen frem, lås den op, peg på appikonet, nævn at du har en forudsigelse indeni, og bed tilskueren nævne et vilkårligt kort. Åbn derefter appen, scroll ned og vis, at din note allerede forudsagde præcis det kort. Den udfylder samme rolle som et Invisible Deck. Selvom en digital udvej måske ikke altid vejer lige så tungt som en fysisk gimmick på grund af mistænksomhed over for teknologi, har du altid telefonen på dig—i modsætning til et Invisible Deck. Du kan også vælge andre indbyggede forudsigelser (tal, ESP-symboler) eller bygge dine egne.",
+              "<strong>Gør tankelæsning til en forudsigelse:</strong> Mange rutiner (med impression pads eller andre metoder) lader tilskueren træffe et frit valg, hvorefter du læser deres tanker. Med denne app kan du forvandle afsløringen til en forudsigelse: fortæl dem, at du har en note på telefonen, der forudsiger deres valg, lad dem bestemme sig, læs deres tanker i hemmelighed, åbn derefter appen og scroll ned for at vise træffet. Selv på en telefon rammer det hårdt, fordi tilskuerne undrer sig: <em>&raquo;Hvordan kunne du dog vide det?&laquo;</em>",
+              "<strong>Binær afkodning:</strong> Binærbaserede rutiner giver dig en række nuller og ettaller, som du normalt skal lægge sammen, slå op i en huskeseddel og oversætte til tilskuerens valg. Denne app springer regningen og opslaget over ved at indkode begge dele i skabelonen. Forbered forudsigelsen til et hvilket som helst binært trick, fortæl tilskueren, at du har en forudsigelse på telefonen, lad dem vælge, indsaml bittene og indtast dem direkte i appen, mens du scroller ned—noten viser automatisk deres valg.",
+              "<strong>Forcering:</strong> Med princippet, som blev gjort populært af <strong>Digital Force Bag</strong> (al ære til skaberne), kombineret med denne scroll-ned-inputmetode, kan du forcere ethvert element eller kort fra en liste. Fortæl tilskueren, at du har en liste at vælge fra, bed om et tal, indtast tallet mens du scroller ned, og ræk dem telefonen for at slå elementet op på deres frit valgte tal—hvor dit forcerede valg venter."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Kortforudsigelser & inputmekanisme",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Appen er som udgangspunkt sat op som en <strong>kortforudsigelse</strong>. Den ligner en enkel liste med månedsnoter og en gulmarkeret <strong>Forudsigelse</strong>-note nederst, men månedsnoterne øverst er skjulte inputfelter organiseret som vist i diagrammet herunder. Hver række repræsenterer én note, og <strong>tykke linjer adskiller forskellige variabler</strong>—for kortforudsigelsen indtastes <strong>kuløren</strong> først, efterfulgt af <strong>værdien</strong>."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Indtast kulør (område 1, note 1–2):</strong> Berør venstre eller højre halvdel af noten for at vælge <strong>♠ / ♥</strong> (række 1) eller <strong>♣ / ♦</strong> (række 2), og <strong>scroll ned</strong>. Så snart du sætter fingeren på område 1 og scroller, bliver kuløren <strong>låst</strong>—efterfølgende scrolls fra område 1 ignoreres.",
+              "<strong>Indtast værdi (område 2, note 3–7):</strong> Berør <strong>venstre, midten eller højre</strong> på den rigtige række (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> eller hvor som helst på <code>K</code>) og scroll ned (eller endda op) for at låse den. Løfter du fingeren uden at scrolle, annulleres inputtet.",
+              "<strong>Afsløring:</strong> Scroll ned til den gulmarkerede note <strong>Forudsigelse</strong> og tryk på den. Hvis begge variabler er låst, åbner den tilskuerens kort; ellers forbliver den lukket.",
+              "<strong>Rette en fejl:</strong> Hvis du begår en fejl, scroller du <strong>helt tilbage til toppen</strong> af listen, eller trykker på den flydende gule <strong>skriveknap</strong> nederst til højre, for at rydde alle låste input og starte forfra.",
+              "<strong>Stjerner (★) og hjælpekoder:</strong> Den diskrete <strong>★</strong> markerer første note i en ny variabel (samt <strong>Første fyldnote</strong> under gitteret). Når <strong>Vis hjælpekoder</strong> er slået til i Indstillinger, slutter hver forhåndsvisningslinje med en <code>#XXXXX</code>-kode (fremhævet med rødt i diagrammet ovenfor), så du hurtigt finder den rigtige række.",
+              "<strong>Nulstilling:</strong> Når du er færdig med din optræden, lukker du appen. Alternativt går du tilbage til notelisten og scroller helt til toppen eller trykker på den flydende gule <strong>skriveknap</strong> nederst til højre, inden du lægger telefonen væk, så du starter på en frisk næste gang du åbner appen."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Tastaturbaserede forudsigelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "I stedet for kortforudsigelsen kan du skifte til andre forudsigelseseffekter i <strong>Indstillinger</strong>—såsom <strong>Talforudsigelse (1–10)</strong>, <strong>Talforudsigelse (1–100)</strong>, <strong>ESP-forudsigelse</strong> eller <strong>Stjernetegnforudsigelse</strong>. De bruger nøjagtig samme berør-og-scroll-input og variabellåsning, blot med taltastaturer:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 valg:</strong> To 4-rækkers tastaturer oven på hinanden—indtast tieren først, derefter eneren efter <strong>★</strong> (<code>00</code> for <code>100</code>). Bruges til <em>Talforudsigelse (1–100)</em> og 100-elements forceringer."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 valg:</strong> Fire rækker (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Bruges til <em>Stjernetegnforudsigelse</em> og <em>Farveforcering (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 valg:</strong> Samme som første halvdel af 100-tastaturet (<code>1–9</code>, plus <code>0</code> for <code>10</code>). Bruges til <em>Talforudsigelse (1–10)</em>.",
+              "<strong>6 valg:</strong> To rækker (<code>1–3</code>, <code>4–6</code>). Bruges til <em>ESP-forudsigelse</em> (<code>1–5</code>; plads <code>6</code> ubrugt) og egne 6-valgs lister.",
+              "<strong>3 valg:</strong> Én række (<code>1–3</code>). Bruges til egne 3-valgs lister."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Opret dine egne forudsigelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "I <strong>Indstillinger</strong> trykker du på <strong>+ Ny skabelon</strong> eller <strong>Dupliker</strong> for at oprette en ny forudsigelsesskabelon fra bunden eller ud fra en eksisterende skabelon."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Ny skabelon:</strong> Giv den et <strong>Skabelonnavn</strong> (vises i Indstillinger) og en <strong>Notetitel</strong> (vises for tilskueren), vælg <strong>Antal valg</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> eller <code>100</code>), og indtast én forudsigelse per linje.",
+              "<strong>Dupliker:</strong> Vælg en vilkårlig indbygget eller egen skabelon og tryk på <strong>Dupliker</strong> for at starte fra en forudfyldt kopi af originalen."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Byg binære forudsigelser",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Binære skabeloner lader appen automatisk afkode binære koder på <strong>1 til 6 bit</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> eller <code>64</code> valg) til en afsløring."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Sådan indtaster du:</strong> Hver noterække repræsenterer <strong>én bit</strong> (<code>venstre = 0</code>, <code>højre = 1</code>), med den <strong>mest betydende bit (MSB) først</strong>. Hver række er sin egen variabel, så scroll let efter hvert valg for at låse det, før du rører næste række (scroll opad er også tilladt). <strong>★</strong> markerer <strong>Første fyldnote</strong> under gitteret (bemærk, at binære skabeloner ikke understøtter hjælpekoder).",
+              "<strong>Eksempel — <em>Nasty Little Book on Astrology</em></strong> (et binært trick af <strong>JMC Magic</strong>, 4 bit): For at afkode <code>0101</code> berører du <strong>venstre</strong> på række 1 (<code>0</code>), <strong>højre</strong> på række 2 (<code>1</code>), <strong>venstre</strong> på række 3 (<code>0</code>) og <strong>højre</strong> på række 4 (<code>1</code>)—med et lille scroll mellem hver—og åbner derefter noten."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Opret egne binære skabeloner:</strong> Vælg en <strong>Binær</strong> størrelse i skabeloneditoren (<code>Binær 2</code> til <code>Binær 64</code>). Margenen viser de præcise binære koder (<code>0000</code>–<code>1111</code> osv.). Hvis din rutine kun bruger fx 12 eller 13 udfald ud af 16, <strong>lader du blot de ubrugte linjer stå tomme</strong>—noten forbliver sikkert lukket, hvis en ubrugt kode indtastes."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Forcering af valg",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Forceringstilstanden bygger på et princip gjort populært af <strong>Digital Force Bag</strong> (al ære til skaberne): den genererer en nummereret liste, hvor dit <strong>forudvalgte element</strong> altid optræder på <strong>præcis den position</strong>, tilskueren nævner."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Udførelse:</strong> Åbn <strong>Indstillinger</strong> på forhånd og vælg dit mål under <strong>Tvunget kort</strong> eller <strong>Tvunget valg</strong> (indbyggede forceringer omfatter kort, 100 byer, 100 klassiske sange, 50 dyr og 12 farver). Under optrædenen indtaster du tilskuerens tal med den almindelige berør-og-scroll-metode og åbner noten—det forcerede valg står på deres valgte nummer.",
+              "<strong>Opret din egen forcering:</strong> Tryk på <strong>+ Ny skabelon</strong>, sæt <strong>Type</strong> til <strong>Forcering</strong>, vælg en standardstørrelse (<code>3–100</code>), og indtast ét element per linje i en vilkårlig naturlig rækkefølge. Tomme linjer springes over, og de resterende elementer blandes automatisk omkring dit forcerede valg, hver gang noten åbnes."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fi": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Perusteet",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Tämä sovellus näyttää tavalliselta muistiinpanosovellukselta, avautuu kuukausittaisten muistiinpanojen listaan ja toimii sekä <strong>ennustuksiin</strong> että <strong>pakotuksiin</strong>. Salaiset syötteet annetaan luontevasti samalla, kun vierität alas keltaisella korostettuun muistiinpanoon."
+          },
+          {
+            "type": "p",
+            "html": "Kun pohja on valittu <strong>Asetukset</strong>-valikossa, erillistä valmistelua tai esitystilaa ei tarvita ennen käyttöä. Kun haluat tehdä pakotuksen tai ennustuksen, avaa puhelimen lukitus, osoita sovelluksen kuvaketta aloitusnäytöllä, kerro katsojalle, että sinulla on muistiinpano muistiinpanosovelluksessasi, kysy heidän valintaansa ja avaa sitten sovellus ja vieritä alas."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Käyttötavat",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Hätäuloskäynti (emergency out):</strong> Pelasta tilanne, jos jokin toinen temppu menee pieleen—ilman mitään valmisteluja. Pidä sovellus esimerkiksi korttiennustuksessa: jos rutiini harhautuu raiteiltaan, vaihda suuntaa—ota puhelin esiin, avaa lukitus, osoita sovelluksen kuvaketta, mainitse että sisällä on ennustus ja pyydä katsojaa nimeämään mikä tahansa kortti. Avaa sitten sovellus, vieritä alas ja näytä, että muistiinpanosi ennusti juuri sen kortin. Se ajaa saman asian kuin Invisible Deck. Vaikka digitaalinen ratkaisu ei tekniikkaan kohdistuvan epäilyn vuoksi aina tunnu yhtä vahvalta kuin fyysinen apuväline, puhelin on aina mukanasi—toisin kuin Invisible Deck. Voit myös valita muita sisäänrakennettuja ennustuksia (numerot, ESP-symbolit) tai luoda omia.",
+              "<strong>Muuta ajatustenluku ennustukseksi:</strong> Monissa rutiineissa (kuten jäljennöslehtiöillä tai muilla menetelmillä) katsoja tekee vapaan valinnan ja sinä luet hänen ajatuksensa. Tällä sovelluksella voit kääntää paljastuksen ennustukseksi: kerro, että puhelimessasi on muistiinpano, joka ennustaa heidän valintansa, anna heidän päättää, lue ajatus salaa ja avaa sitten sovellus ja vieritä alas näyttääksesi osuman. Puhelimellakin se tekee vahvan vaikutuksen, koska katsojat jäävät miettimään: <em>&rdquo;Miten ihmeessä saatoit tietää tuon?&rdquo;</em>",
+              "<strong>Binääripurku:</strong> Binääripohjaisissa tempuissa saat sarjan nollia ja ykkösiä, jotka sinun on normaalisti laskettava yhteen, tarkistettava muistilapusta ja käännettävä katsojan valinnaksi. Tämä sovellus ohittaa päässälaskun ja lunttilapun koodaamalla molemmat suoraan pohjaan. Valmistele ennustus mille tahansa binääritempulle, kerro katsojalle että puhelimessasi on ennustus, anna heidän valita, kerää bitit ja syötä ne suoraan sovellukseen alas vierittäessäsi—muistiinpano näyttää valinnan automaattisesti.",
+              "<strong>Pakotus:</strong> Hyödyntämällä <strong>Digital Force Bagin</strong> tunnetuksi tekemää periaatetta (täysi kunnia sen luojille) yhdessä tämän vierityssyötön kanssa voit pakottaa minkä tahansa kohteen tai kortin listasta. Kerro katsojalle, että sinulla on lista valintoja varten, pyydä heiltä numero, syötä numero alas vierittäessäsi ja anna puhelin heille, jotta he voivat katsoa vapaasti valitsemansa numeron kohdalta—pakotettu kohde odottaa juuri siellä."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Korttiennustukset ja syöttötapa",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Sovellus on oletuksena asetettu <strong>korttiennustukseksi</strong>. Se näyttää tavalliselta kuukausimuistiinpanojen listalta, jonka alaosassa on keltaisella korostettu <strong>Ennustus</strong>-muistiinpano, mutta yläosan kuukausimuistiinpanot ovat salaisia syöttökenttiä alla olevan kaavion mukaisesti. Jokainen rivi vastaa yhtä muistiinpanoa, ja <strong>paksut viivat erottavat eri muuttujat toisistaan</strong>—korttiennustuksessa syötetään ensin <strong>maa</strong> ja sen jälkeen <strong>arvo</strong>."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Maan syöttäminen (alue 1, rivit 1–2):</strong> Kosketa rivin vasenta tai oikeaa puolta valitaksesi <strong>♠ / ♥</strong> (rivi 1) tai <strong>♣ / ♦</strong> (rivi 2) ja <strong>vieritä alas</strong>. Heti kun kosketat aluetta 1 ja vierität, maa <strong>lukittuu</strong>—seuraavat alueelta 1 alkavat vieritykset ohitetaan.",
+              "<strong>Arvon syöttäminen (alue 2, rivit 3–7):</strong> Kosketa <strong>vasenta, keskimmäistä tai oikeaa</strong> kohtaa oikealla rivillä (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> tai mitä tahansa kohtaa rivillä <code>K</code>) ja vieritä alas (tai vaikka ylös) lukitaksesi sen. Sormen nostaminen ilman vieritystä peruuttaa syötteen.",
+              "<strong>Paljastus:</strong> Vieritä alas keltaisella korostetun <strong>Ennustus</strong>-muistiinpanon kohdalle ja napauta sitä. Jos molemmat muuttujat on lukittu, katsojan kortti avautuu; muuten muistiinpano pysyy suljettuna.",
+              "<strong>Virheen korjaaminen:</strong> Jos teet virheen, vieritä <strong>kokonaan takaisin listan yläreunaan</strong> tai napauta alaoikealla olevaa keltaista <strong>luontipainiketta</strong> tyhjentääksesi kaikki lukitut syötteet ja aloittaaksesi alusta.",
+              "<strong>Tähdet (★) ja vihjekoodit:</strong> Huomaamaton <strong>★</strong> merkitsee uuden muuttujan ensimmäisen rivin (sekä ruudukon alapuolella olevan <strong>Ensimmäinen täytemuistiinpano</strong> -rivin). Kun <strong>Näytä vihjekoodit</strong> on päällä Asetuksissa, jokainen esikatselurivi päättyy <code>#XXXXX</code>-koodiin (korostettu punaisella yllä olevassa kaaviossa), jotta löydät oikean rivin yhdellä silmäyksellä.",
+              "<strong>Nollaus:</strong> Kun esitys on ohi, sulje sovellus. Vaihtoehtoisesti palaa muistiinpanolistaan ja vieritä kokonaan ylös tai napauta alaoikealla olevaa keltaista <strong>luontipainiketta</strong> ennen puhelimen taskuun laittamista, jotta aloitat puhtaalta pöydältä seuraavalla avauskerralla."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Näppäimistöpohjaiset ennustukset",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Korttiennustuksen sijaan voit vaihtaa <strong>Asetuksissa</strong> muihin ennustusefekteihin—kuten <strong>Numeroennustus (1–10)</strong>, <strong>Numeroennustus (1–100)</strong>, <strong>ESP-ennustus</strong> tai <strong>Horoskooppiennustus</strong>. Ne toimivat täysin samoilla kosketa-ja-vieritä- sekä muuttujan lukitussäännöillä, mutta numeronäppäimistöllä:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 vaihtoehtoa:</strong> Kaksi 4-rivistä näppäimistöä päällekkäin—syötä ensin kymmenet ja sitten <strong>★</strong>-merkin jälkeen ykköset (<code>00</code> tarkoittaa <code>100</code>). Käytössä malleissa <em>Numeroennustus (1–100)</em> ja 100 kohteen pakotuksissa."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 vaihtoehtoa:</strong> Neljä riviä (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Käytössä malleissa <em>Horoskooppiennustus</em> ja <em>Väripakotus (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 vaihtoehtoa:</strong> Sama kuin 100 vaihtoehdon näppäimistön ensimmäinen puolisko (<code>1–9</code>, ja <code>0</code> tarkoittaa <code>10</code>). Käytössä mallissa <em>Numeroennustus (1–10)</em>.",
+              "<strong>6 vaihtoehtoa:</strong> Kaksi riviä (<code>1–3</code>, <code>4–6</code>). Käytössä mallissa <em>ESP-ennustus</em> (<code>1–5</code>; paikka <code>6</code> käyttämätön) sekä omissa 6 vaihtoehdon listoissa.",
+              "<strong>3 vaihtoehtoa:</strong> Yksi rivi (<code>1–3</code>). Käytössä omissa 3 vaihtoehdon listoissa."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Omien ennustusten luominen",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Napauta <strong>Asetuksissa</strong> <strong>+ Uusi pohja</strong> tai <strong>Monista</strong> luodaksesi uuden ennustuspohjan alusta alkaen tai olemassa olevan pohjan pohjalta."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Uusi pohja:</strong> Anna sille <strong>Pohjan nimi</strong> (näkyy Asetuksissa) ja <strong>Muistiinpanon otsikko</strong> (näkyy katsojalle), valitse <strong>Vaihtoehtojen määrä</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> tai <code>100</code>) ja kirjoita yksi ennustus per rivi.",
+              "<strong>Monista:</strong> Valitse mikä tahansa sisäänrakennettu tai oma pohja ja napauta <strong>Monista</strong> aloittaaksesi esitäytetystä kopiosta."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Binääriennustusten rakentaminen",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Binääripohjien avulla sovellus purkaa automaattisesti <strong>1–6 bitin</strong> binäärikoodit (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> tai <code>64</code> vaihtoehtoa) paljastukseksi."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Syöttäminen:</strong> Jokainen muistiinpanorivi vastaa <strong>yhtä bittiä</strong> (<code>vasen = 0</code>, <code>oikea = 1</code>), <strong>merkitsevin bitti (MSB) ensin</strong>. Jokainen rivi on oma muuttujansa, joten vieritä kevyesti jokaisen valinnan jälkeen lukitaksesi sen ennen seuraavan rivin koskettamista (myös ylöspäin vieritys toimii). <strong>★</strong> merkitsee ruudukon alapuolella olevan <strong>Ensimmäinen täytemuistiinpano</strong> -rivin (huomaa, etteivät binääripohjat tue vihjekoodeja).",
+              "<strong>Esimerkki — <em>Nasty Little Book on Astrology</em></strong> (<strong>JMC Magicin</strong> binääritemppu, 4 bittiä): Purkaaksesi koodin <code>0101</code> kosketa <strong>vasenta</strong> rivillä 1 (<code>0</code>), <strong>oikeaa</strong> rivillä 2 (<code>1</code>), <strong>vasenta</strong> rivillä 3 (<code>0</code>) ja <strong>oikeaa</strong> rivillä 4 (<code>1</code>)—vierittäen hieman jokaisen välissä—ja avaa sitten muistiinpano."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Omien binääripohjien luominen:</strong> Valitse pohjaeditorissa <strong>Binääri</strong>-koko (<code>Binääri 2</code> – <code>Binääri 64</code>). Reunassa näkyvät tarkat binäärikoodit (<code>0000</code>–<code>1111</code> jne.). Jos rutiinisi käyttää esimerkiksi vain 12 tai 13 lopputulosta 16:sta, <strong>jätä käyttämättömät rivit yksinkertaisesti tyhjiksi</strong>—muistiinpano pysyy turvallisesti suljettuna, jos käyttämätön koodi syötetään."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Kohteiden pakottaminen",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Pakotustila perustuu <strong>Digital Force Bagin</strong> tunnetuksi tekemään periaatteeseen (täysi kunnia sen luojille): se luo numeroidun listan, jossa <strong>etukäteen valitsemasi kohde</strong> näkyy aina <strong>juuri siinä kohdassa</strong>, jonka katsoja nimeää."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Esittäminen:</strong> Avaa etukäteen <strong>Asetukset</strong> ja valitse haluamasi kohde kentästä <strong>Pakotettu kortti</strong> tai <strong>Pakotettu kohde</strong> (sisäänrakennettuihin pakotuksiin kuuluvat kortit, 100 kaupunkia, 100 klassikkobiisiä, 50 eläintä ja 12 väriä). Syötä esityksen aikana katsojan numero tavallisella kosketa-ja-vieritä-syötöllä ja avaa muistiinpano—pakotettu kohde löytyy heidän valitsemaltaan numerolta.",
+              "<strong>Oman pakotuksen luominen:</strong> Napauta <strong>+ Uusi pohja</strong>, aseta <strong>Tyyppi</strong> arvoon <strong>Pakotus</strong>, valitse vakiokoko (<code>3–100</code>) ja kirjoita yksi kohde per rivi missä tahansa luonnollisessa järjestyksessä. Tyhjät rivit ohitetaan, ja loput kohteet sekoitetaan automaattisesti pakotetun kohteen ympärille aina, kun muistiinpano avataan."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "es": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Conceptos básicos",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Esta aplicación parece una app de notas normal, se abre en una lista de notas mensuales y puede utilizarse tanto para <strong>predicciones</strong> como para <strong>forzajes</strong>. Las entradas secretas se introducen de forma natural mientras te desplazas hacia abajo hasta la nota amarilla destacada al final."
+          },
+          {
+            "type": "p",
+            "html": "Una vez seleccionada una plantilla en <strong>Ajustes</strong>, no se necesita ninguna preparación ni modo de actuación antes de usarla. Cuando quieras realizar un forzaje o una predicción, desbloquea tu teléfono, señala el icono de la app en la pantalla de inicio, dile al espectador que tienes una nota en tu app de notas, pídele su elección y luego abre la app y desplázate hacia abajo."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Casos de uso",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Salida de emergencia (out):</strong> Usa la app para salvarte si otro juego sale mal—sin ninguna preparación. Por ejemplo, déjala configurada como predicción de carta: si una rutina se desvía, cambia de rumbo—saca el teléfono, desbloquéalo, señala el icono de la app, menciona que tienes una predicción dentro y pide al espectador que nombre cualquier carta. Luego abre la app, desplázate hacia abajo y muestra que tu nota ya predecía exactamente esa carta. Cumple la misma función que una Baraja Invisible. Aunque una salida digital no siempre tenga el mismo peso que un gimmick físico por la sospecha hacia la tecnología, siempre llevas el teléfono contigo—a diferencia de una Baraja Invisible. También puedes elegir otras predicciones integradas (números, símbolos ESP) o crear las tuyas.",
+              "<strong>Convertir la lectura mental en una predicción:</strong> Muchas rutinas (con blocs de impresión u otros métodos) permiten que el espectador haga una elección libre y luego tú leas su mente. Con esta app puedes transformar esa revelación en una predicción: dile que tienes una nota en tu teléfono prediciendo su elección, deja que decida, lee su mente en secreto y luego abre la app y desplázate hacia abajo para revelar la coincidencia. Incluso en un teléfono causa un gran impacto porque el espectador se pregunta <em>&laquo;¿Cómo es posible que supieras eso?&raquo;</em>",
+              "<strong>Decodificación binaria:</strong> Las rutinas basadas en código binario te dan una cadena de ceros y unos que normalmente debes sumar, comprobar en una chuleta y traducir a la elección del espectador. Esta app elimina las cuentas y la chuleta codificando ambas dentro de la plantilla. Prepara la predicción para cualquier juego binario, dile al espectador que tienes una predicción en tu teléfono, deja que elija, recoge los bits e introdúcelos directamente en la app al desplazarte hacia abajo—la nota mostrará automáticamente su elección.",
+              "<strong>Forzaje:</strong> Mediante el principio popularizado por <strong>Digital Force Bag</strong> (todo el mérito a sus creadores), combinado con este método de entrada al desplazarte hacia abajo, puedes forzar cualquier elemento o carta de una lista. Dile al espectador que tienes una lista de cosas para elegir, pídele un número, introduce ese número al desplazarte hacia abajo y entrégale el teléfono para que busque el elemento en su número libremente elegido—donde le esperará tu elemento forzado."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Predicción de cartas y método de entrada",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "La app viene configurada inicialmente como un <strong>predictor de cartas</strong>. Parece una simple lista de notas mensuales con una nota amarilla destacada llamada <strong>Predicción</strong> al final, pero las notas mensuales superiores son campos de entrada secretos organizados como muestra el diagrama siguiente. Cada fila representa una nota y <strong>las líneas gruesas separan distintas variables</strong>—en el predictor de cartas, primero se introduce el <strong>palo</strong> y después el <strong>valor</strong>."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Introducir el palo (área 1, notas 1–2):</strong> Toca la mitad izquierda o derecha de la nota para elegir <strong>♠ / ♥</strong> (fila 1) o <strong>♣ / ♦</strong> (fila 2) y <strong>desplázate hacia abajo</strong>. En cuanto apoyas el dedo en el área 1 y te desplazas, el palo queda <strong>bloqueado</strong>—los desplazamientos posteriores que empiecen en el área 1 se ignoran.",
+              "<strong>Introducir el valor (área 2, notas 3–7):</strong> Toca a la <strong>izquierda, centro o derecha</strong> en la fila correspondiente (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> o en cualquier punto de <code>K</code>) y desplázate hacia abajo (o incluso hacia arriba) para bloquearlo. Si levantas el dedo sin desplazarte, la entrada se cancela.",
+              "<strong>Revelar:</strong> Desplázate hasta la nota amarilla destacada <strong>Predicción</strong> y tócala. Si ambas variables están bloqueadas, se abrirá la carta del espectador; si no, permanecerá cerrada.",
+              "<strong>Corregir un error:</strong> Si te equivocas, desplázate <strong>hasta la parte superior</strong> de la lista, o toca el <strong>botón amarillo flotante de redactar</strong> abajo a la derecha, para borrar todas las entradas bloqueadas y empezar de nuevo.",
+              "<strong>Estrellas (★) y códigos guía:</strong> La discreta <strong>★</strong> marca la primera nota de una nueva variable (y la <strong>Primera nota de relleno</strong> debajo de la cuadrícula). Cuando <strong>Mostrar códigos guía</strong> está activado en Ajustes, cada línea de vista previa termina con un código <code>#XXXXX</code> (resaltado en rojo en el diagrama superior) para ayudarte a localizar la fila de un vistazo.",
+              "<strong>Reiniciar:</strong> Al terminar tu actuación, cierra la app. Como alternativa, vuelve a la lista de notas y desplázate hasta arriba del todo o toca el <strong>botón amarillo flotante de redactar</strong> abajo a la derecha antes de guardar el teléfono, para empezar de cero la próxima vez que abras la app."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Predicciones con teclado numérico",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "En lugar del predictor de cartas, puedes cambiar a otros efectos de predicción en <strong>Ajustes</strong>—como <strong>Predicción de número (1–10)</strong>, <strong>Predicción de número (1–100)</strong>, <strong>Predicción ESP</strong> o <strong>Predicción de zodiaco</strong>. Utilizan exactamente las mismas reglas de tocar-y-desplazar y bloqueo de variables, pero con teclados numéricos:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 opciones:</strong> Dos teclados de 4 filas uno debajo del otro—introduce primero las decenas y después de la <strong>★</strong> las unidades (<code>00</code> para <code>100</code>). Se usa en <em>Predicción de número (1–100)</em> y en forzajes de 100 elementos."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 opciones:</strong> Cuatro filas (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Se usa en <em>Predicción de zodiaco</em> y <em>Forzaje de colores (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 opciones:</strong> Igual que la primera mitad del teclado de 100 opciones (<code>1–9</code>, más <code>0</code> para <code>10</code>). Se usa en <em>Predicción de número (1–10)</em>.",
+              "<strong>6 opciones:</strong> Dos filas (<code>1–3</code>, <code>4–6</code>). Se usa en <em>Predicción ESP</em> (<code>1–5</code>; casilla <code>6</code> sin usar) y listas personalizadas de 6 opciones.",
+              "<strong>3 opciones:</strong> Una fila (<code>1–3</code>). Se usa en listas personalizadas de 3 opciones."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Crear tus propias predicciones",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "En <strong>Ajustes</strong>, toca <strong>+ Nueva plantilla</strong> o <strong>Duplicar</strong> para crear una nueva plantilla de predicción desde cero o a partir de una existente."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Nueva plantilla:</strong> Asígnale un <strong>Nombre de la plantilla</strong> (visible en Ajustes) y un <strong>Título de la nota</strong> (visible para el espectador), elige <strong>Opciones / Tamaño</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> o <code>100</code>) y escribe una predicción por línea.",
+              "<strong>Duplicar:</strong> Selecciona cualquier plantilla integrada o personalizada y toca <strong>Duplicar</strong> para partir de una copia rellenada del original."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Crear predicciones binarias",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Las plantillas binarias permiten que la app decodifique automáticamente códigos binarios de <strong>1 a 6 bits</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> o <code>64</code> opciones) en una revelación."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Cómo introducir los datos:</strong> Cada fila de nota representa <strong>un bit</strong> (<code>izquierda = 0</code>, <code>derecha = 1</code>), empezando por el <strong>bit más significativo (MSB)</strong>. Cada fila es su propia variable, así que desplázate ligeramente tras cada elección para bloquearla antes de tocar la siguiente fila (también se permite desplazarse hacia arriba). La <strong>★</strong> marca la <strong>Primera nota de relleno</strong> debajo de la cuadrícula (ten en cuenta que las plantillas binarias no admiten códigos guía).",
+              "<strong>Ejemplo — <em>Nasty Little Book on Astrology</em></strong> (un juego binario de <strong>JMC Magic</strong>, 4 bits): Para decodificar <code>0101</code>, toca a la <strong>izquierda</strong> en la fila 1 (<code>0</code>), a la <strong>derecha</strong> en la fila 2 (<code>1</code>), a la <strong>izquierda</strong> en la fila 3 (<code>0</code>) y a la <strong>derecha</strong> en la fila 4 (<code>1</code>)—desplazándote ligeramente entre cada una—y luego abre la nota."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Crear predictores binarios personalizados:</strong> En el editor de plantillas, elige un tamaño <strong>Binario</strong> (de <code>Binario 2</code> a <code>Binario 64</code>). El margen muestra los códigos binarios exactos (<code>0000</code>–<code>1111</code>, etc.). Si tu rutina solo utiliza, por ejemplo, 12 o 13 resultados de 16, simplemente <strong>deja vacías las líneas no utilizadas</strong>—la nota permanecerá cerrada de forma segura si se introduce un código sin usar."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Forzar elementos",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "El modo de forzaje se basa en un principio popularizado por <strong>Digital Force Bag</strong> (todo el mérito a sus creadores): genera una lista numerada donde tu <strong>elemento preseleccionado</strong> siempre aparece en la <strong>posición exacta</strong> que nombra el espectador."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Actuación:</strong> Antes de empezar, abre <strong>Ajustes</strong> y selecciona tu objetivo en <strong>Carta forzada</strong> o <strong>Elemento forzado</strong> (los forzajes integrados incluyen cartas, 100 ciudades, 100 canciones clásicas, 50 animales y 12 colores). Durante la actuación, introduce el número del espectador con la entrada habitual de tocar y desplazar y abre la nota—el elemento forzado aparecerá en el número elegido.",
+              "<strong>Crear tu propio forzaje:</strong> Toca <strong>+ Nueva plantilla</strong>, pon <strong>Tipo</strong> en <strong>Forzaje</strong>, elige un tamaño estándar (<code>3–100</code>) y escribe un elemento por línea en cualquier orden natural. Las líneas vacías se omiten y los demás elementos se mezclan automáticamente alrededor de tu elemento forzado cada vez que se abre la nota."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Principes de base",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Cette application ressemble à une application de notes ordinaire, s'ouvre sur une liste de notes mensuelles et peut servir aussi bien aux <strong>prédictions</strong> qu'aux <strong>forçages</strong>. Les entrées secrètes se font naturellement tout en faisant défiler la liste vers le bas jusqu'à la note jaune mise en évidence."
+          },
+          {
+            "type": "p",
+            "html": "Une fois un modèle sélectionné dans les <strong>Réglages</strong>, aucune préparation ni aucun mode spectacle n'est nécessaire avant de l'utiliser. Lorsque vous souhaitez effectuer un forçage ou une prédiction, déverrouillez votre téléphone, montrez l'icône de l'application sur votre écran d'accueil, dites au spectateur que vous avez une note dans votre application de notes, demandez-lui son choix, puis ouvrez l'application et faites défiler vers le bas."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Cas d'utilisation",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Sortie de secours (out) :</strong> Utilisez l'application pour vous sauver si un autre tour tourne mal—sans aucune préparation. Par exemple, laissez-la réglée sur la prédiction de carte : si une routine dérape, rebondissez—sortez votre téléphone, déverrouillez-le, montrez l'icône de l'application, dites que vous y avez noté une prédiction et demandez au spectateur de nommer n'importe quelle carte. Ouvrez ensuite l'application, faites défiler vers le bas et montrez que votre note avait déjà prédit cette carte exacte. Elle joue le même rôle qu'un Jeu Invisible. Même si une sortie numérique n'a pas toujours le même poids qu'un gimmick physique à cause de la méfiance envers la technologie, vous avez toujours votre téléphone sur vous—contrairement à un Jeu Invisible. Vous pouvez aussi choisir d'autres prédictions intégrées (nombres, symboles ESP) ou créer les vôtres.",
+              "<strong>Transformer une lecture de pensée en prédiction :</strong> De nombreuses routines (avec blocs à empreinte ou autres méthodes) laissent le spectateur faire un choix libre avant que vous ne lisiez dans ses pensées. Avec cette application, vous pouvez transformer cette révélation en prédiction : annoncez que vous avez une note sur votre téléphone prédisant son choix, laissez-le décider, lisez secrètement sa pensée, puis ouvrez l'application et faites défiler vers le bas pour révéler la correspondance. Même sur téléphone, l'impact reste très fort car le spectateur se demande <em>&laquo;&nbsp;Comment a-t-il pu savoir ça ?&nbsp;&raquo;</em>",
+              "<strong>Décodage binaire :</strong> Les routines binaires vous donnent une suite de zéros et de uns que vous devez habituellement additionner, vérifier dans une antisèche et traduire en choix du spectateur. Cette application supprime le calcul et l'antisèche en encodant les deux dans le modèle. Préparez la prédiction pour n'importe quel tour binaire, annoncez au spectateur que vous avez une prédiction dans votre téléphone, laissez-le faire son choix, recueillez les bits et saisissez-les directement en faisant défiler vers le bas—la note affiche automatiquement son choix.",
+              "<strong>Forçage :</strong> Grâce au principe popularisé par le <strong>Digital Force Bag</strong> (tout le mérite revient à ses créateurs), associé à cette saisie par défilement, vous pouvez forcer n'importe quel élément ou carte d'une liste. Dites au spectateur que vous avez une liste de choix, demandez-lui un nombre, saisissez ce nombre en faisant défiler vers le bas et tendez-lui le téléphone pour qu'il consulte l'élément au numéro librement choisi—où votre élément forcé l'attendra."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Prédiction de cartes et saisie",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "L'application est initialement réglée comme un <strong>prédicteur de cartes</strong>. Elle ressemble à une simple liste de notes mensuelles avec une note jaune <strong>Prédiction</strong> en bas, mais les notes mensuelles en haut sont des zones de saisie secrètes organisées selon le schéma ci-dessous. Chaque ligne représente une note et <strong>les traits épais séparent les différentes variables</strong>—pour le prédicteur de cartes, on saisit d'abord la <strong>couleur</strong>, puis la <strong>valeur</strong>."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Saisir la couleur (zone 1, notes 1–2) :</strong> Touchez la moitié gauche ou droite de la note pour choisir <strong>♠ / ♥</strong> (ligne 1) ou <strong>♣ / ♦</strong> (ligne 2), puis <strong>faites défiler vers le bas</strong>. Dès que vous posez le doigt sur la zone 1 et faites défiler, la couleur est <strong>verrouillée</strong>—les défilements suivants démarrant dans la zone 1 sont ignorés.",
+              "<strong>Saisir la valeur (zone 2, notes 3–7) :</strong> Touchez à <strong>gauche, au milieu ou à droite</strong> sur la ligne correspondante (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> ou n'importe où sur <code>K</code>) et faites défiler vers le bas (ou même vers le haut) pour la verrouiller. Lever le doigt sans faire défiler annule la saisie.",
+              "<strong>Révéler :</strong> Faites défiler jusqu'à la note jaune <strong>Prédiction</strong> et appuyez dessus. Si les deux variables sont verrouillées, elle s'ouvre sur la carte du spectateur ; sinon, elle reste fermée.",
+              "<strong>Corriger une erreur :</strong> En cas d'erreur, remontez <strong>tout en haut de la liste</strong>, ou appuyez sur le <strong>bouton jaune flottant de rédaction</strong> en bas à droite, pour effacer toutes les saisies verrouillées et recommencer.",
+              "<strong>Étoiles (★) et codes repères :</strong> La discrète <strong>★</strong> marque la première note d'une nouvelle variable (ainsi que la <strong>Première note neutre</strong> sous la grille). Lorsque <strong>Afficher les codes repères</strong> est activé dans les Réglages, chaque aperçu se termine par un code <code>#XXXXX</code> (en rouge sur le schéma ci-dessus) pour repérer la bonne ligne d'un coup d'œil.",
+              "<strong>Réinitialisation :</strong> Une fois votre prestation terminée, fermez l'application. Vous pouvez aussi revenir à la liste des notes, puis remonter tout en haut ou appuyer sur le <strong>bouton jaune flottant de rédaction</strong> en bas à droite avant de ranger votre téléphone, afin de repartir sur une base propre à la prochaine ouverture."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Prédictions à clavier numérique",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Au lieu du prédicteur de cartes, vous pouvez choisir d'autres effets de prédiction dans les <strong>Réglages</strong>—comme <strong>Prédiction de nombre (1–10)</strong>, <strong>Prédiction de nombre (1–100)</strong>, <strong>Prédiction ESP</strong> ou <strong>Prédiction zodiaque</strong>. Ils utilisent exactement les mêmes règles de toucher-glisser et de verrouillage de variable, mais avec des claviers numériques :"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 choix :</strong> Deux claviers de 4 lignes superposés—saisissez d'abord le chiffre des dizaines, puis après la <strong>★</strong> celui des unités (<code>00</code> pour <code>100</code>). Utilisé pour <em>Prédiction de nombre (1–100)</em> et les forçages à 100 éléments."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 choix :</strong> Quatre lignes (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Utilisé pour <em>Prédiction zodiaque</em> et <em>Forçage de couleurs (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 choix :</strong> Identique à la première moitié du clavier à 100 choix (<code>1–9</code>, plus <code>0</code> pour <code>10</code>). Utilisé pour <em>Prédiction de nombre (1–10)</em>.",
+              "<strong>6 choix :</strong> Deux lignes (<code>1–3</code>, <code>4–6</code>). Utilisé pour <em>Prédiction ESP</em> (<code>1–5</code> ; case <code>6</code> inutilisée) et les listes personnalisées à 6 choix.",
+              "<strong>3 choix :</strong> Une ligne (<code>1–3</code>). Utilisé pour les listes personnalisées à 3 choix."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Créer vos propres prédictions",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Dans les <strong>Réglages</strong>, appuyez sur <strong>+ Nouveau modèle</strong> ou <strong>Dupliquer</strong> pour créer un nouveau modèle de prédiction à partir de zéro ou d'un modèle existant."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Nouveau modèle :</strong> Donnez-lui un <strong>Nom du modèle</strong> (affiché dans les Réglages) et un <strong>Titre de la note</strong> (affiché au spectateur), choisissez <strong>Choix / Taille</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> ou <code>100</code>) et saisissez une prédiction par ligne.",
+              "<strong>Dupliquer :</strong> Sélectionnez n'importe quel modèle intégré ou personnalisé et appuyez sur <strong>Dupliquer</strong> pour partir d'une copie préremplie de l'original."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Créer des prédictions binaires",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Les modèles binaires permettent à l'application de décoder automatiquement des codes binaires de <strong>1 à 6 bits</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> ou <code>64</code> choix) en une révélation."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Comment saisir :</strong> Chaque ligne de note représente <strong>un bit</strong> (<code>gauche = 0</code>, <code>droite = 1</code>), en commençant par le <strong>bit de poids fort (MSB)</strong>. Chaque ligne est une variable distincte : faites donc défiler légèrement après chaque choix pour le verrouiller avant de toucher la ligne suivante (le défilement vers le haut fonctionne aussi). La <strong>★</strong> marque la <strong>Première note neutre</strong> sous la grille (les modèles binaires ne prennent pas en charge les codes repères).",
+              "<strong>Exemple — <em>Nasty Little Book on Astrology</em></strong> (un tour binaire de <strong>JMC Magic</strong>, 4 bits) : Pour décoder <code>0101</code>, touchez à <strong>gauche</strong> sur la ligne 1 (<code>0</code>), à <strong>droite</strong> sur la ligne 2 (<code>1</code>), à <strong>gauche</strong> sur la ligne 3 (<code>0</code>) et à <strong>droite</strong> sur la ligne 4 (<code>1</code>)—en faisant défiler légèrement entre chaque—puis ouvrez la note."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Créer des prédicteurs binaires personnalisés :</strong> Dans l'éditeur de modèle, choisissez une taille <strong>Binaire</strong> (de <code>Binaire 2</code> à <code>Binaire 64</code>). La marge affiche les codes binaires exacts (<code>0000</code>–<code>1111</code>, etc.). Si votre routine n'utilise par exemple que 12 ou 13 résultats sur 16, <strong>laissez simplement les lignes inutilisées vides</strong>—la note restera fermée en toute sécurité si un code inutilisé est saisi."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Forcer des éléments",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Le mode forçage repose sur un principe popularisé par le <strong>Digital Force Bag</strong> (tout le mérite revient à ses créateurs) : il génère une liste numérotée dans laquelle votre <strong>élément présélectionné</strong> apparaît toujours à la <strong>position exacte</strong> nommée par le spectateur."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Présentation :</strong> À l'avance, ouvrez les <strong>Réglages</strong> et sélectionnez votre cible dans <strong>Carte forcée</strong> ou <strong>Élément forcé</strong> (les forçages intégrés incluent les cartes, 100 villes, 100 chansons classiques, 50 animaux et 12 couleurs). Pendant le tour, saisissez le nombre du spectateur par toucher-glisser habituel et ouvrez la note—l'élément forcé se trouve au numéro choisi.",
+              "<strong>Créer votre propre forçage :</strong> Appuyez sur <strong>+ Nouveau modèle</strong>, réglez <strong>Type</strong> sur <strong>Forçage</strong>, choisissez une taille standard (<code>3–100</code>) et entrez un élément par ligne dans un ordre naturel. Les lignes vides sont ignorées et les autres éléments sont automatiquement mélangés autour de votre élément forcé à chaque ouverture de la note."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "de": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Grundlagen",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Diese App sieht aus wie eine gewöhnliche Notizen-App, öffnet eine Liste mit Monatsnotizen und lässt sich sowohl für <strong>Vorhersagen</strong> als auch für <strong>Forcierungen</strong> einsetzen. Verdeckte Eingaben erfolgen ganz natürlich beim Herunterscrollen zur gelb hervorgehobenen Notiz ganz unten."
+          },
+          {
+            "type": "p",
+            "html": "Sobald eine Vorlage in den <strong>Einstellungen</strong> gewählt wurde, ist vor dem Einsatz weder ein Setup noch ein Vorführmodus nötig. Wenn du eine Forcierung oder Vorhersage vorführen möchtest, entsperre dein Smartphone, zeige auf das App-Symbol auf dem Startbildschirm, erkläre dem Zuschauer, dass du eine Notiz in deiner Notizen-App hast, frage nach seiner Wahl, öffne dann die App und scrolle nach unten."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Anwendungsfälle",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Notfall-Ausweg (Out):</strong> Rette dich ohne jede Vorbereitung, falls ein anderer Trick schiefgeht. Lass die App zum Beispiel auf Kartenvorhersage gestellt: Wenn eine Routine aus dem Ruder läuft, wechsle die Richtung—hol dein Handy heraus, entsperre es, zeige auf das App-Symbol, erwähne, dass darin eine Vorhersage steht, und lass den Zuschauer eine beliebige Karte nennen. Öffne dann die App, scrolle nach unten und zeige, dass deine Notiz genau diese Karte vorhergesagt hat. Das erfüllt denselben Zweck wie ein Invisible Deck. Auch wenn ein digitaler Ausweg wegen Misstrauens gegenüber Technik nicht immer das gleiche Gewicht wie ein physisches Gimmick hat, hast du dein Handy immer dabei—anders als ein Invisible Deck. Du kannst auch andere integrierte Vorhersagen (Zahlen, ESP-Symbole) wählen oder eigene erstellen.",
+              "<strong>Gedankenlesen in eine Vorhersage verwandeln:</strong> Viele Routinen (mit Impression Pads oder anderen Methoden) lassen den Zuschauer frei wählen, woraufhin du seine Gedanken liest. Mit dieser App verwandelst du die Enthüllung in eine Vorhersage: Sage ihm, dass du eine Notiz auf deinem Handy hast, die seine Wahl vorhersagt, lass ihn entscheiden, lies heimlich seine Gedanken und öffne dann die App und scrolle nach unten, um den Treffer zu zeigen. Selbst auf einem Handy wirkt das enorm stark, weil sich der Zuschauer fragt: <em>&bdquo;Wie hättest du das nur wissen können?&ldquo;</em>",
+              "<strong>Binäre Dekodierung:</strong> Binärbasierte Routinen liefern dir eine Folge aus Nullen und Einsen, die du normalerweise addieren, in einer Liste nachschlagen und in die Wahl des Zuschauers übersetzen musst. Diese App erspart dir Rechnen und Nachschlagen, indem beides direkt in der Vorlage hinterlegt ist. Bereite die Vorhersage für einen beliebigen Binärtrick vor, sage dem Zuschauer, dass du eine Vorhersage auf deinem Handy hast, lass ihn wählen, sammle die Bits ein und gib sie beim Herunterscrollen direkt in die App ein—die Notiz zeigt seine Wahl automatisch an.",
+              "<strong>Forcierung:</strong> Nach dem Prinzip, das durch den <strong>Digital Force Bag</strong> bekannt wurde (volle Anerkennung an dessen Erfinder), kombiniert mit dieser Scroll-Eingabe, kannst du jedes beliebige Element oder jede Karte aus einer Liste forcieren. Erkläre dem Zuschauer, dass du eine Auswahlliste hast, frage nach einer Zahl, gib sie beim Herunterscrollen ein und reiche ihm das Handy, damit er den Eintrag an seiner frei gewählten Position nachsieht—dort wartet dein forciertes Element."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Kartenvorhersage & Eingabemechanismus",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Die App ist standardmäßig als <strong>Kartenvorhersage</strong> eingerichtet. Sie sieht aus wie eine schlichte Liste aus Monatsnotizen mit einer gelb markierten Notiz <strong>Vorhersage</strong> ganz unten, doch die oberen Monatsnotizen sind geheime Eingabefelder gemäß dem Diagramm unten. Jede Zeile entspricht einer Notiz, und <strong>dicke Linien trennen verschiedene Variablen</strong>—bei der Kartenvorhersage wird zuerst die <strong>Farbe</strong> und danach der <strong>Wert</strong> eingegeben."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Farbe eingeben (Bereich 1, Notizen 1–2):</strong> Berühre die linke oder rechte Hälfte der Notiz für <strong>♠ / ♥</strong> (Zeile 1) oder <strong>♣ / ♦</strong> (Zeile 2) und <strong>scrolle nach unten</strong>. Sobald du den Finger in Bereich 1 ansetzt und scrollst, ist die Farbe <strong>gesperrt</strong>—weitere Scrollbewegungen ab Bereich 1 werden ignoriert.",
+              "<strong>Wert eingeben (Bereich 2, Notizen 3–7):</strong> Berühre <strong>links, Mitte oder rechts</strong> in der passenden Zeile (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> oder irgendwo auf <code>K</code>) und scrolle nach unten (oder sogar nach oben), um den Wert zu sperren. Hebst du den Finger ohne zu scrollen, wird die Eingabe abgebrochen.",
+              "<strong>Enthüllen:</strong> Scrolle nach unten zur gelb hervorgehobenen Notiz <strong>Vorhersage</strong> und tippe darauf. Sind beide Variablen gesperrt, öffnet sich die Karte des Zuschauers; andernfalls bleibt die Notiz geschlossen.",
+              "<strong>Fehler korrigieren:</strong> Bei einem Fehler scrolle <strong>ganz zurück nach oben</strong> in der Liste oder tippe auf den schwebenden gelben <strong>Schreiben-Button</strong> unten rechts, um alle gesperrten Eingaben zu löschen und neu zu beginnen.",
+              "<strong>Sterne (★) und Hilfscodes:</strong> Der dezente <strong>★</strong> markiert die erste Notiz einer neuen Variable (sowie die <strong>Erste Füllnotiz</strong> unter dem Raster). Wenn <strong>Hilfscodes anzeigen</strong> in den Einstellungen aktiv ist, endet jede Vorschauzeile mit einem <code>#XXXXX</code>-Code (im Diagramm oben rot hervorgehoben), damit du die richtige Zeile auf einen Blick findest.",
+              "<strong>Zurücksetzen:</strong> Schließe die App nach der Vorführung. Alternativ kehre zur Notizenliste zurück und scrolle ganz nach oben oder tippe unten rechts auf den schwebenden gelben <strong>Schreiben-Button</strong>, bevor du das Handy wegsteckst, damit du beim nächsten Öffnen wieder sauber startest."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Tastenfeld-Vorhersagen",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Anstelle der Kartenvorhersage kannst du in den <strong>Einstellungen</strong> andere Vorhersageeffekte wählen—wie <strong>Zahlenvorhersage (1–10)</strong>, <strong>Zahlenvorhersage (1–100)</strong>, <strong>ESP-Vorhersage</strong> oder <strong>Sternzeichenvorhersage</strong>. Sie nutzen genau dieselben Berühren-und-Scrollen- sowie Sperrregeln, jedoch mit Ziffernfeldern:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 Optionen:</strong> Zwei 4-zeilige Tastenfelder untereinander—gib zuerst die Zehnerstelle ein und nach dem <strong>★</strong> die Einerstelle (<code>00</code> für <code>100</code>). Verwendet für <em>Zahlenvorhersage (1–100)</em> und Forcierungen mit 100 Einträgen."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 Optionen:</strong> Vier Zeilen (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Verwendet für <em>Sternzeichenvorhersage</em> und <em>Farbenforcierung (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 Optionen:</strong> Entspricht der ersten Hälfte des 100er-Felds (<code>1–9</code>, plus <code>0</code> für <code>10</code>). Verwendet für <em>Zahlenvorhersage (1–10)</em>.",
+              "<strong>6 Optionen:</strong> Zwei Zeilen (<code>1–3</code>, <code>4–6</code>). Verwendet für <em>ESP-Vorhersage</em> (<code>1–5</code>; Feld <code>6</code> ungenutzt) und eigene 6er-Listen.",
+              "<strong>3 Optionen:</strong> Eine Zeile (<code>1–3</code>). Verwendet für eigene 3er-Listen."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Eigene Vorhersagen erstellen",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Tippe in den <strong>Einstellungen</strong> auf <strong>+ Neue Vorlage</strong> oder <strong>Duplizieren</strong>, um eine neue Vorhersagevorlage von Grund auf oder aus einer bestehenden Vorlage zu erstellen."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Neue Vorlage:</strong> Vergib einen <strong>Vorlagennamen</strong> (in den Einstellungen sichtbar) und einen <strong>Notiztitel</strong> (für den Zuschauer sichtbar), wähle <strong>Anzahl / Größe</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> oder <code>100</code>) und trage eine Vorhersage pro Zeile ein.",
+              "<strong>Duplizieren:</strong> Wähle eine beliebige integrierte oder eigene Vorlage aus und tippe auf <strong>Duplizieren</strong>, um mit einer vorausgefüllten Kopie des Originals zu starten."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Binäre Vorhersagen erstellen",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Mit binären Vorlagen dekodiert die App automatisch Binärcodes mit <strong>1 bis 6 Bit</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> oder <code>64</code> Optionen) in eine Enthüllung."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Eingabe:</strong> Jede Notizzeile steht für <strong>ein Bit</strong> (<code>links = 0</code>, <code>rechts = 1</code>), beginnend mit dem <strong>höchstwertigen Bit (MSB)</strong>. Jede Zeile ist eine eigene Variable; scrolle daher nach jeder Wahl leicht, um sie zu sperren, bevor du die nächste Zeile berührst (auch Aufwärtsscrollen ist möglich). Der <strong>★</strong> markiert die <strong>Erste Füllnotiz</strong> unter dem Raster (binäre Vorlagen unterstützen keine Hilfscodes).",
+              "<strong>Beispiel — <em>Nasty Little Book on Astrology</em></strong> (ein Binärtrick von <strong>JMC Magic</strong>, 4 Bit): Um <code>0101</code> zu dekodieren, berühre <strong>links</strong> in Zeile 1 (<code>0</code>), <strong>rechts</strong> in Zeile 2 (<code>1</code>), <strong>links</strong> in Zeile 3 (<code>0</code>) und <strong>rechts</strong> in Zeile 4 (<code>1</code>)—dazwischen jeweils leicht scrollen—und öffne dann die Notiz."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Eigene binäre Vorlagen erstellen:</strong> Wähle im Vorlageneditor eine <strong>Binär</strong>-Größe (<code>Binär 2</code> bis <code>Binär 64</code>). Am linken Rand stehen die genauen Binärcodes (<code>0000</code>–<code>1111</code> usw.). Wenn deine Routine zum Beispiel nur 12 oder 13 von 16 Ergebnissen nutzt, <strong>lass die ungenutzten Zeilen einfach leer</strong>—die Notiz bleibt sicher geschlossen, falls ein ungenutzter Code eingegeben wird."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Elemente forcieren",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Der Forcierungsmodus basiert auf einem Prinzip, das durch den <strong>Digital Force Bag</strong> bekannt wurde (volle Anerkennung an dessen Erfinder): Er erzeugt eine nummerierte Liste, in der dein <strong>vorausgewähltes Element</strong> immer an <strong>genau der Position</strong> erscheint, die der Zuschauer nennt."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Vorführung:</strong> Öffne vorab die <strong>Einstellungen</strong> und wähle dein Ziel unter <strong>Forcierte Karte</strong> oder <strong>Forciertes Element</strong> (integrierte Forcierungen umfassen Karten, 100 Städte, 100 Klassiker, 50 Tiere und 12 Farben). Gib während der Vorführung die Zahl des Zuschauers wie gewohnt per Berühren und Scrollen ein und öffne die Notiz—das forcierte Element steht an der gewählten Zahl.",
+              "<strong>Eigene Forcierung erstellen:</strong> Tippe auf <strong>+ Neue Vorlage</strong>, stelle <strong>Typ</strong> auf <strong>Forcierung</strong>, wähle eine Standardgröße (<code>3–100</code>) und trage ein Element pro Zeile in beliebiger natürlicher Reihenfolge ein. Leere Zeilen werden übersprungen und die übrigen Einträge beim Öffnen der Notiz automatisch um dein forciertes Element herum gemischt."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "it": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Basi",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Questa app ha l'aspetto di una normale app di note, si apre su un elenco di note mensili e può essere usata sia per <strong>previsioni</strong> sia per <strong>forzature</strong>. Gli input segreti vengono inseriti in modo naturale mentre scorri verso il basso fino alla nota gialla evidenziata in fondo."
+          },
+          {
+            "type": "p",
+            "html": "Una volta selezionato un modello in <strong>Impostazioni</strong>, non serve alcuna preparazione né modalità spettacolo prima dell'uso. Quando vuoi eseguire una forzatura o una previsione, sblocca il telefono, indica l'icona dell'app sulla schermata iniziale, di' allo spettatore che hai una nota nella tua app di note, chiedigli la sua scelta e poi apri l'app e scorri verso il basso."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Casi d'uso",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Via d'uscita di emergenza (out):</strong> Usa l'app per salvarti se un altro effetto va storto—senza alcuna preparazione. Ad esempio, lasciala impostata sulla previsione carta: se una routine prende una brutta piega, cambia rotta—tira fuori il telefono, sbloccalo, indica l'icona dell'app, accenna al fatto che dentro c'è una previsione e fai nominare allo spettatore una carta qualsiasi. Poi apri l'app, scorri verso il basso e mostra che la tua nota aveva già previsto proprio quella carta. Svolge la stessa funzione di un Mazzo Invisibile. Anche se un'uscita digitale può non avere sempre lo stesso peso di un gimmick fisico per via del sospetto verso la tecnologia, il telefono lo hai sempre con te—a differenza di un Mazzo Invisibile. Puoi anche scegliere altre previsioni predefinite (numeri, simboli ESP) o crearne di tue.",
+              "<strong>Trasformare una lettura del pensiero in una previsione:</strong> Molte routine (con impression pad o altri metodi) lasciano allo spettatore una scelta libera seguita dalla tua lettura del pensiero. Con questa app puoi trasformare quella rivelazione in una previsione: digli che hai una nota sul telefono che prevede la sua scelta, lascialo decidere, leggi segretamente il suo pensiero, poi apri l'app e scorri verso il basso per mostrare la corrispondenza. Anche su un telefono colpisce molto, perché gli spettatori restano a chiedersi <em>&laquo;Come avresti mai potuto saperlo?&raquo;</em>",
+              "<strong>Decodifica binaria:</strong> Le routine basate sul codice binario ti danno una sequenza di zeri e uni che di solito devi sommare, controllare su uno schema e tradurre nella scelta dello spettatore. Questa app salta i calcoli e lo schema codificando entrambi direttamente nel modello. Prepara la previsione per qualsiasi gioco binario, di' allo spettatore che hai una previsione sul telefono, lascialo scegliere, raccogli i bit e inseriscili direttamente nell'app mentre scorri verso il basso—la nota mostrerà automaticamente la sua scelta.",
+              "<strong>Forzatura:</strong> Sfruttando il principio reso celebre da <strong>Digital Force Bag</strong> (pieno merito ai suoi creatori), unito a questo sistema di input a scorrimento, puoi forzare qualsiasi elemento o carta da una lista. Di' allo spettatore che hai una lista di cose tra cui scegliere, chiedigli un numero, inserisci quel numero mentre scorri verso il basso e porgigli il telefono per controllare l'elemento al numero scelto liberamente—dove lo attenderà il tuo elemento forzato."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Previsioni di carte e meccanismo di input",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "L'app è inizialmente impostata come <strong>previsione carta</strong>. Sembra un semplice elenco di note mensili con una nota gialla evidenziata <strong>Previsione</strong> in fondo, ma le note mensili in alto sono campi di input segreti organizzati come nello schema seguente. Ogni riga rappresenta una nota e <strong>le linee spesse separano le diverse variabili</strong>—per la previsione carta si inserisce prima il <strong>seme</strong> e poi il <strong>valore</strong>."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Inserire il seme (area 1, note 1–2):</strong> Tocca la metà sinistra o destra della nota per scegliere <strong>♠ / ♥</strong> (riga 1) o <strong>♣ / ♦</strong> (riga 2), poi <strong>scorri verso il basso</strong>. Appena appoggi il dito sull'area 1 e scorri, il seme viene <strong>bloccato</strong>—gli scorrimenti successivi che partono dall'area 1 vengono ignorati.",
+              "<strong>Inserire il valore (area 2, note 3–7):</strong> Tocca a <strong>sinistra, al centro o a destra</strong> sulla riga corrispondente (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> oppure ovunque su <code>K</code>) e scorri verso il basso (o anche verso l'alto) per bloccarlo. Sollevare il dito senza scorrere annulla l'input.",
+              "<strong>Rivelare:</strong> Scorri fino alla nota gialla evidenziata <strong>Previsione</strong> e toccala. Se entrambe le variabili sono bloccate, si apre sulla carta dello spettatore; altrimenti resta chiusa.",
+              "<strong>Correggere un errore:</strong> Se sbagli, scorri <strong>fino in cima</strong> all'elenco, oppure tocca il <strong>pulsante giallo fluttuante di composizione</strong> in basso a destra, per cancellare tutti gli input bloccati e ricominciare.",
+              "<strong>Stelle (★) e codici guida:</strong> La discreta <strong>★</strong> segna la prima nota di una nuova variabile (e la <strong>Prima nota neutra</strong> sotto la griglia). Quando <strong>Mostra codici guida</strong> è attivo in Impostazioni, ogni riga di anteprima termina con un codice <code>#XXXXX</code> (evidenziato in rosso nello schema sopra) per individuare la riga giusta a colpo d'occhio.",
+              "<strong>Ripristino:</strong> Al termine dell'esibizione, chiudi l'app. In alternativa, torna all'elenco delle note e scorri fino in cima oppure tocca il <strong>pulsante giallo fluttuante di composizione</strong> in basso a destra prima di riporre il telefono, così ripartirai da zero alla prossima apertura."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Previsioni a tastierino numerico",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Al posto della previsione carta puoi scegliere altri effetti di previsione in <strong>Impostazioni</strong>—come <strong>Previsione numero (1–10)</strong>, <strong>Previsione numero (1–100)</strong>, <strong>Previsione ESP</strong> o <strong>Previsione segni</strong>. Usano esattamente le stesse regole di tocco-e-scorrimento e blocco delle variabili, ma con tastierini numerici:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 opzioni:</strong> Due tastierini da 4 righe uno sotto l'altro—inserisci prima le decine, poi dopo la <strong>★</strong> le unità (<code>00</code> per <code>100</code>). Usato per <em>Previsione numero (1–100)</em> e forzature da 100 elementi."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 opzioni:</strong> Quattro righe (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Usato per <em>Previsione segni</em> e <em>Forzatura colori (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 opzioni:</strong> Uguale alla prima metà del tastierino da 100 opzioni (<code>1–9</code>, più <code>0</code> per <code>10</code>). Usato per <em>Previsione numero (1–10)</em>.",
+              "<strong>6 opzioni:</strong> Due righe (<code>1–3</code>, <code>4–6</code>). Usato per <em>Previsione ESP</em> (<code>1–5</code>; posizione <code>6</code> inutilizzata) e liste personalizzate da 6 opzioni.",
+              "<strong>3 opzioni:</strong> Una riga (<code>1–3</code>). Usato per liste personalizzate da 3 opzioni."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Creare le proprie previsioni",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "In <strong>Impostazioni</strong>, tocca <strong>+ Nuovo modello</strong> o <strong>Duplica</strong> per creare un nuovo modello di previsione da zero o a partire da uno esistente."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Nuovo modello:</strong> Assegna un <strong>Nome modello</strong> (visibile in Impostazioni) e un <strong>Titolo nota</strong> (visibile allo spettatore), scegli <strong>Opzioni / Dimensione</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> o <code>100</code>) e inserisci una previsione per riga.",
+              "<strong>Duplica:</strong> Seleziona qualsiasi modello predefinito o personalizzato e tocca <strong>Duplica</strong> per partire da una copia precompilata dell'originale."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Creare previsioni binarie",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "I modelli binari consentono all'app di decodificare automaticamente codici binari da <strong>1 a 6 bit</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> o <code>64</code> opzioni) in una rivelazione."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Come inserire i dati:</strong> Ogni riga di nota rappresenta <strong>un bit</strong> (<code>sinistra = 0</code>, <code>destra = 1</code>), a partire dal <strong>bit più significativo (MSB)</strong>. Ogni riga è una variabile a sé, quindi scorri leggermente dopo ogni scelta per bloccarla prima di toccare la riga successiva (è consentito anche scorrere verso l'alto). La <strong>★</strong> segna la <strong>Prima nota neutra</strong> sotto la griglia (i modelli binari non supportano i codici guida).",
+              "<strong>Esempio — <em>Nasty Little Book on Astrology</em></strong> (un gioco binario di <strong>JMC Magic</strong>, 4 bit): Per decodificare <code>0101</code>, tocca a <strong>sinistra</strong> sulla riga 1 (<code>0</code>), a <strong>destra</strong> sulla riga 2 (<code>1</code>), a <strong>sinistra</strong> sulla riga 3 (<code>0</code>) e a <strong>destra</strong> sulla riga 4 (<code>1</code>)—scorrendo leggermente tra l'una e l'altra—poi apri la nota."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Creare previsioni binarie personalizzate:</strong> Nell'editor del modello scegli una dimensione <strong>Binario</strong> (da <code>Binario 2</code> a <code>Binario 64</code>). Il margine mostra i codici binari esatti (<code>0000</code>–<code>1111</code>, ecc.). Se la tua routine usa solo, ad esempio, 12 o 13 risultati su 16, <strong>lascia semplicemente vuote le righe inutilizzate</strong>—la nota resterà chiusa in sicurezza se viene inserito un codice non usato."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Forzare elementi",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "La modalità forzatura si basa su un principio reso celebre da <strong>Digital Force Bag</strong> (pieno merito ai suoi creatori): genera una lista numerata in cui il tuo <strong>elemento preselezionato</strong> compare sempre nella <strong>posizione esatta</strong> nominata dallo spettatore."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Esecuzione:</strong> Prima di iniziare, apri <strong>Impostazioni</strong> e scegli il tuo bersaglio da <strong>Carta forzata</strong> o <strong>Elemento forzato</strong> (le forzature predefinite includono carte, 100 città, 100 canzoni classiche, 50 animali e 12 colori). Durante l'esibizione inserisci il numero dello spettatore con il normale input a tocco e scorrimento e apri la nota—l'elemento forzato si troverà al numero scelto.",
+              "<strong>Creare una forzatura personalizzata:</strong> Tocca <strong>+ Nuovo modello</strong>, imposta <strong>Tipo</strong> su <strong>Forzatura</strong>, scegli una dimensione standard (<code>3–100</code>) e inserisci un elemento per riga in qualsiasi ordine naturale. Le righe vuote vengono saltate e gli altri elementi vengono mescolati automaticamente attorno al tuo elemento forzato ogni volta che la nota viene aperta."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pt": {
+    "sections": [
+      {
+        "id": "basics",
+        "title": "Básico",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Esta aplicação parece uma app de notas normal, abre numa lista de notas mensais e pode ser usada tanto para <strong>previsões</strong> como para <strong>forçamentos</strong>. As entradas secretas são introduzidas naturalmente enquanto fazes scroll para baixo até à nota amarela destacada no fundo."
+          },
+          {
+            "type": "p",
+            "html": "Assim que um modelo é selecionado em <strong>Definições</strong>, não é necessária qualquer preparação nem modo de atuação antes de a usar. Quando quiseres fazer um forçamento ou uma previsão, desbloqueia o telemóvel, aponta para o ícone da app no ecrã inicial, diz ao espectador que tens uma nota na tua app de notas, pede-lhe a sua escolha e depois abre a app e faz scroll para baixo."
+          }
+        ]
+      },
+      {
+        "id": "usecases",
+        "title": "Casos de uso",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Saída de emergência (out):</strong> Usa a app para te salvares se outro truque correr mal—sem qualquer preparação. Por exemplo, deixa-a definida para previsão de carta: se uma rotina descarrilar, muda de rumo—tira o telemóvel, desbloqueia-o, aponta para o ícone da app, menciona que tens lá uma previsão e pede ao espectador que diga qualquer carta. Depois abre a app, faz scroll para baixo e mostra que a tua nota já previa exatamente essa carta. Cumpre o mesmo papel de um Baralho Invisível. Embora uma saída digital nem sempre tenha o mesmo peso de um gimmick físico devido à suspeita em torno da tecnologia, tens sempre o telemóvel contigo—ao contrário de um Baralho Invisível. Também podes escolher outras previsões integradas (números, símbolos ESP) ou criar as tuas.",
+              "<strong>Transformar leitura mental numa previsão:</strong> Muitas rotinas (com blocos de impressão ou outros métodos) deixam o espectador fazer uma escolha livre, seguida da tua leitura mental. Com esta app podes transformar essa revelação numa previsão: diz-lhe que tens uma nota no telemóvel a prever a sua escolha, deixa-o decidir, lê-lhe a mente em segredo e depois abre a app e faz scroll para baixo para revelar a correspondência. Mesmo num telemóvel causa grande impacto, porque os espectadores ficam a pensar <em>&laquo;Como é que podias saber isso?&raquo;</em>",
+              "<strong>Descodificação binária:</strong> As rotinas baseadas em código binário dão-te uma sequência de zeros e uns que normalmente tens de somar, consultar numa cábula e traduzir para a escolha do espectador. Esta app dispensa as contas e a cábula ao codificar ambos dentro do modelo. Prepara a previsão para qualquer truque binário, diz ao espectador que tens uma previsão no telemóvel, deixa-o fazer a escolha, recolhe os bits e introdu-los diretamente na app enquanto fazes scroll para baixo—a nota apresenta automaticamente a sua escolha.",
+              "<strong>Forçamento:</strong> Usando o princípio popularizado pelo <strong>Digital Force Bag</strong> (todo o mérito aos seus criadores), aliado a este método de entrada por scroll, podes forçar qualquer item ou carta de uma lista. Diz ao espectador que tens uma lista de opções, pede-lhe um número, introduz esse número enquanto fazes scroll para baixo e entrega-lhe o telemóvel para procurar o item no número livremente escolhido—onde o teu item forçado estará à espera."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "predictions",
+        "title": "Previsões de cartas e mecanismo de entrada",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "A app está inicialmente configurada como um <strong>previsor de cartas</strong>. Parece uma simples lista de notas mensais com uma nota amarela destacada chamada <strong>Previsão</strong> no fundo, mas as notas mensais no topo são campos de entrada secretos organizados como no diagrama abaixo. Cada linha representa uma nota e <strong>as linhas grossas separam variáveis diferentes</strong>—no previsor de cartas, introduz-se primeiro o <strong>naipe</strong> e depois o <strong>valor</strong>."
+          },
+          {
+            "type": "diagram",
+            "inputId": "cards-2plus5",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Introduzir o naipe (área 1, notas 1–2):</strong> Toca na metade esquerda ou direita da nota para escolher <strong>♠ / ♥</strong> (linha 1) ou <strong>♣ / ♦</strong> (linha 2) e <strong>faz scroll para baixo</strong>. Assim que pousas o dedo na área 1 e fazes scroll, o naipe fica <strong>bloqueado</strong>—os scrolls seguintes iniciados na área 1 são ignorados.",
+              "<strong>Introduzir o valor (área 2, notas 3–7):</strong> Toca à <strong>esquerda, ao centro ou à direita</strong> na linha correspondente (<code>A/2/3</code>, <code>4/5/6</code>, <code>7/8/9</code>, <code>10/J/Q</code> ou em qualquer ponto de <code>K</code>) e faz scroll para baixo (ou até para cima) para o bloquear. Levantar o dedo sem fazer scroll cancela a entrada.",
+              "<strong>Revelar:</strong> Faz scroll até à nota amarela destacada <strong>Previsão</strong> e toca nela. Se ambas as variáveis estiverem bloqueadas, abre na carta do espectador; caso contrário, mantém-se fechada.",
+              "<strong>Corrigir um erro:</strong> Se te enganares, faz scroll <strong>até ao topo</strong> da lista, ou toca no <strong>botão amarelo flutuante de compor</strong> em baixo à direita, para limpar todas as entradas bloqueadas e recomeçar.",
+              "<strong>Estrelas (★) e códigos de apoio:</strong> A discreta <strong>★</strong> assinala a primeira nota de uma nova variável (e a <strong>Primeira nota neutra</strong> abaixo da grelha). Quando <strong>Mostrar códigos de apoio</strong> está ativo nas Definições, cada linha de pré-visualização termina com um código <code>#XXXXX</code> (destacado a vermelho no diagrama acima) para encontrares a linha certa num instante.",
+              "<strong>Repor:</strong> Quando terminares a atuação, fecha a app. Em alternativa, regressa à lista de notas e faz scroll até ao topo ou toca no <strong>botão amarelo flutuante de compor</strong> em baixo à direita antes de guardares o telemóvel, para começares do zero da próxima vez que abrires a app."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "otherpreds",
+        "title": "Previsões por teclado numérico",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Em vez do previsor de cartas, podes mudar para outros efeitos de previsão em <strong>Definições</strong>—como <strong>Previsão de número (1–10)</strong>, <strong>Previsão de número (1–100)</strong>, <strong>Previsão ESP</strong> ou <strong>Previsão de zodíaco</strong>. Utilizam exatamente as mesmas regras de tocar-e-fazer-scroll e bloqueio de variáveis, mas com teclados numéricos:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>100 opções:</strong> Dois teclados de 4 linhas sobrepostos—introduz primeiro as dezenas e, depois da <strong>★</strong>, as unidades (<code>00</code> para <code>100</code>). Usado em <em>Previsão de número (1–100)</em> e forçamentos de 100 itens."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-2digit",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>12 opções:</strong> Quatro linhas (<code>1–3</code>, <code>4–6</code>, <code>7–9</code>, <code>10–12</code>). Usado em <em>Previsão de zodíaco</em> e <em>Forçamento de cores (12)</em>."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "keypad-4x3",
+            "showHelperLabels": true
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>10 opções:</strong> Igual à primeira metade do teclado de 100 opções (<code>1–9</code>, mais <code>0</code> para <code>10</code>). Usado em <em>Previsão de número (1–10)</em>.",
+              "<strong>6 opções:</strong> Duas linhas (<code>1–3</code>, <code>4–6</code>). Usado em <em>Previsão ESP</em> (<code>1–5</code>; posição <code>6</code> não utilizada) e listas personalizadas de 6 opções.",
+              "<strong>3 opções:</strong> Uma linha (<code>1–3</code>). Usado em listas personalizadas de 3 opções."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "custom-predictions",
+        "title": "Criar as tuas próprias previsões",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Em <strong>Definições</strong>, toca em <strong>+ Novo modelo</strong> ou <strong>Duplicar</strong> para criar um novo modelo de previsão de raiz ou a partir de um modelo existente."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>+ Novo modelo:</strong> Dá-lhe um <strong>Nome do modelo</strong> (visível nas Definições) e um <strong>Título da nota</strong> (visível para o espectador), escolhe <strong>Opções / Tamanho</strong> (<code>3</code>, <code>6</code>, <code>10</code>, <code>12</code> ou <code>100</code>) e escreve uma previsão por linha.",
+              "<strong>Duplicar:</strong> Seleciona qualquer modelo integrado ou personalizado e toca em <strong>Duplicar</strong> para partir de uma cópia preenchida do original."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "binary",
+        "title": "Criar previsões binárias",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Os modelos binários permitem à app descodificar automaticamente códigos binários de <strong>1 a 6 bits</strong> (<code>2</code>, <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code> ou <code>64</code> opções) numa revelação."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Como introduzir:</strong> Cada linha de nota representa <strong>um bit</strong> (<code>esquerda = 0</code>, <code>direita = 1</code>), começando pelo <strong>bit mais significativo (MSB)</strong>. Cada linha é a sua própria variável, por isso faz um ligeiro scroll após cada escolha para a bloquear antes de tocares na linha seguinte (o scroll para cima também é permitido). A <strong>★</strong> assinala a <strong>Primeira nota neutra</strong> abaixo da grelha (nota que os modelos binários não suportam códigos de apoio).",
+              "<strong>Exemplo — <em>Nasty Little Book on Astrology</em></strong> (um truque binário da <strong>JMC Magic</strong>, 4 bits): Para descodificar <code>0101</code>, toca à <strong>esquerda</strong> na linha 1 (<code>0</code>), à <strong>direita</strong> na linha 2 (<code>1</code>), à <strong>esquerda</strong> na linha 3 (<code>0</code>) e à <strong>direita</strong> na linha 4 (<code>1</code>)—fazendo um ligeiro scroll entre cada uma—e depois abre a nota."
+            ]
+          },
+          {
+            "type": "diagram",
+            "inputId": "binary-16",
+            "showHelperLabels": false
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Criar previsores binários personalizados:</strong> No editor de modelos, escolhe um tamanho <strong>Binário</strong> (de <code>Binário 2</code> a <code>Binário 64</code>). A margem mostra os códigos binários exatos (<code>0000</code>–<code>1111</code>, etc.). Se a tua rotina usar apenas, por exemplo, 12 ou 13 resultados de 16, <strong>deixa simplesmente vazias as linhas não utilizadas</strong>—a nota permanecerá fechada em segurança se for introduzido um código não usado."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force",
+        "title": "Forçar itens",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "O modo de forçamento baseia-se num princípio popularizado pelo <strong>Digital Force Bag</strong> (todo o mérito aos seus criadores): gera uma lista numerada onde o teu <strong>item pré-selecionado</strong> aparece sempre na <strong>posição exata</strong> indicada pelo espectador."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Atuação:</strong> Antes de começar, abre as <strong>Definições</strong> e seleciona o teu alvo em <strong>Carta forçada</strong> ou <strong>Item forçado</strong> (os forçamentos integrados incluem cartas, 100 cidades, 100 músicas clássicas, 50 animais e 12 cores). Durante a atuação, introduz o número do espectador com a entrada normal de tocar e fazer scroll e abre a nota—o item forçado estará no número escolhido.",
+              "<strong>Criar o teu próprio forçamento:</strong> Toca em <strong>+ Novo modelo</strong>, define <strong>Tipo</strong> como <strong>Forçamento</strong>, escolhe um tamanho padrão (<code>3–100</code>) e escreve um item por linha em qualquer ordem natural. As linhas vazias são ignoradas e os restantes itens são baralhados automaticamente à volta do teu item forçado sempre que a nota é aberta."
             ]
           }
         ]

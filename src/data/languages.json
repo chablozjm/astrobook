@@ -181,7 +181,7 @@
       "binary-64": "Mest signifikanta biten först. Vänster = 0, höger = 1."
     },
     "guideButton": "Guide",
-    "guideTitle": "Instructions"
+    "guideTitle": "Instruktioner"
   },
   "no": {
     "name": "Norsk",
@@ -273,7 +273,7 @@
       "binary-64": "Mest signifikante bit først. Venstre = 0, høyre = 1."
     },
     "guideButton": "Guide",
-    "guideTitle": "Instructions"
+    "guideTitle": "Instruksjoner"
   },
   "da": {
     "name": "Dansk",
@@ -365,7 +365,7 @@
       "binary-64": "Mest betydende bit først. Venstre = 0, højre = 1."
     },
     "guideButton": "Guide",
-    "guideTitle": "Instructions"
+    "guideTitle": "Instruktioner"
   },
   "fi": {
     "name": "Suomi",
@@ -456,8 +456,8 @@
       "binary-32": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1.",
       "binary-64": "Merkitsevin bitti ensin. Vasen = 0, oikea = 1."
     },
-    "guideButton": "Guide",
-    "guideTitle": "Instructions"
+    "guideButton": "Ohje",
+    "guideTitle": "Ohjeet"
   },
   "es": {
     "name": "Español",
@@ -548,8 +548,8 @@
       "binary-32": "Bit más significativo primero. Izquierda = 0, derecha = 1.",
       "binary-64": "Bit más significativo primero. Izquierda = 0, derecha = 1."
     },
-    "guideButton": "Guide",
-    "guideTitle": "Instructions"
+    "guideButton": "Guía",
+    "guideTitle": "Instrucciones"
   },
   "fr": {
     "name": "Français",
@@ -732,8 +732,8 @@
       "binary-32": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1.",
       "binary-64": "Höchstwertiges Bit zuerst. Links = 0, rechts = 1."
     },
-    "guideButton": "Guide",
-    "guideTitle": "Instructions"
+    "guideButton": "Hilfe",
+    "guideTitle": "Anleitung"
   },
   "it": {
     "name": "Italiano",
@@ -824,8 +824,8 @@
       "binary-32": "Bit più significativo per primo. Sinistra = 0, destra = 1.",
       "binary-64": "Bit più significativo per primo. Sinistra = 0, destra = 1."
     },
-    "guideButton": "Guide",
-    "guideTitle": "Instructions"
+    "guideButton": "Guida",
+    "guideTitle": "Istruzioni"
   },
   "pt": {
     "name": "Português",
@@ -916,7 +916,7 @@
       "binary-32": "Bit mais significativo primeiro. Esquerda = 0, direita = 1.",
       "binary-64": "Bit mais significativo primeiro. Esquerda = 0, direita = 1."
     },
-    "guideButton": "Guide",
-    "guideTitle": "Instructions"
+    "guideButton": "Guia",
+    "guideTitle": "Instruções"
   }
 }
