@@ -644,30 +644,60 @@ body,
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 16px 20px max(env(safe-area-inset-bottom, 0px), 36px);
+  padding: 12px 20px max(env(safe-area-inset-bottom, 0px), 36px);
   background-color: #ffffff;
   color: #1f1f1f;
+  text-align: left;
   user-select: text;
   -webkit-user-select: text;
 }
 
-.guide-section {
-  padding-bottom: 22px;
-  margin-bottom: 22px;
+.guide-accordion {
   border-bottom: 1px solid #ececef;
 }
 
-.guide-section:last-child {
+.guide-accordion:last-child {
   border-bottom: none;
-  margin-bottom: 0;
 }
 
-.guide-heading {
-  font-size: 19px;
+.guide-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  font-size: 17px;
   font-weight: 700;
   color: #111111;
-  margin: 0 0 10px;
   letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.guide-summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-summary::after {
+  content: '›';
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: #8e8e93;
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.guide-accordion[open] > .guide-summary::after {
+  transform: rotate(90deg);
+}
+
+.guide-body {
+  padding-bottom: 18px;
+  text-align: left;
 }
 
 .guide-subheading {
@@ -675,6 +705,7 @@ body,
   font-weight: 600;
   color: #2c2c2e;
   margin: 18px 0 8px;
+  text-align: left;
 }
 
 .guide-p {
@@ -682,6 +713,7 @@ body,
   line-height: 1.5;
   color: #2c2c2e;
   margin: 0 0 12px;
+  text-align: left;
 }
 
 .guide-list {
@@ -693,6 +725,7 @@ body,
   font-size: 15px;
   line-height: 1.48;
   color: #2c2c2e;
+  text-align: left;
 }
 
 .guide-list code {
@@ -710,4 +743,5 @@ body,
   background-color: #f9f9fb;
   border: 1px solid #e5e5ea;
   border-radius: 12px;
+  text-align: left;
 }
