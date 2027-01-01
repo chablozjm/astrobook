@@ -660,7 +660,7 @@
     "noteTitle": "Förutsägelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binär)",
+    "templateName": "NLB om astrologi (binär)",
     "map": {
       "0|0|0|1": "VÄDUREN",
       "0|0|1|0": "OXEN",
@@ -682,7 +682,7 @@
     "noteTitle": "Förutsägelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binär)",
+    "templateName": "NLB om kortpsykologi (binär)",
     "map": {
       "0|0|0|0|0|1": "Klöver 4",
       "0|0|0|0|1|0": "Hjärter 2",
@@ -1187,7 +1187,7 @@
     "noteTitle": "Forutsigelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binær)",
+    "templateName": "NLB om astrologi (binær)",
     "map": {
       "0|0|0|1": "VÆREN",
       "0|0|1|0": "TYREN",
@@ -1209,7 +1209,7 @@
     "noteTitle": "Forutsigelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binær)",
+    "templateName": "NLB om kortpsykologi (binær)",
     "map": {
       "0|0|0|0|0|1": "Kløver 4",
       "0|0|0|0|1|0": "Hjerter 2",
@@ -1714,7 +1714,7 @@
     "noteTitle": "Forudsigelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binær)",
+    "templateName": "NLB om astrologi (binær)",
     "map": {
       "0|0|0|1": "VÆDDEREN",
       "0|0|1|0": "TYREN",
@@ -1736,7 +1736,7 @@
     "noteTitle": "Forudsigelse",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binær)",
+    "templateName": "NLB om kortpsykologi (binær)",
     "map": {
       "0|0|0|0|0|1": "Klør 4",
       "0|0|0|0|1|0": "Hjerter 2",
@@ -2241,7 +2241,7 @@
     "noteTitle": "Ennustus",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binääri)",
+    "templateName": "NLB astrologiasta (binääri)",
     "map": {
       "0|0|0|1": "OINAS",
       "0|0|1|0": "HÄRKÄ",
@@ -2263,7 +2263,7 @@
     "noteTitle": "Ennustus",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binääri)",
+    "templateName": "NLB korttipsykologiasta (binääri)",
     "map": {
       "0|0|0|0|0|1": "Risti 4",
       "0|0|0|0|1|0": "Hertta 2",
@@ -2768,7 +2768,7 @@
     "noteTitle": "Predicción",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binario)",
+    "templateName": "NLB de astrología (binario)",
     "map": {
       "0|0|0|1": "ARIES",
       "0|0|1|0": "TAURO",
@@ -2790,7 +2790,7 @@
     "noteTitle": "Predicción",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binario)",
+    "templateName": "NLB de psicología de cartas (binario)",
     "map": {
       "0|0|0|0|0|1": "4 de Tréboles",
       "0|0|0|0|1|0": "2 de Corazones",
@@ -3295,7 +3295,7 @@
     "noteTitle": "Prédiction",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binaire)",
+    "templateName": "NLB d'astrologie (binaire)",
     "map": {
       "0|0|0|1": "BÉLIER",
       "0|0|1|0": "TAUREAU",
@@ -3317,7 +3317,7 @@
     "noteTitle": "Prédiction",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binaire)",
+    "templateName": "NLB de psychologie des cartes (binaire)",
     "map": {
       "0|0|0|0|0|1": "4 de Trèfle",
       "0|0|0|0|1|0": "2 de Cœur",
@@ -3822,7 +3822,7 @@
     "noteTitle": "Vorhersage",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binär)",
+    "templateName": "NLB über Astrologie (binär)",
     "map": {
       "0|0|0|1": "WIDDER",
       "0|0|1|0": "STIER",
@@ -3844,7 +3844,7 @@
     "noteTitle": "Vorhersage",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binär)",
+    "templateName": "NLB über Kartenpsychologie (binär)",
     "map": {
       "0|0|0|0|0|1": "Kreuz 4",
       "0|0|0|0|1|0": "Herz 2",
@@ -4349,7 +4349,7 @@
     "noteTitle": "Previsione",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binario)",
+    "templateName": "NLB di astrologia (binario)",
     "map": {
       "0|0|0|1": "ARIETE",
       "0|0|1|0": "TORO",
@@ -4371,7 +4371,7 @@
     "noteTitle": "Previsione",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binario)",
+    "templateName": "NLB di psicologia delle carte (binario)",
     "map": {
       "0|0|0|0|0|1": "4 di Fiori",
       "0|0|0|0|1|0": "2 di Cuori",
@@ -4876,7 +4876,7 @@
     "noteTitle": "Previsão",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Astrology (binário)",
+    "templateName": "NLB de astrologia (binário)",
     "map": {
       "0|0|0|1": "CARNEIRO",
       "0|0|1|0": "TOURO",
@@ -4898,7 +4898,7 @@
     "noteTitle": "Previsão",
     "revealSize": "large",
     "isForce": false,
-    "templateName": "NLB on Card Psychology (binário)",
+    "templateName": "NLB de psicologia de cartas (binário)",
     "map": {
       "0|0|0|0|0|1": "4 de Paus",
       "0|0|0|0|1|0": "2 de Copas",

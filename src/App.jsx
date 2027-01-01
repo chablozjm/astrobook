@@ -8,6 +8,9 @@ import './App.css';
 const DEFAULT_VARIANT = import.meta.env.VITE_APP_VARIANT || 'cards-en';
 const STORAGE_KEY = 'notes_pwa_settings_v1';
 const CUSTOM_TEMPLATES_KEY = 'notes_pwa_custom_templates_v1';
+const BETA_INVITE_CODE = 'SOMANYOUTS27';
+const BETA_EXPIRES_AT = new Date('2027-01-31T23:59:59Z').getTime();
+const BETA_UNLOCK_KEY = 'notes_pwa_beta_unlock_v1';
 const HEADER_HEIGHT = 64;
 const ROW_HEIGHT = 76; // Matches CSS --row-height
 const SCROLL_COMMIT_THRESHOLD = 8; // px scrolled before locking in a variable
@@ -525,7 +528,18 @@ function InstructionsView({ lang, langCode, onBack }) {
   );
 }
 
+function loadBetaUnlocked() {
+  try {
+    return localStorage.getItem(BETA_UNLOCK_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
+  const [isBetaUnlocked, setIsBetaUnlocked] = useState(loadBetaUnlocked);
+  const [betaCodeInput, setBetaCodeInput] = useState('');
+  const [betaError, setBetaError] = useState(false);
   const [settings, setSettings] = useState(loadInitialSettings);
   const [customTemplates, setCustomTemplates] = useState(loadCustomTemplates);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -954,6 +968,67 @@ export default function App() {
   const draftGutterLabels = editorDraft
     ? getGutterLabels(editorDraft.size, draftLineCount)
     : [];
+
+  const isBetaExpired = Date.now() > BETA_EXPIRES_AT;
+
+  const handleBetaUnlock = (e) => {
+    e.preventDefault();
+    if (betaCodeInput.trim().toUpperCase() === BETA_INVITE_CODE) {
+      try {
+        localStorage.setItem(BETA_UNLOCK_KEY, '1');
+      } catch {
+        // Ignore storage write errors
+      }
+      setBetaError(false);
+      setIsBetaUnlocked(true);
+    } else {
+      setBetaError(true);
+    }
+  };
+
+  if (isBetaExpired) {
+    return (
+      <div className="app-root">
+        <main className="beta-gate">
+          <div className="beta-card">
+            <h1 className="beta-title">Preview Expired</h1>
+            <p className="beta-text">This preview build is no longer active.</p>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (!isBetaUnlocked) {
+    return (
+      <div className="app-root">
+        <main className="beta-gate">
+          <form className="beta-card" onSubmit={handleBetaUnlock}>
+            <h1 className="beta-title">Preview Access</h1>
+            <p className="beta-text">Enter your access code to continue.</p>
+            <input
+              type="text"
+              className="beta-input"
+              value={betaCodeInput}
+              onChange={(e) => {
+                setBetaCodeInput(e.target.value);
+                if (betaError) setBetaError(false);
+              }}
+              placeholder="Access code"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
+              autoFocus
+            />
+            {betaError && <p className="beta-error">Invalid access code.</p>}
+            <button type="submit" className="beta-btn">
+              Unlock
+            </button>
+          </form>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div

@@ -299,7 +299,7 @@
             "type": "ul",
             "items": [
               "<strong>Så matar du in:</strong> Varje anteckningsrad motsvarar <strong>en bit</strong> (<code>vänster = 0</code>, <code>höger = 1</code>), med den <strong>mest signifikanta biten (MSB) först</strong>. Varje rad är sin egen variabel, så skrolla lätt efter varje val för att låsa den innan du rör nästa rad (skrollning uppåt går också bra). <strong>★</strong> markerar <strong>Första utfyllnadsnoten</strong> under rutnätet (observera att binära mallar inte stöder stödkoder).",
-              "<strong>Exempel — <em>Nasty Little Book on Astrology</em></strong> (ett binärt trick av <strong>JMC Magic</strong>, 4 bitar): För att avkoda <code>0101</code> rör du <strong>vänster</strong> på rad 1 (<code>0</code>), <strong>höger</strong> på rad 2 (<code>1</code>), <strong>vänster</strong> på rad 3 (<code>0</code>) och <strong>höger</strong> på rad 4 (<code>1</code>)—med en liten skrollning mellan varje—och öppnar sedan anteckningen."
+              "<strong>Exempel — <em>Nasty Little Book om astrologi</em></strong> (ett binärt trick av <strong>JMC Magic</strong>, 4 bitar): För att avkoda <code>0101</code> rör du <strong>vänster</strong> på rad 1 (<code>0</code>), <strong>höger</strong> på rad 2 (<code>1</code>), <strong>vänster</strong> på rad 3 (<code>0</code>) och <strong>höger</strong> på rad 4 (<code>1</code>)—med en liten skrollning mellan varje—och öppnar sedan anteckningen."
             ]
           },
           {
@@ -467,7 +467,7 @@
             "type": "ul",
             "items": [
               "<strong>Slik legger du inn:</strong> Hver notatrad representerer <strong>én bit</strong> (<code>venstre = 0</code>, <code>høyre = 1</code>), med den <strong>mest signifikante biten (MSB) først</strong>. Hver rad er sin egen variabel, så bla lett etter hvert valg for å låse det før du berører neste rad (blaing oppover er også tillatt). <strong>★</strong> markerer <strong>Første fyllnotat</strong> under rutenettet (merk at binære maler ikke støtter støttekoder).",
-              "<strong>Eksempel — <em>Nasty Little Book on Astrology</em></strong> (et binært triks av <strong>JMC Magic</strong>, 4 bit): For å dekode <code>0101</code> berører du <strong>venstre</strong> på rad 1 (<code>0</code>), <strong>høyre</strong> på rad 2 (<code>1</code>), <strong>venstre</strong> på rad 3 (<code>0</code>) og <strong>høyre</strong> på rad 4 (<code>1</code>)—med en liten blaing mellom hver—og åpner deretter notatet."
+              "<strong>Eksempel — <em>Nasty Little Book om astrologi</em></strong> (et binært triks av <strong>JMC Magic</strong>, 4 bit): For å dekode <code>0101</code> berører du <strong>venstre</strong> på rad 1 (<code>0</code>), <strong>høyre</strong> på rad 2 (<code>1</code>), <strong>venstre</strong> på rad 3 (<code>0</code>) og <strong>høyre</strong> på rad 4 (<code>1</code>)—med en liten blaing mellom hver—og åpner deretter notatet."
             ]
           },
           {
@@ -635,7 +635,7 @@
             "type": "ul",
             "items": [
               "<strong>Sådan indtaster du:</strong> Hver noterække repræsenterer <strong>én bit</strong> (<code>venstre = 0</code>, <code>højre = 1</code>), med den <strong>mest betydende bit (MSB) først</strong>. Hver række er sin egen variabel, så scroll let efter hvert valg for at låse det, før du rører næste række (scroll opad er også tilladt). <strong>★</strong> markerer <strong>Første fyldnote</strong> under gitteret (bemærk, at binære skabeloner ikke understøtter hjælpekoder).",
-              "<strong>Eksempel — <em>Nasty Little Book on Astrology</em></strong> (et binært trick af <strong>JMC Magic</strong>, 4 bit): For at afkode <code>0101</code> berører du <strong>venstre</strong> på række 1 (<code>0</code>), <strong>højre</strong> på række 2 (<code>1</code>), <strong>venstre</strong> på række 3 (<code>0</code>) og <strong>højre</strong> på række 4 (<code>1</code>)—med et lille scroll mellem hver—og åbner derefter noten."
+              "<strong>Eksempel — <em>Nasty Little Book om astrologi</em></strong> (et binært trick af <strong>JMC Magic</strong>, 4 bit): For at afkode <code>0101</code> berører du <strong>venstre</strong> på række 1 (<code>0</code>), <strong>højre</strong> på række 2 (<code>1</code>), <strong>venstre</strong> på række 3 (<code>0</code>) og <strong>højre</strong> på række 4 (<code>1</code>)—med et lille scroll mellem hver—og åbner derefter noten."
             ]
           },
           {
@@ -803,7 +803,7 @@
             "type": "ul",
             "items": [
               "<strong>Syöttäminen:</strong> Jokainen muistiinpanorivi vastaa <strong>yhtä bittiä</strong> (<code>vasen = 0</code>, <code>oikea = 1</code>), <strong>merkitsevin bitti (MSB) ensin</strong>. Jokainen rivi on oma muuttujansa, joten vieritä kevyesti jokaisen valinnan jälkeen lukitaksesi sen ennen seuraavan rivin koskettamista (myös ylöspäin vieritys toimii). <strong>★</strong> merkitsee ruudukon alapuolella olevan <strong>Ensimmäinen täytemuistiinpano</strong> -rivin (huomaa, etteivät binääripohjat tue vihjekoodeja).",
-              "<strong>Esimerkki — <em>Nasty Little Book on Astrology</em></strong> (<strong>JMC Magicin</strong> binääritemppu, 4 bittiä): Purkaaksesi koodin <code>0101</code> kosketa <strong>vasenta</strong> rivillä 1 (<code>0</code>), <strong>oikeaa</strong> rivillä 2 (<code>1</code>), <strong>vasenta</strong> rivillä 3 (<code>0</code>) ja <strong>oikeaa</strong> rivillä 4 (<code>1</code>)—vierittäen hieman jokaisen välissä—ja avaa sitten muistiinpano."
+              "<strong>Esimerkki — <em>Nasty Little Book astrologiasta</em></strong> (<strong>JMC Magicin</strong> binääritemppu, 4 bittiä): Purkaaksesi koodin <code>0101</code> kosketa <strong>vasenta</strong> rivillä 1 (<code>0</code>), <strong>oikeaa</strong> rivillä 2 (<code>1</code>), <strong>vasenta</strong> rivillä 3 (<code>0</code>) ja <strong>oikeaa</strong> rivillä 4 (<code>1</code>)—vierittäen hieman jokaisen välissä—ja avaa sitten muistiinpano."
             ]
           },
           {
@@ -971,7 +971,7 @@
             "type": "ul",
             "items": [
               "<strong>Cómo introducir los datos:</strong> Cada fila de nota representa <strong>un bit</strong> (<code>izquierda = 0</code>, <code>derecha = 1</code>), empezando por el <strong>bit más significativo (MSB)</strong>. Cada fila es su propia variable, así que desplázate ligeramente tras cada elección para bloquearla antes de tocar la siguiente fila (también se permite desplazarse hacia arriba). La <strong>★</strong> marca la <strong>Primera nota de relleno</strong> debajo de la cuadrícula (ten en cuenta que las plantillas binarias no admiten códigos guía).",
-              "<strong>Ejemplo — <em>Nasty Little Book on Astrology</em></strong> (un juego binario de <strong>JMC Magic</strong>, 4 bits): Para decodificar <code>0101</code>, toca a la <strong>izquierda</strong> en la fila 1 (<code>0</code>), a la <strong>derecha</strong> en la fila 2 (<code>1</code>), a la <strong>izquierda</strong> en la fila 3 (<code>0</code>) y a la <strong>derecha</strong> en la fila 4 (<code>1</code>)—desplazándote ligeramente entre cada una—y luego abre la nota."
+              "<strong>Ejemplo — <em>Nasty Little Book de astrología</em></strong> (un juego binario de <strong>JMC Magic</strong>, 4 bits): Para decodificar <code>0101</code>, toca a la <strong>izquierda</strong> en la fila 1 (<code>0</code>), a la <strong>derecha</strong> en la fila 2 (<code>1</code>), a la <strong>izquierda</strong> en la fila 3 (<code>0</code>) y a la <strong>derecha</strong> en la fila 4 (<code>1</code>)—desplazándote ligeramente entre cada una—y luego abre la nota."
             ]
           },
           {
@@ -1139,7 +1139,7 @@
             "type": "ul",
             "items": [
               "<strong>Comment saisir :</strong> Chaque ligne de note représente <strong>un bit</strong> (<code>gauche = 0</code>, <code>droite = 1</code>), en commençant par le <strong>bit de poids fort (MSB)</strong>. Chaque ligne est une variable distincte : faites donc défiler légèrement après chaque choix pour le verrouiller avant de toucher la ligne suivante (le défilement vers le haut fonctionne aussi). La <strong>★</strong> marque la <strong>Première note neutre</strong> sous la grille (les modèles binaires ne prennent pas en charge les codes repères).",
-              "<strong>Exemple — <em>Nasty Little Book on Astrology</em></strong> (un tour binaire de <strong>JMC Magic</strong>, 4 bits) : Pour décoder <code>0101</code>, touchez à <strong>gauche</strong> sur la ligne 1 (<code>0</code>), à <strong>droite</strong> sur la ligne 2 (<code>1</code>), à <strong>gauche</strong> sur la ligne 3 (<code>0</code>) et à <strong>droite</strong> sur la ligne 4 (<code>1</code>)—en faisant défiler légèrement entre chaque—puis ouvrez la note."
+              "<strong>Exemple — <em>Nasty Little Book d'astrologie</em></strong> (un tour binaire de <strong>JMC Magic</strong>, 4 bits) : Pour décoder <code>0101</code>, touchez à <strong>gauche</strong> sur la ligne 1 (<code>0</code>), à <strong>droite</strong> sur la ligne 2 (<code>1</code>), à <strong>gauche</strong> sur la ligne 3 (<code>0</code>) et à <strong>droite</strong> sur la ligne 4 (<code>1</code>)—en faisant défiler légèrement entre chaque—puis ouvrez la note."
             ]
           },
           {
@@ -1307,7 +1307,7 @@
             "type": "ul",
             "items": [
               "<strong>Eingabe:</strong> Jede Notizzeile steht für <strong>ein Bit</strong> (<code>links = 0</code>, <code>rechts = 1</code>), beginnend mit dem <strong>höchstwertigen Bit (MSB)</strong>. Jede Zeile ist eine eigene Variable; scrolle daher nach jeder Wahl leicht, um sie zu sperren, bevor du die nächste Zeile berührst (auch Aufwärtsscrollen ist möglich). Der <strong>★</strong> markiert die <strong>Erste Füllnotiz</strong> unter dem Raster (binäre Vorlagen unterstützen keine Hilfscodes).",
-              "<strong>Beispiel — <em>Nasty Little Book on Astrology</em></strong> (ein Binärtrick von <strong>JMC Magic</strong>, 4 Bit): Um <code>0101</code> zu dekodieren, berühre <strong>links</strong> in Zeile 1 (<code>0</code>), <strong>rechts</strong> in Zeile 2 (<code>1</code>), <strong>links</strong> in Zeile 3 (<code>0</code>) und <strong>rechts</strong> in Zeile 4 (<code>1</code>)—dazwischen jeweils leicht scrollen—und öffne dann die Notiz."
+              "<strong>Beispiel — <em>Nasty Little Book über Astrologie</em></strong> (ein Binärtrick von <strong>JMC Magic</strong>, 4 Bit): Um <code>0101</code> zu dekodieren, berühre <strong>links</strong> in Zeile 1 (<code>0</code>), <strong>rechts</strong> in Zeile 2 (<code>1</code>), <strong>links</strong> in Zeile 3 (<code>0</code>) und <strong>rechts</strong> in Zeile 4 (<code>1</code>)—dazwischen jeweils leicht scrollen—und öffne dann die Notiz."
             ]
           },
           {
@@ -1475,7 +1475,7 @@
             "type": "ul",
             "items": [
               "<strong>Come inserire i dati:</strong> Ogni riga di nota rappresenta <strong>un bit</strong> (<code>sinistra = 0</code>, <code>destra = 1</code>), a partire dal <strong>bit più significativo (MSB)</strong>. Ogni riga è una variabile a sé, quindi scorri leggermente dopo ogni scelta per bloccarla prima di toccare la riga successiva (è consentito anche scorrere verso l'alto). La <strong>★</strong> segna la <strong>Prima nota neutra</strong> sotto la griglia (i modelli binari non supportano i codici guida).",
-              "<strong>Esempio — <em>Nasty Little Book on Astrology</em></strong> (un gioco binario di <strong>JMC Magic</strong>, 4 bit): Per decodificare <code>0101</code>, tocca a <strong>sinistra</strong> sulla riga 1 (<code>0</code>), a <strong>destra</strong> sulla riga 2 (<code>1</code>), a <strong>sinistra</strong> sulla riga 3 (<code>0</code>) e a <strong>destra</strong> sulla riga 4 (<code>1</code>)—scorrendo leggermente tra l'una e l'altra—poi apri la nota."
+              "<strong>Esempio — <em>Nasty Little Book di astrologia</em></strong> (un gioco binario di <strong>JMC Magic</strong>, 4 bit): Per decodificare <code>0101</code>, tocca a <strong>sinistra</strong> sulla riga 1 (<code>0</code>), a <strong>destra</strong> sulla riga 2 (<code>1</code>), a <strong>sinistra</strong> sulla riga 3 (<code>0</code>) e a <strong>destra</strong> sulla riga 4 (<code>1</code>)—scorrendo leggermente tra l'una e l'altra—poi apri la nota."
             ]
           },
           {
@@ -1643,7 +1643,7 @@
             "type": "ul",
             "items": [
               "<strong>Como introduzir:</strong> Cada linha de nota representa <strong>um bit</strong> (<code>esquerda = 0</code>, <code>direita = 1</code>), começando pelo <strong>bit mais significativo (MSB)</strong>. Cada linha é a sua própria variável, por isso faz um ligeiro scroll após cada escolha para a bloquear antes de tocares na linha seguinte (o scroll para cima também é permitido). A <strong>★</strong> assinala a <strong>Primeira nota neutra</strong> abaixo da grelha (nota que os modelos binários não suportam códigos de apoio).",
-              "<strong>Exemplo — <em>Nasty Little Book on Astrology</em></strong> (um truque binário da <strong>JMC Magic</strong>, 4 bits): Para descodificar <code>0101</code>, toca à <strong>esquerda</strong> na linha 1 (<code>0</code>), à <strong>direita</strong> na linha 2 (<code>1</code>), à <strong>esquerda</strong> na linha 3 (<code>0</code>) e à <strong>direita</strong> na linha 4 (<code>1</code>)—fazendo um ligeiro scroll entre cada uma—e depois abre a nota."
+              "<strong>Exemplo — <em>Nasty Little Book de astrologia</em></strong> (um truque binário da <strong>JMC Magic</strong>, 4 bits): Para descodificar <code>0101</code>, toca à <strong>esquerda</strong> na linha 1 (<code>0</code>), à <strong>direita</strong> na linha 2 (<code>1</code>), à <strong>esquerda</strong> na linha 3 (<code>0</code>) e à <strong>direita</strong> na linha 4 (<code>1</code>)—fazendo um ligeiro scroll entre cada uma—e depois abre a nota."
             ]
           },
           {
