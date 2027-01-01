@@ -164,6 +164,21 @@
             ]
           }
         ]
+      },
+      {
+        "id": "credits",
+        "title": "Credits",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. All rights reserved."
+          },
+          {
+            "type": "p",
+            "html": "Full credit goes to the creators of the <strong>Digital Force Bag</strong> for the numbered-list force concept used in this app's force mode."
+          }
+        ]
       }
     ]
   },
@@ -330,6 +345,21 @@
               "<strong>Utförande:</strong> Öppna <strong>Inställningar</strong> i förväg och välj ditt mål under <strong>Tvingat kort</strong> eller <strong>Tvingat val</strong> (inbyggda forceringar omfattar kort, 100 städer, 100 klassiska låtar, 50 djur och 12 färger). Under framträdandet matar du in åskådarens nummer med vanlig peka-och-skrolla-inmatning och öppnar anteckningen—det forcerade valet står på deras valda nummer.",
               "<strong>Skapa egen forcering:</strong> Tryck på <strong>+ Ny mall</strong>, sätt <strong>Typ</strong> till <strong>Forcering</strong>, välj en standardstorlek (<code>3–100</code>) och skriv en post per rad i valfri naturlig ordning. Tomma rader hoppas över och övriga poster blandas automatiskt runt ditt forcerade val när anteckningen öppnas."
             ]
+          }
+        ]
+      },
+      {
+        "id": "credits",
+        "title": "Omnämnanden",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Alla rättigheter förbehållna."
+          },
+          {
+            "type": "p",
+            "html": "All ära går till skaparna av <strong>Digital Force Bag</strong> för konceptet med numrerad listforcering som används i appens forceringsläge."
           }
         ]
       }
@@ -500,6 +530,21 @@
             ]
           }
         ]
+      },
+      {
+        "id": "credits",
+        "title": "Kreditering",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Alle rettigheter forbeholdt."
+          },
+          {
+            "type": "p",
+            "html": "All ære går til skaperne av <strong>Digital Force Bag</strong> for konseptet med nummerert listeforsering som brukes i appens forseringsmodus."
+          }
+        ]
       }
     ]
   },
@@ -666,6 +711,21 @@
               "<strong>Udførelse:</strong> Åbn <strong>Indstillinger</strong> på forhånd og vælg dit mål under <strong>Tvunget kort</strong> eller <strong>Tvunget valg</strong> (indbyggede forceringer omfatter kort, 100 byer, 100 klassiske sange, 50 dyr og 12 farver). Under optrædenen indtaster du tilskuerens tal med den almindelige berør-og-scroll-metode og åbner noten—det forcerede valg står på deres valgte nummer.",
               "<strong>Opret din egen forcering:</strong> Tryk på <strong>+ Ny skabelon</strong>, sæt <strong>Type</strong> til <strong>Forcering</strong>, vælg en standardstørrelse (<code>3–100</code>), og indtast ét element per linje i en vilkårlig naturlig rækkefølge. Tomme linjer springes over, og de resterende elementer blandes automatisk omkring dit forcerede valg, hver gang noten åbnes."
             ]
+          }
+        ]
+      },
+      {
+        "id": "credits",
+        "title": "Kreditering",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Alle rettigheder forbeholdes."
+          },
+          {
+            "type": "p",
+            "html": "Al ære går til skaberne af <strong>Digital Force Bag</strong> for konceptet med nummereret listeforcering, som bruges i appens forceringstilstand."
           }
         ]
       }
@@ -836,6 +896,21 @@
             ]
           }
         ]
+      },
+      {
+        "id": "credits",
+        "title": "Tekijätiedot",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Kaikki oikeudet pidätetään."
+          },
+          {
+            "type": "p",
+            "html": "Täysi kunnia kuuluu <strong>Digital Force Bagin</strong> luojille numeroidun listan pakotuskonseptista, jota käytetään tämän sovelluksen pakotustilassa."
+          }
+        ]
       }
     ]
   },
@@ -1002,6 +1077,21 @@
               "<strong>Actuación:</strong> Antes de empezar, abre <strong>Ajustes</strong> y selecciona tu objetivo en <strong>Carta forzada</strong> o <strong>Elemento forzado</strong> (los forzajes integrados incluyen cartas, 100 ciudades, 100 canciones clásicas, 50 animales y 12 colores). Durante la actuación, introduce el número del espectador con la entrada habitual de tocar y desplazar y abre la nota—el elemento forzado aparecerá en el número elegido.",
               "<strong>Crear tu propio forzaje:</strong> Toca <strong>+ Nueva plantilla</strong>, pon <strong>Tipo</strong> en <strong>Forzaje</strong>, elige un tamaño estándar (<code>3–100</code>) y escribe un elemento por línea en cualquier orden natural. Las líneas vacías se omiten y los demás elementos se mezclan automáticamente alrededor de tu elemento forzado cada vez que se abre la nota."
             ]
+          }
+        ]
+      },
+      {
+        "id": "credits",
+        "title": "Créditos",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Todos los derechos reservados."
+          },
+          {
+            "type": "p",
+            "html": "Todo el mérito corresponde a los creadores de <strong>Digital Force Bag</strong> por el concepto de forzaje con lista numerada utilizado en el modo de forzaje de esta app."
           }
         ]
       }
@@ -1172,6 +1262,21 @@
             ]
           }
         ]
+      },
+      {
+        "id": "credits",
+        "title": "Crédits",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Tous droits réservés."
+          },
+          {
+            "type": "p",
+            "html": "Tout le mérite revient aux créateurs du <strong>Digital Force Bag</strong> pour le concept de forçage par liste numérotée utilisé dans le mode forçage de cette application."
+          }
+        ]
       }
     ]
   },
@@ -1338,6 +1443,21 @@
               "<strong>Vorführung:</strong> Öffne vorab die <strong>Einstellungen</strong> und wähle dein Ziel unter <strong>Forcierte Karte</strong> oder <strong>Forciertes Element</strong> (integrierte Forcierungen umfassen Karten, 100 Städte, 100 Klassiker, 50 Tiere und 12 Farben). Gib während der Vorführung die Zahl des Zuschauers wie gewohnt per Berühren und Scrollen ein und öffne die Notiz—das forcierte Element steht an der gewählten Zahl.",
               "<strong>Eigene Forcierung erstellen:</strong> Tippe auf <strong>+ Neue Vorlage</strong>, stelle <strong>Typ</strong> auf <strong>Forcierung</strong>, wähle eine Standardgröße (<code>3–100</code>) und trage ein Element pro Zeile in beliebiger natürlicher Reihenfolge ein. Leere Zeilen werden übersprungen und die übrigen Einträge beim Öffnen der Notiz automatisch um dein forciertes Element herum gemischt."
             ]
+          }
+        ]
+      },
+      {
+        "id": "credits",
+        "title": "Credits",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Alle Rechte vorbehalten."
+          },
+          {
+            "type": "p",
+            "html": "Volle Anerkennung gebührt den Erfindern des <strong>Digital Force Bag</strong> für das Konzept der nummerierten Listenforcierung, das im Forcierungsmodus dieser App verwendet wird."
           }
         ]
       }
@@ -1508,6 +1628,21 @@
             ]
           }
         ]
+      },
+      {
+        "id": "credits",
+        "title": "Crediti",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Tutti i diritti riservati."
+          },
+          {
+            "type": "p",
+            "html": "Pieno merito ai creatori di <strong>Digital Force Bag</strong> per il concetto di forzatura con lista numerata utilizzato nella modalità forzatura di questa app."
+          }
+        ]
       }
     ]
   },
@@ -1674,6 +1809,21 @@
               "<strong>Atuação:</strong> Antes de começar, abre as <strong>Definições</strong> e seleciona o teu alvo em <strong>Carta forçada</strong> ou <strong>Item forçado</strong> (os forçamentos integrados incluem cartas, 100 cidades, 100 músicas clássicas, 50 animais e 12 cores). Durante a atuação, introduz o número do espectador com a entrada normal de tocar e fazer scroll e abre a nota—o item forçado estará no número escolhido.",
               "<strong>Criar o teu próprio forçamento:</strong> Toca em <strong>+ Novo modelo</strong>, define <strong>Tipo</strong> como <strong>Forçamento</strong>, escolhe um tamanho padrão (<code>3–100</code>) e escreve um item por linha em qualquer ordem natural. As linhas vazias são ignoradas e os restantes itens são baralhados automaticamente à volta do teu item forçado sempre que a nota é aberta."
             ]
+          }
+        ]
+      },
+      {
+        "id": "credits",
+        "title": "Créditos",
+        "defaultOpen": false,
+        "blocks": [
+          {
+            "type": "p",
+            "html": "© 2027 <strong>JMC Magic</strong>. Todos os direitos reservados."
+          },
+          {
+            "type": "p",
+            "html": "Todo o mérito vai para os criadores do <strong>Digital Force Bag</strong> pelo conceito de forçamento por lista numerada utilizado no modo de forçamento desta app."
           }
         ]
       }
